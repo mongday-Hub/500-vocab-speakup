@@ -1,0 +1,2565 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>500 VOCAB SPEAK UP — ฝึกคำศัพท์ &amp; แต่งประโยคตัวอย่าง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anakotmai:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #231F20;
+      --ink-soft: #3B3B3A;
+      --muted: #6D6E70;
+      --pink: #ED165E;
+      --pink-alt: #E7295C;
+      --purple: #61519E;
+      --orange: #F57F22;
+      --mint: #60C29F;
+      --gold: #F5C518;
+      --bg: #F4F5F7;
+      --surface: #FFFFFF;
+      --border: #E2E4E8;
+      --ep-color: #ED165E;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(35, 31, 32, 0.07);
+      --font: 'Anakotmai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-header {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      border-bottom: 4px solid var(--ep-color);
+      transition: border-color 0.2s ease;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      line-height: 1.15;
+    }
+
+    .brand-pill {
+      display: inline-block;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .brand-logo-wrap img {
+      height: 36px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .workspace {
+        grid-template-columns: 300px 1fr;
+      }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .sidebar-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0 0 10px;
+    }
+
+    .stats-card {
+      background: #FAFAFB;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #E2E4E8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--mint);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .stats-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .reset-stats-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font: inherit;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+    }
+
+    .reset-stats-btn:hover {
+      color: var(--pink);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #FAFAFB;
+      margin-bottom: 16px;
+    }
+
+    .search-box:focus {
+      outline: 2px solid var(--ep-color);
+      border-color: transparent;
+      background: #FFFFFF;
+    }
+
+    .unit-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .ep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .ep-btn {
+      width: 100%;
+      text-align: left;
+      background: #FAFAFB;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .ep-btn:hover {
+      border-color: var(--muted);
+      background: #F1F2F5;
+    }
+
+    .ep-btn.active {
+      background: var(--ep-color);
+      color: #FFFFFF;
+      border-color: var(--ep-color);
+      font-weight: 600;
+    }
+
+    .ep-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(35, 31, 32, 0.08);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .ep-btn.active .ep-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .main-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .ep-banner {
+      background: var(--ep-color);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .ep-unit-chip {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .ep-banner h2 {
+      margin: 0;
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 700;
+    }
+
+    .ep-meta-note {
+      font-size: 12px;
+      background: rgba(35, 31, 32, 0.25);
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: #FFFFFF;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #EFEFF2;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 11px 12px;
+      background: var(--ep-color);
+      color: #FFFFFF;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    thead th:first-child { border-top-left-radius: 8px; }
+    thead th:last-child { border-top-right-radius: 8px; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr:hover {
+      background: #F8F9FB;
+    }
+
+    tbody tr.selected-row {
+      background: rgba(237, 22, 94, 0.06);
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      vertical-align: middle;
+    }
+
+    .word-num {
+      color: var(--muted);
+      font-weight: 600;
+      width: 44px;
+    }
+
+    .word-en {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .word-pos {
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .speak-btn {
+      border: 1px solid var(--border);
+      background: #FAFAFB;
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .speak-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .mastered-btn {
+      border: 1px solid var(--border);
+      background: #FAFAFB;
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .mastered-btn:hover {
+      border-color: var(--mint);
+      color: #164E3A;
+    }
+
+    .mastered-btn.active {
+      background: rgba(96, 194, 159, 0.2);
+      border-color: var(--mint);
+      color: #164E3A;
+      font-weight: 600;
+    }
+
+    .sentence-box {
+      border-left: 4px solid var(--ep-color);
+      background: #FAFAFB;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sentence-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .sample-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #EAECEF;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .ex-en {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 4px 0;
+    }
+
+    .ex-en mark {
+      background: rgba(245, 127, 34, 0.22);
+      color: var(--ink);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    .ex-th {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .builder-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .builder-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .builder-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .builder-input:focus {
+      outline: 2px solid var(--ep-color);
+      border-color: transparent;
+    }
+
+    .btn-primary {
+      background: var(--ep-color);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #F1F2F5;
+    }
+
+    .feedback-msg {
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .feedback-ok {
+      background: rgba(96, 194, 159, 0.18);
+      color: #1B5E46;
+      border: 1px solid var(--mint);
+    }
+
+    .feedback-warn {
+      background: rgba(245, 127, 34, 0.14);
+      color: #8A4107;
+      border: 1px solid var(--orange);
+    }
+
+    .saved-sentences {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .saved-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flashcard-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .flashcard {
+      width: 100%;
+      max-width: 560px;
+      min-height: 270px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      transition: transform 0.45s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: #FFFFFF;
+      border: 2px solid var(--ep-color);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: #FAFAFB;
+    }
+
+    .fc-word {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 8px 0 4px;
+    }
+
+    .fc-phonetic {
+      font-size: 16px;
+      color: var(--ep-color);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .fc-meaning {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .fc-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .quiz-options {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FAFAFB;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--ep-color);
+      background: #FFFFFF;
+    }
+
+    .quiz-opt.correct {
+      background: rgba(96, 194, 159, 0.22);
+      border-color: var(--mint);
+      color: #164E3A;
+      font-weight: 700;
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(237, 22, 94, 0.14);
+      border-color: var(--pink);
+      color: #8A0E38;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-title-group">
+      <h1 class="brand-title">500 VOCAB SPEAK UP</h1>
+      <span class="brand-pill">รวมศัพท์ 500 คำ</span>
+    </div>
+    <div class="brand-logo-wrap">
+      <img src="data:image/jpeg;base64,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" alt="KRU DEW ENGLISH">
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="workspace">
+    <aside class="sidebar">
+      <p class="sidebar-section-title">สถิติการฝึกฝน (บันทึกอัตโนมัติ)</p>
+      <div class="stats-card">
+        <div class="progress-track" title="ความคืบหน้าคำศัพท์ที่จำได้แล้ว">
+          <div id="masteredProgressFill" class="progress-fill"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statMasteredVal">0 / 500</div>
+            <div class="stat-lbl">คำศัพท์ที่จำได้แล้ว</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statQuizVal">0%</div>
+            <div class="stat-lbl" id="statQuizLbl">Quiz (0 ครั้ง)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statSentencesVal">0</div>
+            <div class="stat-lbl">ประโยคที่แต่งเอง</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statBestQuizVal">-</div>
+            <div class="stat-lbl">คะแนนสูงสุด</div>
+          </div>
+        </div>
+        <div class="stats-footer">
+          <span id="storageStatusText">บันทึกในเบราว์เซอร์</span>
+          <button type="button" id="resetStatsBtn" class="reset-stats-btn">ล้างสถิติ</button>
+        </div>
+      </div>
+
+      <p class="sidebar-section-title">ค้นหาคำศัพท์ (500 คำ)</p>
+      <input type="search" id="searchInput" class="search-box" placeholder="พิมพ์คำศัพท์ หรือ คำแปล...">
+
+      <p class="sidebar-section-title">เลือกบทเรียน (Unit)</p>
+      <select id="unitSelect" class="unit-select" aria-label="เลือกบทเรียน">
+        <option value="all">ทุกบทเรียน (Unit 1–7)</option>
+      </select>
+
+      <p class="sidebar-section-title">หมวดหมู่ (EP 1–25)</p>
+      <div id="epList" class="ep-list"></div>
+    </aside>
+
+    <main class="main-panel">
+      <section class="ep-banner">
+        <div>
+          <span id="bannerUnit" class="ep-unit-chip">Unit 1: KD School Assembly</span>
+          <h2 id="bannerTitle">EP 1: Appearances ลักษณะภายนอก</h2>
+        </div>
+        <div class="ep-meta-note" id="bannerCount">20 คำศัพท์</div>
+      </section>
+
+      <div class="mode-tabs" role="tablist">
+        <button class="tab-btn active" data-mode="vocab" role="tab">คลังคำศัพท์ &amp; แต่งประโยค</button>
+        <button class="tab-btn" data-mode="flashcard" role="tab">Flashcards</button>
+        <button class="tab-btn" data-mode="quiz" role="tab">แบบทดสอบ (Quiz)</button>
+      </div>
+
+      <section id="mode-vocab" class="card">
+        <div id="sentencePracticeArea" class="sentence-box">
+          <div class="sentence-box-header">
+            <div>
+              <strong id="selWordTitle" style="font-size:18px;">oval</strong>
+              <span id="selWordPos" class="word-pos">(adj.)</span>
+              <span id="selWordPhonetic" style="color:var(--ep-color);font-weight:600;margin-left:6px;">โอเฟวิล</span>
+              <span id="selWordMeaning" style="margin-left:6px;">— รูปไข่</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="sample-tag">ตัวอย่างประโยคแต่งเสริมเพื่อการฝึกฝน</span>
+              <button type="button" class="speak-btn" id="speakSentenceBtn">🔊 ฟังประโยค</button>
+            </div>
+          </div>
+          <p class="ex-en" id="selExEn"></p>
+          <p class="ex-th" id="selExTh"></p>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+
+          <form id="builderForm" class="builder-form">
+            <label for="userSentenceInput" style="font-size:13px;font-weight:600;">
+              ฝึกแต่งประโยคด้วยคำว่า "<span id="targetWordLabel">oval</span>":
+            </label>
+            <div class="builder-row">
+              <input type="text" id="userSentenceInput" class="builder-input" placeholder="เช่น She has an oval face." autocomplete="off">
+              <button type="submit" class="btn-primary">ตรวจ &amp; บันทึก</button>
+            </div>
+            <div id="builderFeedback" class="feedback-msg hidden"></div>
+          </form>
+          <div id="savedSentencesList" class="saved-sentences"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ลำดับ</th>
+                <th>คำศัพท์</th>
+                <th>คำอ่าน</th>
+                <th>ประเภท</th>
+                <th>คำแปล</th>
+                <th>ฟังเสียง</th>
+                <th>สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody"></tbody>
+          </table>
+          <div id="vocabEmptyState" class="empty-state hidden">ไม่พบคำศัพท์ที่ตรงกับคำค้นหา</div>
+        </div>
+      </section>
+
+      <section id="mode-flashcard" class="card hidden">
+        <div class="flashcard-stage">
+          <div style="font-size:13px;color:var(--muted);">คลิกที่การ์ดเพื่อพลิกดูคำอ่าน คำแปล และประโยคตัวอย่าง</div>
+          <div class="flashcard" id="flashcardEl" tabindex="0" role="button" aria-label="พลิกการ์ดคำศัพท์">
+            <div class="flashcard-inner">
+              <div class="flashcard-face">
+                <span id="fcPos" class="sample-tag">(adj.)</span>
+                <div id="fcWord" class="fc-word">oval</div>
+                <button type="button" class="speak-btn" id="fcSpeakBtn">🔊 ฟังเสียงคำศัพท์</button>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div id="fcPhonetic" class="fc-phonetic">โอเฟวิล</div>
+                <div id="fcMeaning" class="fc-meaning">รูปไข่</div>
+                <div id="fcExEn" class="ex-en" style="font-size:14px;"></div>
+                <div id="fcExTh" class="ex-th" style="font-size:13px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="fc-controls">
+            <button type="button" class="btn-secondary" id="fcPrevBtn">← ก่อนหน้า</button>
+            <span id="fcCounter" style="font-weight:600;font-size:14px;min-width:64px;text-align:center;">1 / 20</span>
+            <button type="button" class="btn-secondary" id="fcNextBtn">ถัดไป →</button>
+            <button type="button" class="btn-secondary" id="fcShuffleBtn">🔀 สลับลำดับ</button>
+            <button type="button" class="mastered-btn" id="fcMasteredBtn">✓ จำได้แล้ว</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="mode-quiz" class="card hidden">
+        <div class="quiz-header">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <label for="quizTypeSelect" style="font-size:14px;font-weight:600;">รูปแบบ:</label>
+            <select id="quizTypeSelect" class="unit-select" style="width:auto;margin:0;padding:7px 12px;">
+              <option value="meaning">ทายความหมาย (Word → Thai)</option>
+              <option value="blank">เติมคำในประโยค (Fill in the Blank)</option>
+            </select>
+          </div>
+          <div style="font-size:14px;font-weight:700;">
+            ข้อที่ <span id="quizProgress">1/10</span> · คะแนน <span id="quizScore" style="color:var(--mint);">0</span>
+          </div>
+        </div>
+
+        <div id="quizBody">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h3 id="quizPrompt" style="margin:0;font-size:20px;"></h3>
+            <button type="button" class="speak-btn" id="quizSpeakBtn">🔊 ฟังเสียง</button>
+          </div>
+          <p id="quizSubPrompt" style="margin:6px 0 0;color:var(--muted);font-size:14px;"></p>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" class="feedback-msg hidden" style="margin-top:14px;"></div>
+          <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+            <button type="button" class="btn-primary hidden" id="quizNextBtn">ข้อถัดไป →</button>
+          </div>
+        </div>
+
+        <div id="quizResult" class="empty-state hidden">
+          <h3 style="margin:0 0 8px;font-size:22px;color:var(--ink);">สรุปคะแนนแบบทดสอบ</h3>
+          <p id="quizFinalScore" style="font-size:18px;font-weight:700;color:var(--ep-color);margin:0 0 16px;"></p>
+          <button type="button" class="btn-primary" id="quizRetryBtn">ทำแบบทดสอบอีกครั้ง</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const UNITS = [
+  { id: 1, name: "Unit 1: KD School Assembly" },
+  { id: 2, name: "Unit 2: Lifestyles in Paris" },
+  { id: 3, name: "Unit 3: Food Paradise" },
+  { id: 4, name: "Unit 4: A Journey of the Pirate" },
+  { id: 5, name: "Unit 5: The Secret Life of a Traveler" },
+  { id: 6, name: "Unit 6: KD Company Unlimited" },
+  { id: 7, name: "Unit 7: KD Health Center" }
+];
+
+const EPS = [
+  { ep: 1, unit: 1, title: "EP 1: Appearances ลักษณะภายนอก", color: "#ED165E" },
+  { ep: 2, unit: 1, title: "EP 2: Personalities อุปนิสัย", color: "#61519E" },
+  { ep: 3, unit: 1, title: "EP 3: Feelings ความรู้สึกต่าง ๆ", color: "#F57F22" },
+  { ep: 4, unit: 1, title: "EP 4: Relationships ความสัมพันธ์", color: "#ED165E" },
+  { ep: 5, unit: 2, title: "EP 5: Fashion and Styles แฟชั่นและสไตล์", color: "#61519E" },
+  { ep: 6, unit: 2, title: "EP 6: Music and Movies ดนตรีและภาพยนตร์", color: "#F57F22" },
+  { ep: 7, unit: 2, title: "EP 7: Daily Routines กิจวัตรประจำวัน", color: "#ED165E" },
+  { ep: 8, unit: 2, title: "EP 8: Hobbies งานอดิเรก", color: "#61519E" },
+  { ep: 9, unit: 3, title: "EP 9: In a Kitchen ในห้องครัว", color: "#F57F22" },
+  { ep: 10, unit: 3, title: "EP 10: In a Restaurant ในร้านอาหาร", color: "#ED165E" },
+  { ep: 11, unit: 3, title: "EP 11: Food Feedback การติชมอาหาร", color: "#61519E" },
+  { ep: 12, unit: 4, title: "EP 12: Places สถานที่ต่าง ๆ", color: "#F57F22" },
+  { ep: 13, unit: 4, title: "EP 13: Directions and Transportation ทิศทางและวิธีการเดินทาง", color: "#ED165E" },
+  { ep: 14, unit: 4, title: "EP 14: Weather สภาพอากาศ", color: "#61519E" },
+  { ep: 15, unit: 5, title: "EP 15: At the Airport ที่สนามบิน", color: "#F57F22" },
+  { ep: 16, unit: 5, title: "EP 16: Accommodations ที่พัก", color: "#ED165E" },
+  { ep: 17, unit: 5, title: "EP 17: Travel Activities กิจกรรมการท่องเที่ยว", color: "#61519E" },
+  { ep: 18, unit: 5, title: "EP 18: In a Store ในร้านค้า", color: "#F57F22" },
+  { ep: 19, unit: 5, title: "EP 19: Selling and Buying การขายและการซื้อ", color: "#ED165E" },
+  { ep: 20, unit: 6, title: "EP 20: Occupations อาชีพต่าง ๆ", color: "#61519E" },
+  { ep: 21, unit: 6, title: "EP 21: Work Duties หน้าที่ในที่ทำงาน", color: "#F57F22" },
+  { ep: 22, unit: 6, title: "EP 22: Office Equipment อุปกรณ์สำนักงาน", color: "#ED165E" },
+  { ep: 23, unit: 7, title: "EP 23: Exercise การออกกำลังกาย", color: "#61519E" },
+  { ep: 24, unit: 7, title: "EP 24: Sicknesses การเจ็บไข้ได้ป่วย", color: "#F57F22" },
+  { ep: 25, unit: 7, title: "EP 25: In a Hospital ในโรงพยาบาล", color: "#ED165E" }
+];
+
+const RAW_VOCAB = [
+  [1,1,"oval","โอเฟวิล","(adj.)","รูปไข่"],
+  [2,1,"square-shaped","สแควร์เชพทฺ","(adj.)","รูปเหลี่ยม"],
+  [3,1,"nose bridge","โนซฺ บริดจฺ","(n.)","สันจมูก"],
+  [4,1,"pointed","พอยนฺติด","(adj.)","(จมูก) โด่ง"],
+  [5,1,"mole","โมลฺ","(n.)","ไฝ"],
+  [6,1,"monolid","มอเนอะลิด","(n., adj.)","ตาชั้นเดียว"],
+  [7,1,"double lid","ดับเบิล ลิด","(n., adj.)","ตาสองชั้น"],
+  [8,1,"bald","บอลดฺ","(adj.)","หัวล้าน"],
+  [9,1,"curly","เคอร์ลิ","(adj.)","(ผม) เป็นลอน, หยิก"],
+  [10,1,"messy","เม็ซซิ","(adj.)","ยุ่งเหยิง"],
+  [11,1,"blond","บลอนดฺ","(adj.)","(สีผม) บลอนด์ทอง"],
+  [12,1,"dark","ดาร์ค","(adj.)","(สีผม, ผิว) เข้ม"],
+  [13,1,"fair","แฟร์","(adj.)","(ผิว) ขาวมาก, (สีผม) โทนสว่าง"],
+  [14,1,"height","ไฮทฺ","(n.)","ส่วนสูง"],
+  [15,1,"gangling","แกงกลิง","(adj.)","ผอมสูงเก้งก้าง"],
+  [16,1,"petite","เพอะทีท","(adj.)","ตัวเล็ก (ผู้หญิง)"],
+  [17,1,"muscular","มัสคยิวเลอร์","(adj.)","กำยำ, มีกล้ามเนื้อ"],
+  [18,1,"underweight","อันเดอร์เวท","(adj.)","น้ำหนักน้อยไป, น้ำหนักต่ำกว่าเกณฑ์"],
+  [19,1,"overweight","โอเฟวอร์เวท","(adj.)","น้ำหนักเกิน"],
+  [20,1,"attractive","เออะแทรคทิฟ","(adj.)","หน้าตาดี, น่าดึงดูด"],
+  [21,2,"cheerful","เชียร์เฟิล","(adj.)","ร่าเริง"],
+  [22,2,"energetic","เอ็นเนอร์เจ็ดดิค","(adj.)","กระฉับกระเฉง"],
+  [23,2,"hardworking","ฮาร์ดเวอร์คิง","(adj.)","ขยัน"],
+  [24,2,"polite","เพอะไลทฺ","(adj.)","สุภาพ"],
+  [25,2,"disciplined","ดิสเซอะพลินดฺ","(adj.)","มีวินัย"],
+  [26,2,"talkative","ทอเคอะดิฟว","(adj.)","ช่างพูด, คุยเก่ง"],
+  [27,2,"sociable","โซเชอะเบิล","(adj.)","ชอบเข้าสังคม"],
+  [28,2,"outgoing","อาวทฺโกอิง","(adj.)","ชอบเข้าสังคม"],
+  [29,2,"playful","เพลเฟิล","(adj.)","ขี้เล่น"],
+  [30,2,"childish","ชายลดิช","(adj.)","ทำตัวเป็นเด็ก, ไม่เป็นผู้ใหญ่"],
+  [31,2,"immature","อิมเมอะชัวร์","(adj.)","ทำตัวเป็นเด็ก, ไม่เป็นผู้ใหญ่"],
+  [32,2,"generous","เจ็นเนอร์เริส","(adj.)","เอื้อเฟื้อ"],
+  [33,2,"ambitious","แอมบิชเชิส","(adj.)","ทะเยอทะยาน"],
+  [34,2,"determined","ดิเทอร์มินดฺ","(adj.)","มุ่งมั่น"],
+  [35,2,"intense","อินเท็นสฺ","(adj.)","จริงจัง, คร่ำเคร่ง"],
+  [36,2,"selfish","เซ็ลฟิช","(adj.)","เห็นแก่ตัว"],
+  [37,2,"egoistic","อีโกอิสุติค","(adj.)","เห็นแก่ตัว"],
+  [38,2,"spoiled","สปอยลดฺ","(adj.)","เอาแต่ใจ"],
+  [39,2,"moody","มูดิ","(adj.)","อารมณ์แปรปรวน, เอาแน่เอานอนไม่ได้"],
+  [40,2,"erratic","อิแรดดิค","(adj.)","อารมณ์แปรปรวน, คาดเดาไม่ถูก"],
+  [41,3,"calm","คาม","(adj.)","(จิตใจ) สงบ, นิ่ง"],
+  [42,3,"content","เคินเท็นทฺ","(adj.)","พอใจ, มีความสุขดี"],
+  [43,3,"refreshed","ริเฟร์ชทฺ","(adj.)","สดชื่นขึ้น"],
+  [44,3,"energized","เอ็นเนอร์ไจซดฺ","(adj.)","สดชื่น, มีพลัง"],
+  [45,3,"grateful","เกรทเฟิล","(adj.)","ซาบซึ้ง"],
+  [46,3,"thrilled","ธริลดฺ","(adj.)","ตื่นเต้นมาก"],
+  [47,3,"astonished","เออะสตอนิชทฺ","(adj.)","อึ้ง, ประหลาดใจมาก"],
+  [48,3,"relieved","ริลีฟวดฺ","(adj.)","ผ่อนคลาย, โล่งอก"],
+  [49,3,"depressed","ดิเพร์สทฺ","(adj.)","เศร้ามาก, เครียด"],
+  [50,3,"miserable","มิซเซอร์เรอะเบิล","(adj.)","ไม่มีความสุข, เป็นทุกข์"],
+  [51,3,"confused","เคินฟยูซดฺ","(adj.)","สับสน"],
+  [52,3,"overwhelmed","โอเฟวอร์เว็ลมดฺ","(adj.)","ตกตะลึง, ล้นหลาม, ท่วมท้น"],
+  [53,3,"disappointed","ดิสเซอะพอยนฺติด","(adj.)","ผิดหวัง"],
+  [54,3,"terrified","แทร์เรอะฟายดฺ","(adj.)","กลัว...มาก"],
+  [55,3,"nervous","เนอร์เวิส","(adj.)","ประหม่า"],
+  [56,3,"anxious","แองคุเชิส","(adj.)","ประหม่าและกังวล"],
+  [57,3,"embarrassed","อิมแบร์เริสทฺ","(adj.)","อับอาย"],
+  [58,3,"guilty","กิลทิ","(adj.)","รู้สึกผิด"],
+  [59,3,"jealous","เจ็ลเลิส","(adj.)","หึงหวง, อิจฉาอยากได้"],
+  [60,3,"exhausted","อิกซอสุติด","(adj.)","เหนื่อยมาก"],
+  [61,4,"niece","นีส","(n.)","หลานสาว"],
+  [62,4,"nephew","เน็ฟยูว","(n.)","หลานชาย"],
+  [63,4,"adoptive father","เออะดอพทิฟว ฟาเดอร์","(n.)","พ่อบุญธรรม"],
+  [64,4,"fiancé","ฟีออนเซ","(n.)","คู่หมั้น"],
+  [65,4,"engaged","อินเกจจฺ","(adj.)","หมั้น"],
+  [66,4,"married","แมร์ริดฺ","(adj.)","แต่งงาน, สมรส"],
+  [67,4,"best man","เบ็สทฺ แมน","(n.)","เพื่อนเจ้าบ่าว"],
+  [68,4,"bridesmaid","ไบรดฺซเมด","(n.)","เพื่อนเจ้าสาว"],
+  [69,4,"single","ซิงเกิล","(adj.)","โสด"],
+  [70,4,"widowed","วิดโดดฺ","(adj.)","หม้าย"],
+  [71,4,"divorced","ดิวอร์สทฺ","(adj.)","หย่าร้าง"],
+  [72,4,"loyal","ลอยเยิล","(adj.)","ซื่อสัตย์, ภักดี"],
+  [73,4,"faithful","เฟธเฟิล","(adj.)","ซื่อสัตย์ (ต่อการสมรส)"],
+  [74,4,"affair","เออะแฟร์","(n.)","ชู้รัก, สถานการณ์ที่ไม่ควร"],
+  [75,4,"betray","บิเทร","(v.)","ทรยศ, หักหลัง"],
+  [76,4,"crush","ครัช","(n.)","คนที่แอบชอบ, การแอบชอบ"],
+  [77,4,"date","เดท","(n., v.)","คนคุย (จีบกัน), ออกเดต"],
+  [78,4,"colleague","คอลีก","(n.)","เพื่อนร่วมงาน"],
+  [79,4,"classmate","แคลสฺเมท","(n.)","เพื่อนร่วมชั้น"],
+  [80,4,"acquaintance","เออะเควนเทินสฺ","(n.)","คนรู้จัก"],
+  [81,5,"floppy hat","ฟลอพิ แฮท","(n.)","หมวกปีกกว้าง"],
+  [82,5,"beret hat","เบอะเร แฮท","(n.)","หมวกเบเร่ต์"],
+  [83,5,"fur","เฟอร์","(n.)","ขนสัตว์ (ยาว)"],
+  [84,5,"wool","วุล","(n.)","ขนสัตว์"],
+  [85,5,"sweater","สเว็ดเดอร์","(n.)","เสื้อกันหนาว (สวมหัว)"],
+  [86,5,"hoodie","ฮุดดิ","(n.)","เสื้อฮู้ด (เสื้อกันหนาวมีหมวก)"],
+  [87,5,"pajamas","เพอะจาเมิซ","(n.)","ชุดนอน"],
+  [88,5,"sneakers","สนีเคอร์ซฺ","(n.)","รองเท้าผ้าใบ"],
+  [89,5,"sandals","แซนเดิลซฺ","(n.)","รองเท้าแตะ (แบบหูคีบ)"],
+  [90,5,"heels","ฮีลซฺ","(n.)","รองเท้าส้นสูง"],
+  [91,5,"loafers","โลเฟอร์ซฺ","(n.)","รองเท้าหนังส้นเตี้ย"],
+  [92,5,"spotted","สปอดิด","(adj.)","ลายจุด"],
+  [93,5,"striped","สไตรพทฺ","(adj.)","ลายทาง"],
+  [94,5,"plaid","แพลด","(n., adj.)","ลายสก๊อต"],
+  [95,5,"fashionable","แฟชเชินเนอะเบิล","(adj.)","ทันสมัย, อินเทร็นด์"],
+  [96,5,"loose","ลูส","(v., adj.)","หลวม"],
+  [97,5,"tight","ไททฺ","(adj.)","คับ, แน่น"],
+  [98,5,"fit","ฟิท","(n., v., adj.)","พอดี, เหมาะสม"],
+  [99,5,"smart casual","สมาร์ท แคชชัวลฺ","(adj.)","กึ่งทางการ"],
+  [100,5,"formal","ฟอร์เมิล","(adj.)","เป็นทางการ"],
+  [101,6,"genre","ชอนเรอะ","(n.)","ประเภท, แนว"],
+  [102,6,"trailer","เทรเลอร์","(n.)","ตัวอย่างหนัง"],
+  [103,6,"horror","ฮอร์เรอร์","(n.)","(หนัง) สยองขวัญ"],
+  [104,6,"thriller","ธริลเลอร์","(n.)","(หนัง) ระทึกขวัญ"],
+  [105,6,"mystery","มิสุเตอร์ริ","(n.)","(หนัง) แนวลึกลับ"],
+  [106,6,"tragedy","แทรจเจอะดิ","(n.)","(หนัง) โศกนาฏกรรม"],
+  [107,6,"plot twist","พล็อท ทวิสทฺ","(n.)","(หนัง) จบแบบหักมุม"],
+  [108,6,"prequel","พรีเควิล","(n.)","(หนัง/หนังสือ) ปฐมบท"],
+  [109,6,"sequel","ซีเควิล","(n.)","(หนัง/หนังสือ) ภาคต่อ"],
+  [110,6,"guitarist","กิทาร์ริสทฺ","(n.)","มือกีตาร์"],
+  [111,6,"drummer","ดรัมเมอร์","(n.)","มือกลอง"],
+  [112,6,"live concert","ไลฟว คอนเสิร์ท","(n.)","คอนเสิร์ตการแสดงสด"],
+  [113,6,"catchy","แคทชุชิ","(adj.)","ติดหู"],
+  [114,6,"latest","เลดิสทฺ","(adj.)","ล่าสุด"],
+  [115,6,"famous","เฟเมิส","(adj.)","ชื่อเสียงโด่งดัง"],
+  [116,6,"highest-grossing","ไฮเอิร์สทฺโกรสซิง","(adj.)","ทำเงินสูงสุด"],
+  [117,6,"first-rate","เฟิร์สทฺเรท","(adj.)","คุณภาพเยี่ยม"],
+  [118,6,"third-rate","เธิร์ดเรท","(adj.)","คุณภาพต่ำ"],
+  [119,6,"cliché","คลีเช","(adj.)","ซ้ำซากจำเจ, ดาษดื่น"],
+  [120,6,"inspirational","อินสเปอะเรเชินเนิล","(adj.)","ที่สร้างแรงบันดาลใจ"],
+  [121,7,"make the bed","เมค เดอะ เบ็ด","(v.)","เก็บที่นอน, จัดเตียง"],
+  [122,7,"shave","เชฟว","(v.)","โกน"],
+  [123,7,"floss","ฟลอส","(n., v.)","ไหมขัดฟัน, ขัดฟัน"],
+  [124,7,"scrub","สกรับ","(v.)","ขัด (ผิว)"],
+  [125,7,"get dressed","เก็ท เดร์สทฺ","(v.)","แต่งตัว"],
+  [126,7,"put on makeup","พุท ออน เมคคัพ","(v.)","แต่งหน้า"],
+  [127,7,"take vitamins","เทค ไวเดอะมินซฺ","(v.)","กินวิตามิน"],
+  [128,7,"brew coffee","บรู คอฟิ","(v.)","ชงกาแฟ"],
+  [129,7,"finish","ฟินนิช","(v.)","ทำ...เสร็จ"],
+  [130,7,"pick up","พิค อัพ","(v.)","เก็บ (ของขึ้นมา), แวะรับ"],
+  [131,7,"do laundry","ดู ลอนดริ","(v.)","ซักผ้า"],
+  [132,7,"vacuum","แฟวคคยูม","(v.)","ดูดฝุ่น"],
+  [133,7,"tidy","ไทดิ","(v.)","เก็บ (ของให้เรียบร้อย)"],
+  [134,7,"wipe","ไวพฺ","(v.)","เช็ด"],
+  [135,7,"sweep","สวีพ","(v.)","กวาด"],
+  [136,7,"rinse","รินสฺ","(v.)","บ้วนปาก, ล้างออก"],
+  [137,7,"empty","เอ็มพุทิ","(v.)","เอา...ไปทิ้ง, เอาของออกจาก..."],
+  [138,7,"walk the dog","วอค เดอะ ดอก","(v.)","พาสุนัขไปเดิน"],
+  [139,7,"feed","ฟีด","(v.)","ให้อาหาร"],
+  [140,7,"stay up","สเต อัพ","(v.)","นอนดึก"],
+  [141,8,"enjoy","อินจอย","(v.)","ชอบ (การทำ), เพลิดเพลิน"],
+  [142,8,"prefer","พริเฟอร์","(v.)","ชอบ...มากกว่า"],
+  [143,8,"baking","เบคิง","(n.)","การทำขนม"],
+  [144,8,"cookery","คุคเคอร์ริ","(n.)","การทำอาหาร"],
+  [145,8,"photography","เฟอะทอเกรอะฟิ","(n.)","การถ่ายภาพ"],
+  [146,8,"archery","อาร์เชอร์ริ","(n.)","การยิงธนู"],
+  [147,8,"handicraft","แฮนดิแครฟทฺ","(n.)","งานฝีมือ"],
+  [148,8,"knit","นิท","(v.)","ถัก"],
+  [149,8,"pottery","พอเดอร์ริ","(n.)","การทำเครื่องปั้นดินเผา"],
+  [150,8,"model","มอเดิล","(v.)","ปั้น"],
+  [151,8,"garden","การ์เดิน","(v., n.)","ทำสวน, สวน"],
+  [152,8,"collect","เคอะเล็คทฺ","(v.)","สะสม"],
+  [153,8,"stargaze","สตาร์เกซฺ","(v.)","ดูดาว"],
+  [154,8,"martial arts","มาร์เชิล อาร์ทสฺ","(n.)","ศิลปะการต่อสู้"],
+  [155,8,"outdoors","อาวทดอร์ซฺ","(n.)","กิจกรรมกลางแจ้ง"],
+  [156,8,"cycling","ซายคลิง","(n.)","การปั่นจักรยาน"],
+  [157,8,"fishing","ฟิชชิง","(n.)","การตกปลา"],
+  [158,8,"sailing","เซลิง","(n.)","การแล่นเรือใบ"],
+  [159,8,"trekking","เทร์คคิง","(n.)","การเดินป่า"],
+  [160,8,"birdwatching","เบิร์ดวอชิง","(n.)","การส่องนก"],
+  [161,9,"cutting board","คัดดิง บอร์ด","(n.)","เขียง"],
+  [162,9,"tablespoon","เทเบิลสปูน","(n.)","ช้อนโต๊ะ"],
+  [163,9,"wok","วอค","(n.)","กระทะจีน"],
+  [164,9,"saucepan","ซอสเพิน","(n.)","หม้อมีด้าม"],
+  [165,9,"rice cooker","ไรสฺ คุคเคอร์","(n.)","หม้อหุงข้าว"],
+  [166,9,"oven","อัฟเฟวิน","(n.)","เตาอบ"],
+  [167,9,"stove","สโตฟว","(n.)","เตา"],
+  [168,9,"stove hood","สโตฟว ฮุด","(n.)","เครื่องดูดควัน"],
+  [169,9,"blender","เบล็นเดอร์","(n.)","เครื่องปั่น"],
+  [170,9,"ladle","เลเดิล","(n.)","ทัพพี"],
+  [171,9,"spatula","สแปทเชอะเลอะ","(n.)","ตะหลิว"],
+  [172,9,"grill","กริล","(v.)","ย่าง"],
+  [173,9,"stir-fry","สเตอร์ฟราย","(v.)","ผัด"],
+  [174,9,"melt","เม็ลทฺ","(v., adj.)","ละลาย"],
+  [175,9,"squeeze","สควีซฺ","(v.)","คั้น, บีบ"],
+  [176,9,"peel","พีล","(v.)","ปอก (เปลือก, ผิว)"],
+  [177,9,"steam","สตีม","(v.)","นึ่ง"],
+  [178,9,"spread","สเปร์ด","(v.)","ทาให้ทั่ว, ปาด"],
+  [179,9,"pour","พัวร์","(v.)","เท"],
+  [180,9,"sprinkle","สปริงเคิล","(v.)","โรย"],
+  [181,10,"dine-in","ไดนฺอิน","(adj.)","ทานที่ร้าน"],
+  [182,10,"takeout","เทคคาวทฺ","(n.)","อาหารนำกลับบ้าน"],
+  [183,10,"cutlery","คัทเลอร์ริ","(n.)","อุปกรณ์ช้อนส้อม"],
+  [184,10,"coaster","โคสุเตอร์","(n.)","ที่รองแก้ว"],
+  [185,10,"napkin","แนพคิน","(n.)","ผ้าเช็ดปาก"],
+  [186,10,"seasoning","ซีเซินนิง","(n.)","เครื่องปรุงรส (ตอนทำอาหาร)"],
+  [187,10,"dressing","เดร์สซิง","(n.)","น้ำสลัด, น้ำราด"],
+  [188,10,"cilantro","เซอะแลนโทร","(n.)","ผักชี"],
+  [189,10,"eggplant","เอ็กแพลนทฺ","(n.)","มะเขือยาว"],
+  [190,10,"bamboo shoot","แบมบู ชูท","(n.)","หน่อไม้"],
+  [191,10,"bean sprout","บีน สปราวทฺ","(n.)","ถั่วงอก"],
+  [192,10,"cabbage","แคบบิจจฺ","(n.)","กะหล่ำปลี"],
+  [193,10,"spring onion","สปริง อันเนียน","(n.)","ต้นหอม"],
+  [194,10,"pork rib","พอร์ค ริบ","(n.)","ซี่โครงหมู"],
+  [195,10,"scallop","สแกลเลิพ","(n.)","หอยเชลล์"],
+  [196,10,"oyster","ออยสุเตอร์","(n.)","หอยนางรม"],
+  [197,10,"sirloin","เซอร์ลอยนฺ","(n.)","เนื้อสันนอก"],
+  [198,10,"drumstick","ดรัมสติค","(n.)","น่อง (ไก่)"],
+  [199,10,"filet","ฟิเล","(n.)","(เนื้อ, ปลา) หั่นชิ้น"],
+  [200,10,"curry","เคอร์ริ","(n.)","แกง"],
+  [201,11,"condiment","คอนเดอะเมินทฺ","(n.)","เครื่องปรุง"],
+  [202,11,"taste","เทสทฺ","(n., v.)","รสชาติ, มีรส, ชิม"],
+  [203,11,"flavor","เฟลเวอร์","(n., v.)","รส, กลิ่น, ปรุงรส"],
+  [204,11,"salty","ซอลดิ","(adj.)","รสเค็ม"],
+  [205,11,"spicy","สไปซิ","(adj.)","เผ็ด"],
+  [206,11,"tasty","เทสุติ","(adj.)","รสชาติดี, อร่อยเข้มข้น"],
+  [207,11,"plain","เพลน","(adj.)","รสจืด, ปรุงง่าย"],
+  [208,11,"mild","ไมลดฺ","(adj.)","รสชาติไม่จัด"],
+  [209,11,"cheesy","ชีซิ","(adj.)","ชีสเยอะ"],
+  [210,11,"greasy","กรีซิ","(adj.)","อมน้ำมัน, มันเลี่ยน"],
+  [211,11,"tender","เท็นเดอร์","(adj.)","นุ่ม"],
+  [212,11,"crunchy","ครันชิ","(adj.)","กรุบกรอบ"],
+  [213,11,"crispy","คริสพิ","(adj.)","กรอบ ๆ"],
+  [214,11,"burnt","เบิร์นทฺ","(adj.)","ไหม้"],
+  [215,11,"overcooked","โอเฟวอร์คุคทฺ","(adj.)","สุกเกินไป (จนแข็งและแห้ง)"],
+  [216,11,"undercooked","อันเดอร์คุคทฺ","(adj.)","ปรุงไม่สุก"],
+  [217,11,"mouth-watering","มาวธฺวอเดอร์ริง","(adj.)","ชวนน้ำลายสอ, น่ากินมาก"],
+  [218,11,"vegetarian","เว็จเจอะแทร์เรียน","(adj., n.)","มังสวิรัติ, คนที่ไม่กินเนื้อสัตว์"],
+  [219,11,"ripe","ไรพฺ","(adj.)","(ผลไม้) สุก"],
+  [220,11,"rotten","รอเทิน","(adj.)","เน่าเสีย"],
+  [221,12,"pier","เพียร์","(n.)","ท่าเรือ (ขนาดเล็ก)"],
+  [222,12,"port","พอร์ท","(n.)","ท่าเรือ (ขนาดใหญ่)"],
+  [223,12,"antique store","แอนทีค สตอร์","(n.)","ร้านขายของเก่า, ร้านของมือสอง"],
+  [224,12,"department store","ดิพาร์ทเมินทฺ สตอร์","(n.)","ห้างสรรพสินค้า"],
+  [225,12,"convenience store","เคินวีเนียนสฺ สตอร์","(n.)","ร้านสะดวกซื้อ"],
+  [226,12,"optical store","ออพทิเคิล สตอร์","(n.)","ร้านขายแว่นตา"],
+  [227,12,"stationery store","สเตเชอะแนร์ริ สตอร์","(n.)","ร้านเครื่องเขียน"],
+  [228,12,"flea market","ฟลี มาร์คิท","(n.)","ตลาดนัด"],
+  [229,12,"grocery store","โกรเซอร์ริ สตอร์","(n.)","ร้านขายของชำ, ร้านขายของสด"],
+  [230,12,"pharmacy","ฟาร์เมอะซิ","(n.)","ร้านขายยา"],
+  [231,12,"confectionary","เคินเฟ็คเชินแนร์ริ","(n.)","ร้านขายขนม"],
+  [232,12,"deli","เด็ลลิ","(n.)","ร้านขายอาหาร (พวกสลัด, ชีส, เนื้อ)"],
+  [233,12,"laundromat","ลอนโดรแมท","(n.)","ร้านซักผ้า (แบบหยอดเหรียญ)"],
+  [234,12,"hair salon","แฮร์ เซอะลอน","(n.)","ร้านเสริมสวย"],
+  [235,12,"barbershop","บาร์เบอร์ชอพ","(n.)","ร้านตัดผมชาย"],
+  [236,12,"amusement park","เออะมยูซุเมินทฺ พาร์ค","(n.)","สวนสนุก"],
+  [237,12,"gas station","แกส สเตเชิน","(n.)","ปั๊มน้ำมัน"],
+  [238,12,"church","เชิร์ทชฺ","(n.)","โบสถ์"],
+  [239,12,"mosque","มอสคฺ","(n.)","มัสยิด"],
+  [240,12,"shrine","ไชรนฺ","(n.)","ศาลเจ้า"],
+  [241,13,"go straight","โก สเตรท","(v.)","ตรงไป"],
+  [242,13,"cross","ครอส","(v.)","ข้าม"],
+  [243,13,"commute","เคอะมยูท","(v.)","เดินทาง (บ้าน-ที่ทำงาน)"],
+  [244,13,"roundabout","ราวดฺเดอะบาวทฺ","(n.)","วงเวียน"],
+  [245,13,"crossroad","ครอสโรด","(n.)","ทางแยก"],
+  [246,13,"crosswalk","ครอสวอค","(n.)","ทางม้าลาย"],
+  [247,13,"bridge","บริดจฺ","(n.)","สะพานข้าม"],
+  [248,13,"footbridge","ฟุทบริดจฺ","(n.)","สะพานลอย"],
+  [249,13,"highway","ไฮเว","(n.)","ทางหลวง"],
+  [250,13,"tollway","โทลเว","(n.)","ทางด่วน"],
+  [251,13,"shortcut","ชอร์ทคัท","(n.)","ทางลัด"],
+  [252,13,"railway","เรลเว","(n.)","ทางรถไฟ"],
+  [253,13,"tunnel","ทันเนิล","(n.)","อุโมงค์"],
+  [254,13,"route","รูท (ราวทฺ)","(n.)","เส้นทาง, (ถนน) สายที่"],
+  [255,13,"traffic light","แทรฟฟิค ไลทฺ","(n.)","(แยก) ไฟแดง, ไฟจราจร"],
+  [256,13,"bicycle","ไบเซอะเคิล","(n.)","จักรยาน"],
+  [257,13,"truck","ทรัค","(n.)","รถกระบะ, รถบรรทุก"],
+  [258,13,"racing car","เรซิง คาร์","(n.)","รถแข่ง"],
+  [259,13,"subway","ซับเว","(n.)","รถไฟใต้ดิน"],
+  [260,13,"platform","แพลทฟอร์ม","(n.)","ชานชาลา"],
+  [261,14,"cloudy","คลาวดิ","(adj.)","มีเมฆหนา"],
+  [262,14,"gloomy","กลูมิ","(adj.)","มืดครึ้ม, ไม่สดใส"],
+  [263,14,"foggy","ฟอกิ","(adj.)","มีหมอกลงจัด"],
+  [264,14,"smoggy","สมอกิ","(adj.)","มีหมอกควัน (เป็นอันตราย)"],
+  [265,14,"hazy","เฮซิ","(adj.)","ไม่แจ่มใส (ด้วยหมอก, ฝุ่นควัน)"],
+  [266,14,"windy","วินดิ","(adj.)","มีลมแรง"],
+  [267,14,"breezy","บรีซิ","(adj.)","มีลมพัดกำลังดี"],
+  [268,14,"stormy","สตอร์มิ","(adj.)","มีพายุ"],
+  [269,14,"thundery","ธันเดอร์ริ","(adj.)","มีฟ้าผ่า"],
+  [270,14,"haily","เฮลิ","(adj.)","มีลูกเห็บ"],
+  [271,14,"drizzly","ดริซลิ","(adj.)","มีฝนปรอย ๆ"],
+  [272,14,"showery","ชาวเวอร์ริ","(adj.)","ฝนตกแรง (ช่วงสั้น ๆ), ฝนไล่ช้าง"],
+  [273,14,"freezing","ฟรีซิง","(adj.)","หนาวมาก"],
+  [274,14,"frosty","ฟรอสุติ","(adj.)","เย็นยะเยือก, เย็นจนจะเป็นน้ำแข็ง"],
+  [275,14,"season","ซีเซิน","(n.)","ฤดูกาล"],
+  [276,14,"winter","วินเดอร์","(n.)","ฤดูหนาว"],
+  [277,14,"spring","สปริง","(n.)","ฤดูใบไม้ผลิ"],
+  [278,14,"summer","ซัมเมอร์","(n.)","ฤดูร้อน"],
+  [279,14,"fall","ฟอล","(n.)","ฤดูใบไม้ร่วง"],
+  [280,14,"the rains","เดอะ เรนซฺ","(n.)","ฤดูฝน"],
+  [281,15,"check-in","เช็คอิน","(n.)","เช็กอิน"],
+  [282,15,"carry-on","แคร์ริออน","(n.)","กระเป๋าที่ถือขึ้นเครื่องได้"],
+  [283,15,"suitcase","สูทเคส","(n.)","กระเป๋าเดินทาง"],
+  [284,15,"oversized","โอเฟวอร์ไซซดฺ","(adj.)","ที่ขนาดเกิน"],
+  [285,15,"excess","เอ็คเซ็ส","(n., adj.)","ที่เกินปริมาณที่กำหนด, ที่เกินจำนวน"],
+  [286,15,"fragile","แฟรจเจิล","(adj.)","ที่แตกหักง่าย"],
+  [287,15,"board","บอร์ด","(v.)","ขึ้นเครื่อง"],
+  [288,15,"take off","เทค ออฟ","(v.)","(เครื่องบิน) ขึ้น, ออก"],
+  [289,15,"land","แลนดฺ","(v.)","(เครื่องบิน) ลงจอด"],
+  [290,15,"terminal","เทอร์เมอะนอล","(n.)","อาคารโดยสาร"],
+  [291,15,"arrival","เออะไรเฟวิล","(n.)","ขาเข้า"],
+  [292,15,"departure","ดิพาร์ทเชอร์","(n.)","ขาออก"],
+  [293,15,"first class","เฟิร์สทฺ แคลส","(n.)","(ตั๋วโดยสาร) ชั้นหนึ่ง"],
+  [294,15,"coach class","โคทชฺ แคลส","(n.)","(ตั๋วโดยสาร) ชั้นประหยัด"],
+  [295,15,"overhead bin","โอเฟวอร์เฮ็ด บิน","(n.)","ช่องเก็บของเหนือที่นั่งโดยสาร"],
+  [296,15,"life vest","ไลฟว เฟว็สทฺ","(n.)","เสื้อชูชีพ"],
+  [297,15,"seat belt","ซีท เบ็ลทฺ","(n.)","เข็มขัดนิรภัย"],
+  [298,15,"customs","คัสเทิมซฺ","(n.)","ศุลกากร"],
+  [299,15,"immigration","อิมเมอะเกรเชิน","(n.)","ด่านตรวจคนเข้าเมือง"],
+  [300,15,"baggage claim","แบกกิจจฺ เคลม","(n.)","จุดรับกระเป๋า"],
+  [301,16,"lodging","ลอจิง","(n.)","ที่พักชั่วคราว"],
+  [302,16,"glamping tent","แกลมพิง เท็นทฺ","(n.)","เต็นท์กระโจม (หรูหรา)"],
+  [303,16,"cabin","แคบบิน","(n.)","บ้านพัก (หลังเล็ก)"],
+  [304,16,"igloo","อิกลู","(n.)","กระท่อมน้ำแข็ง"],
+  [305,16,"bungalow","บังเกิลโล","(n.)","บังกะโล"],
+  [306,16,"villa","วิลเลอะ","(n.)","วิลล่า, บ้านพักแบบส่วนตัว"],
+  [307,16,"lounge","ลาวนจฺ","(n.)","ห้องรับรอง"],
+  [308,16,"single bed","ซิงเกิล เบ็ด","(n.)","เตียงเดี่ยว (1 เตียง)"],
+  [309,16,"twin bed","ทวิน เบ็ด","(n.)","เตียงคู่ (2 เตียง)"],
+  [310,16,"suite","สวีท","(n.)","ห้องสวีท"],
+  [311,16,"city view","ซิดดิ ฟวยู","(n.)","วิวเมือง"],
+  [312,16,"mountain view","มาวนฺเทิน ฟวยู","(n.)","วิวภูเขา"],
+  [313,16,"ocean view","โอเชิน ฟวยู","(n.)","วิวทะเล"],
+  [314,16,"beachfront","บีทชฺฟรันทฺ","(n.)","หน้าหาด"],
+  [315,16,"complimentary","คอมเพลอะเมินเดอร์ริ","(n.)","ของอภินันทนาการ"],
+  [316,16,"amenity kit","เออะเม็นเนอะดิ คิท","(n.)","ชุดสิ่งของอำนวยความสะดวก"],
+  [317,16,"bed sheet","เบ็ด ชีท","(n.)","ผ้าปูเตียง"],
+  [318,16,"pillowcase","พิลโลเคส","(n.)","ปลอกหมอน"],
+  [319,16,"towel","ทาวเอิล","(n.)","ผ้าเช็ดตัว"],
+  [320,16,"toilet paper","ทอยเลิท เพเพอร์","(n.)","กระดาษชำระ, ทิชชู่"],
+  [321,17,"backpacking","แบคแพคคิง","(n.)","การท่องเที่ยวแบบแบ็กแพ็ก"],
+  [322,17,"sightseeing","ไซทฺซีอิง","(n.)","การชมเมือง"],
+  [323,17,"camping","แคมพิง","(n.)","การตั้งแคมป์"],
+  [324,17,"horseback riding","ฮอร์สแบค ไรดิง","(n.)","การขี่ม้า"],
+  [325,17,"skiing","สกีอิง","(n.)","การเล่นสกี"],
+  [326,17,"snowboarding","สโนบอร์ดิง","(n.)","การเล่นสโนว์บอร์ด"],
+  [327,17,"skydiving","สกายไดฟวิง","(n.)","การกระโดดร่ม"],
+  [328,17,"rock climbing","รอค ไคลมิง","(n.)","การปีนเขา"],
+  [329,17,"hot air ballooning","ฮ็อท แอร์ เบอะลูนิง","(n.)","การขึ้นบอลลูน"],
+  [330,17,"sunbathing","ซันเบดิง","(n.)","การอาบแดด"],
+  [331,17,"windsurfing","วินดฺเซอร์ฟิง","(n.)","การเล่นวินด์เซิร์ฟ"],
+  [332,17,"paddleboarding","แพดเพิลบอร์ดิง","(n.)","การพายเรือแบบยืน"],
+  [333,17,"snorkeling","สนอร์เคิลลิง","(n.)","การดำน้ำตื้น"],
+  [334,17,"scuba diving","สกูเบอะ ไดฟวิง","(n.)","การดำน้ำลึก"],
+  [335,17,"cruising","ครูซิง","(n.)","การล่องเรือครูซ"],
+  [336,17,"rafting","แรฟทิง","(n.)","การล่องแก่ง"],
+  [337,17,"kayaking","คายแอคคิง","(n.)","การพายเรือคายัค"],
+  [338,17,"hot spring","ฮ็อท สปริง","(n.)","น้ำพุร้อน"],
+  [339,17,"massage","เมอะซาจจฺ","(n., v.)","การนวด, นวด"],
+  [340,17,"food tour","ฟูด ทัวร์","(n.)","ทัวร์อาหาร"],
+  [341,18,"pastry","เพสตริ","(n.)","ขนมอบ"],
+  [342,18,"dairy","แดร์ริ","(n.)","ผลิตภัณฑ์จากนม"],
+  [343,18,"energy drink","เอ็นเนอร์จิ ดริงคฺ","(n.)","เครื่องดื่มชูกำลัง"],
+  [344,18,"liquor","ลิคเคอร์","(n.)","เหล้า, สุรา"],
+  [345,18,"fragrance","เฟรเกรินสฺ","(n.)","น้ำหอม"],
+  [346,18,"sunscreen","ซันสกรีน","(n.)","ครีมกันแดด"],
+  [347,18,"rubber band","รับเบอะ แบนดฺ","(n.)","ยางรัดผม"],
+  [348,18,"deodorant","ดิโอเดอร์เรินทฺ","(n.)","ผลิตภัณฑ์ระงับกลิ่นกาย"],
+  [349,18,"mouthwash","มาวธฺวอช","(n.)","น้ำยาบ้วนปาก"],
+  [350,18,"tampon","แทมพอน","(n.)","ผ้าอนามัยแบบสอด"],
+  [351,18,"razor","เรเซอร์","(n.)","มีดโกน"],
+  [352,18,"insect repellent","อินเซ็คทฺ ริเพ็ลเลินทฺ","(n.)","(สเปรย์, โลชั่น) กันแมลง"],
+  [353,18,"travel adapter","แทรฟเฟวิล เออะแดพเทอร์","(n.)","ปลั๊กแปลงไฟ"],
+  [354,18,"motion sickness pill","โมเชิน ซิคเนิส พิล","(n.)","ยาแก้เมารถ/เรือ"],
+  [355,18,"select","เซอะเล็คทฺ","(v.)","เลือก"],
+  [356,18,"choose","ชูซฺ","(v.)","เลือก"],
+  [357,18,"compare","เคิมแพร์","(v.)","เปรียบเทียบ"],
+  [358,18,"carry","แคร์ริ","(v.)","ถือ"],
+  [359,18,"deliver","ดิลิฟเฟวอร์","(v.)","ส่ง, มอบ"],
+  [360,18,"shoplift","ชอพลิฟทฺ","(v.)","ขโมยของ"],
+  [361,19,"spend","สเป็นดฺ","(v.)","ใช้ (เงิน, เวลา)"],
+  [362,19,"afford","เออะฟอร์ด","(v.)","ซื้อ...ได้"],
+  [363,19,"price tag","ไพรสฺ แทก","(n.)","ป้ายราคา"],
+  [364,19,"wholesale","โฮลเซล","(n., adj.)","ขายส่ง, ซื้อยกโหล"],
+  [365,19,"bargain","บาร์กิน","(v.)","ต่อรอง, ต่อราคา"],
+  [366,19,"refund","รีฟันดฺ","(n., v.)","เงินคืน, คืนเงิน"],
+  [367,19,"discount","ดิสคาวนทฺ","(n.)","ส่วนลด"],
+  [368,19,"deal","ดีล","(n.)","ข้อเสนอ"],
+  [369,19,"self-checkout","เซ็ลฟฺเช็คอาวทฺ","(n.)","ช่องคิดเงินด้วยตัวเอง"],
+  [370,19,"cash register","แคช เร็จจิสุเตอร์","(n.)","เครื่องคิดเงิน"],
+  [371,19,"payment","เพเมินทฺ","(n.)","การชำระเงิน"],
+  [372,19,"installment","อินสตอลเมินทฺ","(n.)","การผ่อนชำระ"],
+  [373,19,"coupon","คูพอน","(n.)","คูปอง"],
+  [374,19,"voucher","ฟวาวเชอร์","(n.)","บัตรกำนัล"],
+  [375,19,"out of stock","อาวทฺ เอิฟว สตอค","(adj.)","(สินค้า) หมด"],
+  [376,19,"cashless","แคชเลิส","(adj.)","ไร้เงินสด"],
+  [377,19,"change","เชนจจฺ","(n., v.)","เงินทอน, แลกเปลี่ยน"],
+  [378,19,"receipt","ริซีท","(n.)","ใบเสร็จรับเงิน"],
+  [379,19,"cashback","แคชแบค","(n.)","เครดิตเงินคืน"],
+  [380,19,"warranty","วอร์เรินดิ","(n.)","การรับประกัน (สินค้า)"],
+  [381,20,"office worker","ออฟิส เวอร์เคอร์","(n.)","พนักงานออฟฟิศ"],
+  [382,20,"intern","อินเทิร์น","(n.)","เด็กฝึกงาน"],
+  [383,20,"investor","อินเฟวีสเดอร์","(n.)","นักลงทุน"],
+  [384,20,"manager","แมนเนอะเจอร์","(n.)","ผู้จัดการ"],
+  [385,20,"secretary","เช็คเรอะแทร์ริ","(n.)","เลขานุการ"],
+  [386,20,"engineer","เอ็นจิเนียร์","(n.)","วิศวกร"],
+  [387,20,"programmer","โพรแกรมเมอร์","(n.)","โปรแกรมเมอร์"],
+  [388,20,"consultant","เคินซัลเทินทฺ","(n.)","ที่ปรึกษา"],
+  [389,20,"accountant","เออะคาวนฺเดินทฺ","(n.)","นักบัญชี"],
+  [390,20,"flight attendant","ไฟลทฺ เออะเท็นเดินทฺ","(n.)","พนักงานต้อนรับบนเครื่องบิน"],
+  [391,20,"firefighter","ไฟร์ ไฟเดอร์","(n.)","นักดับเพลิง"],
+  [392,20,"photographer","เฟอะทอเกรอะเฟอร์","(n.)","ช่างภาพ"],
+  [393,20,"news anchor","นูซฺ แองเคอร์","(n.)","ผู้ประกาศข่าว"],
+  [394,20,"deliveryman","ดิลิฟเฟวอร์ริแมน","(n.)","พนักงานส่งของ"],
+  [395,20,"salesclerk","เซลซฺเคลิร์ค","(n.)","พนักงานขาย"],
+  [396,20,"street vendor","สตรีท เว็นเดอร์","(n.)","พ่อค้า/แม่ค้า (ข้างถนน, แผงลอย)"],
+  [397,20,"handyman","แฮนดิแมน","(n.)","ช่างรับจ้างทั่วไป"],
+  [398,20,"vet","เฟว็ท","(n.)","สัตวแพทย์"],
+  [399,20,"surgeon","เซอร์เจิน","(n.)","หมอผ่าตัด, ศัลยแพทย์"],
+  [400,20,"psychiatrist","ชายไคเออะทริสทฺ","(n.)","จิตแพทย์"],
+  [401,21,"discuss","ดิสกัส","(v.)","พูดคุย, ถกเถียง, อภิปราย"],
+  [402,21,"receive","ริซีฟว","(v.)","ได้รับ"],
+  [403,21,"prepare","พริแพร์","(v.)","เตรียม"],
+  [404,21,"offer","ออเฟอร์","(n., v.)","ข้อเสนอ, ยื่น (ข้อเสนอ/ข้อตกลง)"],
+  [405,21,"sign","ไซนฺ","(v.)","เซ็น"],
+  [406,21,"reply","ริพลาย","(v.)","ตอบกลับ"],
+  [407,21,"remind","ริมายนดฺ","(v.)","เตือน"],
+  [408,21,"convince","เคินวินสฺ","(v.)","โน้มน้าว"],
+  [409,21,"promote","เพระยะโมท","(v.)","แต่งตั้ง, เลื่อนขั้น"],
+  [410,21,"organize","ออร์เกินไนซฺ","(v.)","จัด...ให้เป็นระเบียบ"],
+  [411,21,"install","อินสตอล","(v.)","ติดตั้ง"],
+  [412,21,"announce","เออะนาวนสฺ","(v.)","ประกาศ"],
+  [413,21,"approve","เออะพรูฟว","(v.)","อนุมัติ"],
+  [414,21,"revise","ริไวซฺ","(v.)","แก้ไข"],
+  [415,21,"review","ริฟยูว","(v.)","ทบทวน, ตรวจทาน"],
+  [416,21,"reject","ริเจ็คทฺ","(v.)","ปฏิเสธ"],
+  [417,21,"collaborate","เคอะแลบเบอะเรท","(v.)","ร่วมงาน, ร่วมมือ"],
+  [418,21,"duplicate","ดูเพลอะเคท","(v.)","ทำสำเนา, ทำซ้ำ"],
+  [419,21,"notify","โนเดอะฟาย","(v.)","แจ้งเตือน"],
+  [420,21,"propose","เพระยะโพซฺ","(v.)","เสนอ (ความคิด, โพรเจกต์)"],
+  [421,22,"clocking machine","คลอคิง เมอะชีน","(n.)","เครื่องตอกบัตร"],
+  [422,22,"air purifier","แอร์ พยัวร์เรอะฟายเออร์","(n.)","เครื่องฟอกอากาศ"],
+  [423,22,"coffee machine","คอฟิ เมอะชีน","(n.)","เครื่องชงกาแฟ"],
+  [424,22,"partition","พาร์ทิเชิน","(n.)","ฉากกั้น"],
+  [425,22,"revolving chair","ริฟวอลฟวิง แชร์","(n.)","เก้าอี้หมุน"],
+  [426,22,"office desk","ออฟิส เด็สคฺ","(n.)","โต๊ะทำงาน"],
+  [427,22,"drawer","ดรอร์","(n.)","ลิ้นชัก"],
+  [428,22,"file cabinet","ไฟลฺ แคบเบิเนิท","(n.)","ตู้เก็บเอกสาร"],
+  [429,22,"shelf","เช็ลฟฺ","(n.)","ชั้นวางของ"],
+  [430,22,"photocopier","โฟโตคอพีเออร์","(n.)","เครื่องถ่ายเอกสาร"],
+  [431,22,"power strip","พาวเวอร์ สตริพ","(n.)","ปลั๊กพ่วง"],
+  [432,22,"calendar","แคลเลินเดอร์","(n.)","ปฏิทิน"],
+  [433,22,"notepad","โนทแพด","(n.)","กระดาษจดโน้ต"],
+  [434,22,"correction fluid","เคอะเร็คเชิน ฟลูอิด","(n.)","น้ำยาลบคำผิด"],
+  [435,22,"rubber stamp","รับเบอร์ สแตมพฺ","(n.)","ตรายาง"],
+  [436,22,"stamp pad","สแตมพฺ แพด","(n.)","หมึกพิมพ์ตรายาง"],
+  [437,22,"wastebasket","เวสทฺแบสเคิท","(n.)","ถังขยะ"],
+  [438,22,"stapler","สเตเพลอร์","(n.)","ที่เย็บกระดาษ"],
+  [439,22,"calculator","แคลคยิวเลเดอร์","(n.)","เครื่องคิดเลข"],
+  [440,22,"masking tape","แมสกิง เทพ","(n.)","เทปกาว"],
+  [441,23,"hold","โฮลดฺ","(v.)","ถือ...ไว้, ยึดไว้"],
+  [442,23,"lift","ลิฟทฺ","(v.)","ยก"],
+  [443,23,"punch","พันทชฺ","(v.)","ต่อย, ชก"],
+  [444,23,"kneel","นีล","(v.)","คุกเข่า, ย่อเข่า"],
+  [445,23,"bounce","บาวนสฺ","(v.)","เด้ง"],
+  [446,23,"bend","เบ็นดฺ","(v.)","ก้มตัว, โค้ง"],
+  [447,23,"breathe","บรีธฺ","(v.)","หายใจ"],
+  [448,23,"stretch","สเตร็ทชฺ","(v.)","ยืดกล้ามเนื้อ"],
+  [449,23,"lie down","ไล ดาวนฺ","(v.)","นอนราบ"],
+  [450,23,"push-up","พุชชัพ","(n.)","วิดพื้น"],
+  [451,23,"jumping jack","จัมพิง แจค","(n.)","กระโดดตบ"],
+  [452,23,"shoulder circle","โซลเดอร์ เซอร์เคิล","(n.)","หมุนหัวไหล่"],
+  [453,23,"punch bag","พันทชฺ แบก","(n.)","กระสอบทราย"],
+  [454,23,"pull-up bar","พูลอัพ บาร์","(n.)","บาร์โหน, บาร์ดึงข้อ"],
+  [455,23,"barbell","บาร์เบ็ล","(n.)","บาร์ยกน้ำหนัก"],
+  [456,23,"dumbbell","ดัมเบ็ล","(n.)","ดัมบ์เบล"],
+  [457,23,"treadmill","เทร์ดมิล","(n.)","เครื่องลู่วิ่ง"],
+  [458,23,"stationary bike","สเตเชอะแนร์ริ ไบคฺ","(n.)","เครื่องปั่นจักรยาน"],
+  [459,23,"scale","สเกล","(n.)","เครื่องชั่งน้ำหนัก"],
+  [460,23,"weight bench","เวท เบ็นทชฺ","(n.)","ม้านั่งยกน้ำหนัก"],
+  [461,24,"headache","เฮ็ดเดค","(n.)","อาการปวดหัว"],
+  [462,24,"sore throat","ซอร์ โธรทฺ","(n.)","อาการเจ็บคอ"],
+  [463,24,"cough","คอฟ","(n., v.)","อาการไอ, ไอ"],
+  [464,24,"sneeze","สนีซฺ","(n., v.)","จาม"],
+  [465,24,"allergy","แอลเลอร์จิ","(n.)","อาการแพ้, โรคภูมิแพ้"],
+  [466,24,"rash","แรช","(n.)","ผื่น"],
+  [467,24,"injury","อินเจอร์ริ","(n.)","อาการบาดเจ็บ"],
+  [468,24,"back pain","แบค เพน","(n.)","อาการปวดหลัง"],
+  [469,24,"pins and needles","พินซฺ เอ็น นีเดิลซฺ","(n.)","อาการเหน็บชา"],
+  [470,24,"sprain","สเปรน","(n., v.)","อาการซ้น, แพลง"],
+  [471,24,"bruise","บรูซฺ","(n.)","แผลฟกช้ำ"],
+  [472,24,"wound","วูนดฺ","(n.)","บาดแผล"],
+  [473,24,"scar","สการ์","(n.)","รอยแผลเป็น"],
+  [474,24,"food poisoning","ฟูด พอยเซินนิง","(n.)","อาหารเป็นพิษ"],
+  [475,24,"stomachache","สตัมเมิคเคค","(n.)","อาการปวดท้อง"],
+  [476,24,"diarrhea","ไดเออะเรีย","(n.)","อาการท้องเสีย, โรคท้องร่วง"],
+  [477,24,"diabetes","ไดเออะบีเดิส","(n.)","โรคเบาหวาน"],
+  [478,24,"stroke","สโตรค","(n.)","โรคหลอดเลือดสมอง"],
+  [479,24,"heart disease","ฮาร์ท ดิซีซ","(n.)","โรคหัวใจ"],
+  [480,24,"high blood pressure","ไฮ บลัด เพร์ซเชอร์","(n.)","โรคความดันโลหิตสูง"],
+  [481,25,"emergency room","อิเมอร์เจนซิ รูม","(n.)","ห้องฉุกเฉิน"],
+  [482,25,"examining room","อิกแซมเมอะนิง รูม","(n.)","ห้องตรวจ"],
+  [483,25,"operating room","ออเพอะเรดิง รูม","(n.)","ห้องผ่าตัด"],
+  [484,25,"delivery room","ดิลิฟเฟวอร์ริ รูม","(n.)","ห้องคลอด"],
+  [485,25,"maternity ward","เมอะเทอร์เนอะดิ วอร์ด","(n.)","แผนกสูติกรรม"],
+  [486,25,"pediatric ward","พีดิแอทริค วอร์ด","(n.)","แผนกกุมารเวชกรรม"],
+  [487,25,"orthopedic ward","ออร์เธอะพีดิค วอร์ด","(n.)","แผนกกระดูกและข้อ"],
+  [488,25,"dispensary","ดิสเป็นเซอร์ริ","(n.)","ห้องจ่ายยา"],
+  [489,25,"admit","เอิดมิท","(v.)","เข้ารับการรักษา"],
+  [490,25,"examine","อิกแซมมิน","(v.)","ตรวจ"],
+  [491,25,"diagnose","ไดเอิกโนซฺ","(v.)","วินิจฉัย"],
+  [492,25,"cure","คยัวร์","(n., v.)","วิธีรักษา, รักษา"],
+  [493,25,"treat","ทรีท","(v.)","รักษา"],
+  [494,25,"sterilize","สเตอร์เรอะไลซฺ","(v.)","ฆ่าเชื้อ"],
+  [495,25,"cleanse","เคล็นซฺ","(v.)","ล้างทำความสะอาด"],
+  [496,25,"bandage","แบนดิจจฺ","(n., v.)","ผ้าปิดแผล, ทำแผล"],
+  [497,25,"stitch","สติทชฺ","(v.)","เย็บ (แผล)"],
+  [498,25,"inject","อินเจ็คทฺ","(v.)","ฉีด"],
+  [499,25,"operate","ออเพอะเรท","(v.)","ผ่าตัด"],
+  [500,25,"discharge","ดิสชาร์จจฺ","(v.)","ให้ออกจาก (โรงพยาบาล)"]
+];
+
+const CUSTOM_EXAMPLES = {
+  "oval": ["She has a lovely oval face.", "เธอมีใบหน้ารูปไข่ที่น่ารัก"],
+  "square-shaped": ["He wears square-shaped glasses to work.", "เขาสวมแว่นตาทรงเหลี่ยมไปทำงาน"],
+  "nose bridge": ["Her sunglasses rest comfortably on her nose bridge.", "แว่นกันแดดของเธอวางอยู่บนสันจมูกได้อย่างพอดี"],
+  "pointed": ["The actor is known for his pointed nose.", "นักแสดงคนนี้เป็นที่รู้จักจากจมูกที่โด่งของเขา"],
+  "mole": ["There is a small mole near her left cheek.", "มีไฝเม็ดเล็ก ๆ อยู่ใกล้แก้มซ้ายของเธอ"],
+  "monolid": ["Many East Asians naturally have monolid eyes.", "ชาวเอเชียตะวันออกจำนวนมากมีตาชั้นเดียวโดยธรรมชาติ"],
+  "double lid": ["She used makeup tape to create a double lid look.", "เธอใช้เทปติดตาสองชั้นเพื่อแต่งหน้าให้ดูมีตาสองชั้น"],
+  "bald": ["My uncle went completely bald in his forties.", "คุณลุงของฉันศีรษะล้านหมดตอนอายุสี่สิบกว่า"],
+  "curly": ["I love how your curly hair looks in the sunlight.", "ฉันชอบเวลาผมหยิกเป็นลอนของคุณต้องแสงแดดมาก"],
+  "messy": ["His hair is always messy right after he wakes up.", "ผมของเขามักจะยุ่งเหยิงเสมอทันทีที่ตื่นนอน"],
+  "blond": ["She dyed her dark hair blond for the summer.", "เธอย้อมผมสีเข้มให้เป็นสีบลอนด์ทองสำหรับฤดูร้อน"],
+  "dark": ["He has dark hair and warm brown eyes.", "เขามีผมสีเข้มและดวงตาสีน้ำตาลอบอุ่น"],
+  "fair": ["People with fair skin should apply sunscreen daily.", "คนที่มีผิวขาวควรทาครีมกันแดดเป็นประจำทุกวัน"],
+  "height": ["The basketball player's height gives him a huge advantage.", "ส่วนสูงของนักบาสเกตบอลทำให้เขาได้เปรียบอย่างมาก"],
+  "gangling": ["The gangling teenager grew three inches this year.", "วัยรุ่นที่ผอมสูงเก้งก้างคนนั้นสูงขึ้นสามนิ้วในปีนี้"],
+  "petite": ["This petite jacket fits her small frame perfectly.", "เสื้อแจ็กเก็ตตัวเล็กตัวนี้พอดีกับรูปร่างของเธอเลย"],
+  "muscular": ["He became muscular after training at the gym for months.", "เขามีกล้ามเนื้อกำยำขึ้นหลังจากฝึกที่ยิมมาหลายเดือน"],
+  "underweight": ["The doctor advised him to eat more because he is underweight.", "คุณหมอแนะนำให้เขากินมากขึ้นเพราะน้ำหนักต่ำกว่าเกณฑ์"],
+  "overweight": ["Walking every day helps prevent becoming overweight.", "การเดินทุกวันช่วยป้องกันภาวะน้ำหนักเกินได้"],
+  "attractive": ["Confidence makes a person much more attractive.", "ความมั่นใจทำให้คนเราดูน่าดึงดูดมากขึ้น"],
+  "cheerful": ["Our new neighbor always greets everyone with a cheerful smile.", "เพื่อนบ้านใหม่ของเรามักทักทายทุกคนด้วยรอยยิ้มที่ร่าเริงเสมอ"],
+  "energetic": ["The energetic puppy ran around the park all morning.", "ลูกสุนัขที่กระฉับกระเฉงวิ่งเล่นรอบสวนสาธารณะตลอดทั้งเช้า"],
+  "hardworking": ["She is a hardworking student who never misses a deadline.", "เธอเป็นนักเรียนที่ขยันและไม่เคยส่งงานช้าเลย"],
+  "polite": ["It is important to be polite when speaking to customers.", "การพูดจาสุภาพกับลูกค้าเป็นสิ่งสำคัญ"],
+  "disciplined": ["Successful athletes are very disciplined with their daily routine.", "นักกีฬาที่ประสบความสำเร็จมีวินัยในกิจวัตรประจำวันมาก"],
+  "talkative": ["My seatmate on the train was friendly and quite talkative.", "คนที่นั่งข้างฉันบนรถไฟเป็นมิตรและช่างพูดคุยทีเดียว"],
+  "sociable": ["Being sociable helps you make friends quickly at a new job.", "การชอบเข้าสังคมช่วยให้คุณมีเพื่อนใหม่ได้เร็วในที่ทำงานใหม่"],
+  "outgoing": ["Her outgoing personality makes her great at hosting events.", "บุคลิกชอบเข้าสังคมของเธอทำให้เธอจัดงานอีเวนต์ได้เก่งมาก"],
+  "playful": ["He has a playful sense of humor that cheers everyone up.", "เขามีอารมณ์ขันแบบขี้เล่นที่ทำให้ทุกคนอารมณ์ดีขึ้น"],
+  "childish": ["Refusing to share your notes is a bit childish.", "การไม่ยอมแบ่งปันโน้ตให้เพื่อนดูเป็นเรื่องที่ดูทำตัวเป็นเด็กไปหน่อย"],
+  "immature": ["Making fun of others is an immature way to behave.", "การล้อเลียนผู้อื่นเป็นพฤติกรรมที่ไม่เป็นผู้ใหญ่"],
+  "generous": ["It was very generous of them to donate books to the school.", "ช่างเอื้อเฟื้อเผื่อแผ่มากที่พวกเขาบริจาคหนังสือให้โรงเรียน"],
+  "ambitious": ["She has ambitious plans to launch her own brand next year.", "เธอมีแผนที่ทะเยอทะยานในการเปิดตัวแบรนด์ของตัวเองปีหน้า"],
+  "determined": ["He is determined to speak English fluently within a year.", "เขามุ่งมั่นที่จะพูดภาษาอังกฤษให้คล่องภายในหนึ่งปี"],
+  "intense": ["The team had an intense discussion before the presentation.", "ทีมงานมีการพูดคุยกันอย่างจริงจังก่อนการนำเสนอ"],
+  "selfish": ["Taking all the credit for group work is selfish.", "การเอาความดีความชอบจากงานกลุ่มไปคนเดียวเป็นการเห็นแก่ตัว"],
+  "egoistic": ["An egoistic leader rarely listens to feedback from the team.", "ผู้นำที่เห็นแก่ตัวมักไม่ค่อยฟังความคิดเห็นจากทีม"],
+  "spoiled": ["The spoiled child cried when he didn't get another toy.", "เด็กที่ถูกตามใจจนเคยตัวร้องไห้เมื่อไม่ได้ของเล่นเพิ่ม"],
+  "moody": ["Lack of sleep often makes me feel moody in the morning.", "การนอนหลับไม่พอมักทำให้ฉันอารมณ์แปรปรวนในตอนเช้า"],
+  "erratic": ["His erratic schedule makes it hard to plan a meeting.", "ตารางเวลาที่เอาแน่เอานอนไม่ได้ของเขาทำให้วางแผนประชุมยาก"],
+  "calm": ["Take a deep breath and stay calm during the interview.", "หายใจเข้าลึก ๆ และทำใจให้สงบระหว่างการสัมภาษณ์"],
+  "content": ["She feels content with her peaceful life in the countryside.", "เธอรู้สึกพอใจกับชีวิตที่สงบสุขในชนบท"],
+  "refreshed": ["I felt completely refreshed after a short afternoon nap.", "ฉันรู้สึกสดชื่นขึ้นมากหลังจากงีบหลับช่วงบ่ายสั้น ๆ"],
+  "energized": ["A morning jog always leaves me feeling energized.", "การวิ่งจ็อกกิ้งตอนเช้ามักทำให้ฉันรู้สึกมีพลังเสมอ"],
+  "grateful": ["We are truly grateful for all your help with the project.", "พวกเราซาบซึ้งใจจริง ๆ สำหรับความช่วยเหลือทั้งหมดในโปรเจกต์นี้"],
+  "thrilled": ["I was thrilled to hear that I passed the final exam.", "ฉันตื่นเต้นดีใจมากที่ได้ยินว่าสอบผ่านปลายภาคแล้ว"],
+  "astonished": ["Everyone was astonished by the magician's final trick.", "ทุกคนต่างอึ้งและประหลาดใจมากกับกลสุดท้ายของนักมายากล"],
+  "relieved": ["She felt relieved when she finally found her lost passport.", "เธอรู้สึกโล่งอกเมื่อในที่สุดก็เจอพาสปอร์ตที่หายไป"],
+  "depressed": ["Talking to a close friend can help when you feel depressed.", "การคุยกับเพื่อนสนิทช่วยได้เมื่อคุณรู้สึกเศร้าหรือเครียด"],
+  "miserable": ["Being stuck in heavy rain without an umbrella felt miserable.", "การติดฝนหนักโดยไม่มีร่มทำให้รู้สึกไม่มีความสุขเลย"],
+  "confused": ["I got confused by the complicated directions on the map.", "ฉันรู้สึกสับสนกับคำบอกทางที่ซับซ้อนบนแผนที่"],
+  "overwhelmed": ["She felt overwhelmed by the number of emails in her inbox.", "เธอรู้สึกท่วมท้นกับจำนวนอีเมลในกล่องข้อความ"],
+  "disappointed": ["He was disappointed when the outdoor concert was canceled.", "เขาผิดหวังเมื่อคอนเสิร์ตกลางแจ้งถูกยกเลิก"],
+  "terrified": ["My little brother is terrified of thunder and lightning.", "น้องชายของฉันกลัวฟ้าร้องและฟ้าผ่ามาก"],
+  "nervous": ["It is normal to feel nervous before giving a public speech.", "เป็นเรื่องปกติที่จะรู้สึกประหม่าก่อนพูดต่อหน้าสาธารณชน"],
+  "anxious": ["She felt anxious while waiting for the doctor's test results.", "เธอรู้สึกประหม่าและกังวลระหว่างรอผลตรวจจากหมอ"],
+  "embarrassed": ["He felt embarrassed when he forgot his colleague's name.", "เขารู้สึกอับอายเมื่อลืมชื่อเพื่อนร่วมงาน"],
+  "guilty": ["I felt guilty for eating the last slice of cake.", "ฉันรู้สึกผิดที่กินเค้กชิ้นสุดท้ายไป"],
+  "jealous": ["She felt a bit jealous of her friend's trip to Paris.", "เธอรู้สึกอิจฉาเล็กน้อยที่เพื่อนได้ไปเที่ยวปารีส"],
+  "exhausted": ["After hiking for six hours, we were completely exhausted.", "หลังจากเดินป่ามาหกชั่วโมง พวกเราก็เหนื่อยมากจนหมดแรง"],
+  "niece": ["My sister's daughter is my favorite niece.", "ลูกสาวของพี่สาวฉันคือหลานสาวคนโปรดของฉัน"],
+  "nephew": ["I bought a toy car for my five-year-old nephew.", "ฉันซื้อรถของเล่นให้หลานชายวัยห้าขวบ"],
+  "adoptive father": ["His adoptive father raised him with love and care.", "พ่อบุญธรรมของเขาเลี้ยงดูเขามาด้วยความรักและความเอาใจใส่"],
+  "fiancé": ["She introduced her fiancé to the family at dinner.", "เธอแนะนำคู่หมั้นให้ครอบครัวรู้จักในมื้อค่ำ"],
+  "engaged": ["They got engaged during their trip to Japan.", "พวกเขาหมั้นกันระหว่างทริปไปเที่ยวญี่ปุ่น"],
+  "married": ["My parents have been happily married for thirty years.", "พ่อแม่ของฉันแต่งงานอยู่ด้วยกันอย่างมีความสุขมาสามสิบปีแล้ว"],
+  "best man": ["He was honored to serve as the best man at his brother's wedding.", "เขารู้สึกเป็นเกียรติที่ได้เป็นเพื่อนเจ้าบ่าวในงานแต่งของพี่ชาย"],
+  "bridesmaid": ["Every bridesmaid wore a matching pastel pink dress.", "เพื่อนเจ้าสาวทุกคนสวมชุดสีชมพูพาสเทลเข้าชุดกัน"],
+  "single": ["He is currently single and focusing on his career.", "ตอนนี้เขายังโสดและกำลังโฟกัสกับหน้าที่การงาน"],
+  "widowed": ["My grandmother has been widowed for ten years.", "คุณยายของฉันเป็นหม้ายมาสิบปีแล้ว"],
+  "divorced": ["They remained friendly after getting divorced.", "พวกเขายังคงเป็นมิตรต่อกันหลังจากหย่าร้าง"],
+  "loyal": ["A loyal friend will stand by you in tough times.", "เพื่อนที่ซื่อสัตย์จะอยู่เคียงข้างคุณในยามยากลำบาก"],
+  "faithful": ["He promised to be a faithful husband forever.", "เขาสัญญาว่าจะเป็นสามีที่ซื่อสัตย์ตลอดไป"],
+  "affair": ["The movie is about a secret affair that broke a family apart.", "หนังเรื่องนี้เกี่ยวกับความสัมพันธ์ลับที่ทำให้ครอบครัวแตกแยก"],
+  "betray": ["I would never betray your trust.", "ฉันจะไม่มีวันทรยศต่อความไว้วางใจของคุณ"],
+  "crush": ["She blushed whenever her high school crush walked by.", "เธอหน้าแดงทุกครั้งที่คนที่แอบชอบสมัยมัธยมเดินผ่าน"],
+  "date": ["We are going on our first date at an Italian restaurant.", "เรากำลังจะไปออกเดตครั้งแรกที่ร้านอาหารอิตาเลียน"],
+  "colleague": ["I asked my colleague to help review the report.", "ฉันขอให้เพื่อนร่วมงานช่วยตรวจทานรายงาน"],
+  "classmate": ["My classmate lent me his notes from yesterday's lecture.", "เพื่อนร่วมชั้นให้ฉันยืมโน้ตจากคาบเรียนเมื่อวาน"],
+  "acquaintance": ["He is not a close friend, just an acquaintance from work.", "เขาไม่ใช่เพื่อนสนิท เป็นแค่คนรู้จักจากที่ทำงาน"],
+  "floppy hat": ["She wore a wide floppy hat to shade her face at the beach.", "เธอสวมหมวกปีกกว้างเพื่อบังแดดที่ชายหาด"],
+  "beret hat": ["A classic red beret hat completes her Parisian look.", "หมวกเบเร่ต์สีแดงสุดคลาสสิกช่วยเติมเต็มลุคสาวปารีสของเธอ"],
+  "fur": ["That winter coat has a soft faux fur collar.", "เสื้อโค้ตกันหนาวตัวนั้นมีปกขนสัตว์เทียมที่นุ่มมาก"],
+  "wool": ["This sweater is made from 100% Australian wool.", "เสื้อกันหนาวตัวนี้ทำจากขนแกะออสเตรเลีย 100%"],
+  "sweater": ["Put on a warm sweater before going outside.", "สวมเสื้อกันหนาวอุ่น ๆ ก่อนออกไปข้างนอกนะ"],
+  "hoodie": ["He likes wearing a comfortable gray hoodie on weekends.", "เขาชอบใส่เสื้อฮู้ดสีเทาสบาย ๆ ในวันหยุดสุดสัปดาห์"],
+  "pajamas": ["Change into your pajamas and get ready for bed.", "เปลี่ยนเป็นชุดนอนและเตรียมตัวเข้านอนได้แล้ว"],
+  "sneakers": ["These white sneakers are great for walking all day.", "รองเท้าผ้าใบสีขาวคู่นี้เหมาะกับการเดินทั้งวันมาก"],
+  "sandals": ["I prefer wearing sandals when it's hot and humid.", "ฉันชอบใส่รองเท้าแตะเวลาอากาศร้อนชื้น"],
+  "heels": ["She wore black heels to the evening gala.", "เธอสวมรองเท้าส้นสูงสีดำไปงานกาล่าตอนค่ำ"],
+  "loafers": ["Brown leather loafers look smart with chinos.", "รองเท้าหนังส้นเตี้ยสีน้ำตาลดูดีมากเมื่อใส่กับกางเกงชิโน"],
+  "spotted": ["She bought a cute spotted blouse for spring.", "เธอซื้อเสื้อลายจุดน่ารัก ๆ สำหรับฤดูใบไม้ผลิ"],
+  "striped": ["He is wearing a blue and white striped shirt.", "เขากำลังใส่เสื้อเชิ้ตลายทางสีฟ้าขาว"],
+  "plaid": ["Flannel plaid shirts never go out of style.", "เสื้อเชิ้ตผ้าสักหลาดลายสก๊อตไม่เคยตกยุคเลย"],
+  "fashionable": ["Bangkok has many fashionable boutiques for young shoppers.", "กรุงเทพฯ มีร้านเสื้อผ้าทันสมัยมากมายสำหรับนักช้อปวัยรุ่น"],
+  "loose": ["I like wearing loose shirts when relaxing at home.", "ฉันชอบใส่เสื้อหลวม ๆ เวลาพักผ่อนอยู่บ้าน"],
+  "tight": ["These jeans feel a bit too tight around the waist.", "กางเกงยีนส์ตัวนี้รู้สึกคับเอวไปหน่อย"],
+  "fit": ["Make sure the shoes fit comfortably before buying them.", "ตรวจดูให้แน่ใจว่ารองเท้าใส่พอดีสบายก่อนซื้อ"],
+  "smart casual": ["The company dress code on Fridays is smart casual.", "การแต่งกายของบริษัทในวันศุกร์เป็นแบบกึ่งทางการ"],
+  "formal": ["Guests are expected to wear formal attire to the ceremony.", "แขกที่มาร่วมงานควรสวมชุดที่เป็นทางการในพิธี"],
+  "genre": ["Comedy is my favorite movie genre to watch with friends.", "หนังตลกคือแนวภาพยนตร์ที่ฉันชอบดูกับเพื่อนมากที่สุด"],
+  "trailer": ["The new superhero movie trailer looks super exciting.", "ตัวอย่างหนังซูเปอร์ฮีโร่เรื่องใหม่ดูน่าตื่นเต้นมาก"],
+  "horror": ["I can't sleep after watching a scary horror film.", "ฉันนอนไม่หลับเลยหลังจากดูหนังสยองขวัญที่น่ากลัว"],
+  "thriller": ["That psychological thriller kept me on the edge of my seat.", "หนังระทึกขวัญเชิงจิตวิทยาเรื่องนั้นทำเอาฉันลุ้นจนนั่งไม่ติดเก้าอี้"],
+  "mystery": ["She loves reading detective mystery novels before bed.", "เธอชอบอ่านนิยายสืบสวนแนวลึกลับก่อนนอน"],
+  "tragedy": ["The play is a moving tragedy about lost love.", "ละครเวทีเรื่องนี้เป็นโศกนาฏกรรมที่ซาบซึ้งเกี่ยวกับความรักที่สูญเสีย"],
+  "plot twist": ["Nobody saw that shocking plot twist coming at the end.", "ไม่มีใครคาดคิดเลยว่าจะมีการจบแบบหักมุมที่น่าตกใจในตอนท้าย"],
+  "prequel": ["The studio announced a prequel explaining the hero's origin.", "สตูดิโอประกาศสร้างภาคปฐมบทที่เล่าถึงจุดเริ่มต้นของฮีโร่"],
+  "sequel": ["Fans have been waiting years for the sequel to this movie.", "แฟน ๆ รอคอยภาคต่อของหนังเรื่องนี้มาหลายปีแล้ว"],
+  "guitarist": ["The lead guitarist played an amazing solo on stage.", "มือกีตาร์นำเล่นโซโล่ได้อย่างยอดเยี่ยมบนเวที"],
+  "drummer": ["Our band is looking for a skilled drummer.", "วงดนตรีของเรากำลังมองหามือกลองฝีมือดี"],
+  "live concert": ["Nothing beats the energy of a live concert.", "ไม่มีอะไรเทียบความมันส์ของคอนเสิร์ตการแสดงสดได้"],
+  "catchy": ["That pop song has such a catchy chorus.", "เพลงป๊อปเพลงนั้นมีท่อนฮุกที่ติดหูมาก"],
+  "latest": ["Have you heard the band's latest single?", "คุณได้ฟังซิงเกิลล่าสุดของวงนี้หรือยัง"],
+  "famous": ["This director is famous for his visually stunning films.", "ผู้กำกับคนนี้มีชื่อเสียงโด่งดังจากภาพยนตร์ที่ภาพสวยตระการตา"],
+  "highest-grossing": ["It became the highest-grossing animated film of the year.", "เรื่องนี้กลายเป็นภาพยนตร์แอนิเมชันที่ทำเงินสูงสุดแห่งปี"],
+  "first-rate": ["The acting and soundtrack were both first-rate.", "ทั้งการแสดงและเพลงประกอบต่างมีคุณภาพเยี่ยมมาก"],
+  "third-rate": ["We walked out halfway through that third-rate movie.", "เราเดินออกจากโรงตั้งแต่กลางเรื่องเพราะหนังคุณภาพต่ำมาก"],
+  "cliché": ["The ending felt a bit cliché, like every other rom-com.", "ตอนจบให้ความรู้สึกซ้ำซากจำเจเหมือนหนังรอมคอมทั่วไป"],
+  "inspirational": ["Her speech at the awards ceremony was truly inspirational.", "สุนทรพจน์ของเธอในงานประกาศรางวัลสร้างแรงบันดาลใจได้จริง ๆ"],
+  "make the bed": ["I always make the bed as soon as I wake up.", "ฉันมักจะเก็บที่นอนทันทีที่ตื่นนอน"],
+  "shave": ["He takes five minutes to shave every morning.", "เขาใช้เวลาห้านาทีในการโกนหนวดทุกเช้า"],
+  "floss": ["Dentists recommend that we floss once a day.", "ทันตแพทย์แนะนำให้เราใช้ไหมขัดฟันวันละครั้ง"],
+  "scrub": ["Use a gentle cleanser to scrub your face.", "ใช้ผลิตภัณฑ์ทำความสะอาดที่อ่อนโยนเพื่อขัดผิวหน้า"],
+  "get dressed": ["It takes me ten minutes to get dressed for work.", "ฉันใช้เวลาสิบนาทีในการแต่งตัวไปทำงาน"],
+  "put on makeup": ["She likes to put on makeup in natural morning light.", "เธอชอบแต่งหน้าในแสงธรรมชาติตอนเช้า"],
+  "take vitamins": ["Don't forget to take vitamins after breakfast.", "อย่าลืมกินวิตามินหลังอาหารเช้านะ"],
+  "brew coffee": ["I usually brew coffee while listening to the morning news.", "ฉันมักจะชงกาแฟไปพร้อมกับฟังข่าวตอนเช้า"],
+  "finish": ["I will finish my homework before dinner.", "ฉันจะทำการบ้านให้เสร็จก่อนมื้อเย็น"],
+  "pick up": ["Could you pick up the groceries on your way home?", "ช่วยแวะรับของชำระหว่างทางกลับบ้านหน่อยได้ไหม"],
+  "do laundry": ["I usually do laundry on Sunday mornings.", "ฉันมักจะซักผ้าในเช้าวันอาทิตย์"],
+  "vacuum": ["We need to vacuum the living room carpet today.", "วันนี้เราต้องดูดฝุ่นพรมในห้องนั่งเล่น"],
+  "tidy": ["Please tidy your desk before leaving the office.", "กรุณาเก็บโต๊ะทำงานให้เรียบร้อยก่อนออกจากออฟฟิศ"],
+  "wipe": ["Use a damp cloth to wipe the kitchen counter.", "ใช้ผ้าชุบน้ำหมาด ๆ เช็ดเคาน์เตอร์ครัว"],
+  "sweep": ["I'll sweep the fallen leaves off the porch.", "เดี๋ยวฉันกวาดใบไม้ที่ร่วงออกจากระเบียงบ้านเอง"],
+  "rinse": ["Remember to rinse your mouth after brushing.", "อย่าลืมบ้วนปากหลังแปรงฟันนะ"],
+  "empty": ["It's your turn to empty the trash bin tonight.", "คืนนี้ถึงตาคุณเอาขยะไปทิ้งแล้วนะ"],
+  "walk the dog": ["I walk the dog around the neighborhood every evening.", "ฉันพาสุนัขไปเดินเล่นรอบหมู่บ้านทุกเย็น"],
+  "feed": ["We feed our cats twice a day.", "เราให้อาหารแมววันละสองครั้ง"],
+  "stay up": ["Try not to stay up too late on a school night.", "พยายามอย่านอนดึกเกินไปในคืนก่อนไปเรียน"],
+  "enjoy": ["I really enjoy reading mystery books on rainy days.", "ฉันชอบอ่านหนังสือแนวลึกลับในวันที่ฝนตกมาก"],
+  "prefer": ["I prefer tea over coffee in the afternoon.", "ตอนบ่ายฉันชอบดื่มชามากกว่ากาแฟ"],
+  "baking": ["Baking homemade cookies is her favorite weekend activity.", "การทำขนมคุกกี้โฮมเมดเป็นกิจกรรมวันหยุดสุดโปรดของเธอ"],
+  "cookery": ["He signed up for a Thai cookery class.", "เขาลงทะเบียนเรียนคลาสทำอาหารไทย"],
+  "photography": ["Landscape photography requires a lot of patience.", "การถ่ายภาพทิวทัศน์ต้องอาศัยความอดทนมาก"],
+  "archery": ["She joined the university archery club last semester.", "เธอเข้าชมรมยิงธนูของมหาวิทยาลัยเมื่อเทอมที่แล้ว"],
+  "handicraft": ["The local market sells beautiful handmade handicraft items.", "ตลาดท้องถิ่นขายสินค้างานฝีมือทำมือที่สวยงาม"],
+  "knit": ["My aunt taught me how to knit a warm scarf.", "คุณป้าสอนฉันถักผ้าพันคอที่อบอุ่น"],
+  "pottery": ["Making bowls in a pottery workshop is very relaxing.", "การปั้นชามในเวิร์กชอปเครื่องปั้นดินเผาช่วยผ่อนคลายได้มาก"],
+  "model": ["Children love to model animals out of clay.", "เด็ก ๆ ชอบปั้นรูปสัตว์จากดินน้ำมัน"],
+  "garden": ["My parents love to garden together on weekends.", "พ่อแม่ของฉันชอบทำสวนด้วยกันในวันหยุดสุดสัปดาห์"],
+  "collect": ["He started to collect vintage stamps when he was ten.", "เขาเริ่มสะสมแสตมป์โบราณตั้งแต่อายุสิบขวบ"],
+  "stargaze": ["We drove to the mountains to stargaze under a clear sky.", "เราขับรถขึ้นเขาไปดูดาวใต้ท้องฟ้าที่ปลอดโปร่ง"],
+  "martial arts": ["Practicing martial arts improves both fitness and discipline.", "การฝึกศิลปะการต่อสู้ช่วยพัฒนาทั้งความแข็งแรงและวินัย"],
+  "outdoors": ["He loves spending time outdoors hiking and camping.", "เขาชอบใช้เวลาทำกิจกรรมกลางแจ้งทั้งเดินป่าและตั้งแคมป์"],
+  "cycling": ["Cycling along the river is a great morning workout.", "การปั่นจักรยานเลียบแม่น้ำเป็นการออกกำลังกายตอนเช้าที่ดีมาก"],
+  "fishing": ["My grandfather spends every Saturday morning fishing by the lake.", "คุณปู่ใช้เวลาทุกเช้าวันเสาร์ไปตกปลาที่ริมทะเลสาบ"],
+  "sailing": ["They went sailing around the island on a sunny afternoon.", "พวกเขาไปแล่นเรือใบรอบเกาะในบ่ายวันที่แดดจ้า"],
+  "trekking": ["We booked a guided trekking tour in northern Thailand.", "เราจองทัวร์เดินป่าพร้อมไกด์ในภาคเหนือของไทย"],
+  "birdwatching": ["Khao Yai is a popular spot for birdwatching.", "เขาใหญ่เป็นจุดยอดนิยมสำหรับการส่องนก"],
+  "cutting board": ["Place the vegetables on the cutting board before slicing.", "วางผักบนเขียงก่อนหั่น"],
+  "tablespoon": ["Add one tablespoon of soy sauce to the pan.", "เติมซอสถั่วเหลืองหนึ่งช้อนโต๊ะลงในกระทะ"],
+  "wok": ["Heat some oil in a wok before adding the garlic.", "ตั้งน้ำมันในกระทะจีนให้ร้อนก่อนใส่กระเทียม"],
+  "saucepan": ["Boil the pasta sauce in a small saucepan.", "ต้มซอสพาสต้าในหม้อมีด้ามใบเล็ก"],
+  "rice cooker": ["Just press the button on the rice cooker to start.", "แค่กดปุ่มบนหม้อหุงข้าวเพื่อเริ่มหุง"],
+  "oven": ["Preheat the oven to 180 degrees Celsius.", "อุ่นเตาอบล่วงหน้าไว้ที่ 180 องศาเซลเซียส"],
+  "stove": ["Be careful, the gas stove is still hot.", "ระวังนะ เตาแก๊สยังร้อนอยู่"],
+  "stove hood": ["Turn on the stove hood while frying fish.", "เปิดเครื่องดูดควันตอนทอดปลาด้วยนะ"],
+  "blender": ["Put the mango and ice into the blender for a smoothie.", "ใส่มะม่วงและน้ำแข็งลงในเครื่องปั่นเพื่อทำสมูทตี้"],
+  "ladle": ["Use the ladle to serve hot soup into the bowls.", "ใช้ทัพพีตักซุปร้อน ๆ ใส่ชาม"],
+  "spatula": ["Flip the pancake gently with a spatula.", "ใช้ตะหลิวพลิกแพนเค้กเบา ๆ"],
+  "grill": ["We plan to grill some chicken and corn in the backyard.", "เราวางแผนจะย่างไก่และข้าวโพดที่สวนหลังบ้าน"],
+  "stir-fry": ["Stir-fry the vegetables on high heat for two minutes.", "ผัดผักด้วยไฟแรงประมาณสองนาที"],
+  "melt": ["Wait for the butter to melt completely in the pan.", "รอให้เนยละลายจนหมดในกระทะ"],
+  "squeeze": ["Squeeze fresh lime juice over the noodles.", "บีบน้ำมะนาวสดลงบนก๋วยเตี๋ยว"],
+  "peel": ["Please peel the potatoes before boiling them.", "ช่วยปอกเปลือกมันฝรั่งก่อนนำไปต้มด้วยนะ"],
+  "steam": ["Steam the dumplings for ten minutes until tender.", "นึ่งเกี๊ยวสิบนาทีจนสุกนุ่ม"],
+  "spread": ["Spread strawberry jam evenly on the toast.", "ทาแยมสตรอว์เบอร์รีให้ทั่วแผ่นขนมปังปิ้ง"],
+  "pour": ["Carefully pour the hot water into the teapot.", "เทน้ำร้อนลงในกาน้ำชาอย่างระมัดระวัง"],
+  "sprinkle": ["Sprinkle a pinch of salt and pepper on top.", "โรยเกลือและพริกไทยเล็กน้อยด้านบน"],
+  "dine-in": ["Would you like dine-in or to take your order home?", "รับประทานที่ร้านหรือสั่งกลับบ้านดีครับ"],
+  "takeout": ["We ordered Thai takeout because we were too tired to cook.", "เราสั่งอาหารไทยกลับบ้านเพราะเหนื่อยเกินกว่าจะทำอาหารเอง"],
+  "cutlery": ["The waiter placed clean cutlery beside each plate.", "พนักงานเสิร์ฟวางชุดช้อนส้อมสะอาดไว้ข้างจานแต่ละใบ"],
+  "coaster": ["Please put your iced drink on a coaster.", "กรุณาวางแก้วน้ำเย็นบนที่รองแก้วด้วยนะ"],
+  "napkin": ["May I have an extra paper napkin, please?", "ขอผ้าเช็ดปากเพิ่มอีกแผ่นได้ไหมครับ"],
+  "seasoning": ["This soup needs a little more seasoning.", "ซุปถ้วยนี้ต้องเพิ่มเครื่องปรุงรสอีกเล็กน้อย"],
+  "dressing": ["I'd like my salad with sesame dressing on the side.", "ขอสลัดโดยแยกน้ำสลัดงาไว้ต่างหากครับ"],
+  "cilantro": ["Chopped cilantro adds a fresh aroma to the soup.", "ผักชีสับช่วยเพิ่มกลิ่นหอมสดชื่นให้ซุป"],
+  "eggplant": ["Green curry with Thai eggplant is delicious.", "แกงเขียวหวานใส่มะเขือยาวอร่อยมาก"],
+  "bamboo shoot": ["The chef added crunchy bamboo shoot slices to the curry.", "เชฟใส่หน่อไม้หั่นชิ้นกรุบกรอบลงในแกง"],
+  "bean sprout": ["Pad Thai is usually served with fresh bean sprout.", "ผัดไทยมักเสิร์ฟพร้อมถั่วงอกสด"],
+  "cabbage": ["Shredded cabbage goes well with fried pork.", "กะหล่ำปลีซอยเข้ากันได้ดีกับหมูทอด"],
+  "spring onion": ["Garnish the fried rice with sliced spring onion.", "โรยหน้าข้าวผัดด้วยต้นหอมซอย"],
+  "pork rib": ["The barbecue pork rib was so tender it fell off the bone.", "ซี่โครงหมูบาร์บีคิวนุ่มจนร่อนออกจากกระดูกเลย"],
+  "scallop": ["Pan-seared scallop is one of the chef's signature dishes.", "หอยเชลล์ย่างกระทะเป็นหนึ่งในเมนูซิกเนเจอร์ของเชฟ"],
+  "oyster": ["They serve fresh oyster with lemon and spicy sauce.", "ทางร้านเสิร์ฟหอยนางรมสดกับเลมอนและน้ำจิ้มซีฟู้ด"],
+  "sirloin": ["He ordered a medium-rare sirloin steak.", "เขาสั่งสเต๊กเนื้อสันนอกแบบสุกปานกลางค่อนข้างดิบ"],
+  "drumstick": ["My kids always fight over the crispy chicken drumstick.", "ลูก ๆ ของฉันมักจะแย่งน่องไก่ทอดกรอบกันเสมอ"],
+  "filet": ["She prefers grilled salmon filet with steamed veggies.", "เธอชอบเนื้อปลาแซลมอนย่างเสิร์ฟพร้อมผักนึ่ง"],
+  "curry": ["Thai yellow curry goes perfectly with jasmine rice.", "แกงกะหรี่ไทยเข้ากันได้ดีมากกับข้าวหอมมะลิ"],
+  "condiment": ["Fish sauce and chili flakes are common condiment choices.", "น้ำปลาและพริกป่นเป็นเครื่องปรุงที่นิยมใช้ทั่วไป"],
+  "taste": ["You should taste the soup before adding more salt.", "คุณควรชิมซุปก่อนเติมเกลือเพิ่ม"],
+  "flavor": ["Fresh herbs give this dish a wonderful flavor.", "สมุนไพรสดช่วยให้อาหารจานนี้มีรสชาติและกลิ่นที่ยอดเยี่ยม"],
+  "salty": ["The fries are a bit too salty for me.", "เฟรนช์ฟรายส์เค็มไปหน่อยสำหรับฉัน"],
+  "spicy": ["Som Tum can be very spicy if you don't ask for mild.", "ส้มตำอาจเผ็ดมากถ้าคุณไม่สั่งแบบเผ็ดน้อย"],
+  "tasty": ["Everything on the menu looks super tasty.", "ทุกอย่างในเมนูดูรสชาติดีน่าอร่อยมาก"],
+  "plain": ["I'd like a bowl of plain rice soup, please.", "ขอข้าวต้มรสจืดหนึ่งชามครับ"],
+  "mild": ["Please make my curry mild, with just one chili.", "ช่วยทำแกงให้รสชาติไม่จัด ใส่พริกแค่เม็ดเดียวนะครับ"],
+  "cheesy": ["This pasta is rich, creamy, and extra cheesy.", "พาสต้าจานนี้เข้มข้น ครีมมี่ และชีสเยอะสุด ๆ"],
+  "greasy": ["Try to avoid greasy fast food late at night.", "พยายามหลีกเลี่ยงอาหารฟาสต์ฟู้ดที่อมน้ำมันในช่วงดึก"],
+  "tender": ["Slow cooking makes the beef super tender.", "การเคี่ยวไฟอ่อนช่วยให้เนื้อวัวนุ่มมาก"],
+  "crunchy": ["I love the crunchy texture of roasted peanuts.", "ฉันชอบสัมผัสกรุบกรอบของถั่วลิสงคั่ว"],
+  "crispy": ["The fried chicken skin is golden and crispy.", "หนังไก่ทอดสีเหลืองทองและกรอบอร่อยมาก"],
+  "burnt": ["Oops, I left the toast in too long and it got burnt.", "อุ๊ย ฉันปิ้งขนมปังนานไปหน่อยจนมันไหม้เลย"],
+  "overcooked": ["The steak was dry because it was overcooked.", "สเต๊กเนื้อแห้งเพราะสุกเกินไป"],
+  "undercooked": ["Send the chicken back if it looks undercooked.", "ส่งไก่กลับไปให้ครัวถ้าดูเหมือนยังปรุงไม่สุก"],
+  "mouth-watering": ["The smell of grilled pork is simply mouth-watering.", "กลิ่นหมูปิ้งหอมชวนน้ำลายสอมากจริง ๆ"],
+  "vegetarian": ["Do you have any vegetarian dishes on the menu?", "ในเมนูมีอาหารมังสวิรัติบ้างไหมครับ"],
+  "ripe": ["Choose mangoes that are yellow and ripe.", "เลือกมะม่วงที่สีเหลืองและสุกกำลังดี"],
+  "rotten": ["Throw away those rotten apples right away.", "เอาแอปเปิลที่เน่าเสียพวกนั้นไปทิ้งทันทีเลย"],
+  "pier": ["We waited at the wooden pier for the ferry.", "เรารอเรือข้ามฟากอยู่ที่ท่าเรือไม้"],
+  "port": ["Cargo ships arrive at the deep-sea port every morning.", "เรือสินค้าเดินทางมาถึงท่าเรือน้ำลึกทุกเช้า"],
+  "antique store": ["She found an old brass clock at the antique store.", "เธอเจอนาฬิกาทองเหลืองเก่าแก่ที่ร้านขายของเก่า"],
+  "department store": ["Let's meet at the main entrance of the department store.", "เจอกันที่ทางเข้าหลักของห้างสรรพสินค้านะ"],
+  "convenience store": ["There is a 24-hour convenience store on every corner.", "มีร้านสะดวกซื้อเปิด 24 ชั่วโมงอยู่ทุกหัวมุมถนน"],
+  "optical store": ["I need to visit the optical store to fix my glasses.", "ฉันต้องไปร้านขายแว่นตาเพื่อซ่อมแว่น"],
+  "stationery store": ["Buy some notebooks and pens from the stationery store.", "ซื้อสมุดโน้ตและปากกาจากร้านเครื่องเขียนมาด้วยนะ"],
+  "flea market": ["You can find cheap vintage clothes at the weekend flea market.", "คุณสามารถหาเสื้อผ้าวินเทจราคาถูกได้ที่ตลาดนัดสุดสัปดาห์"],
+  "grocery store": ["We stopped by the grocery store for milk and eggs.", "เราแวะร้านขายของชำเพื่อซื้อนมและไข่"],
+  "pharmacy": ["Ask the pharmacist at the pharmacy for cold medicine.", "ถามเภสัชกรที่ร้านขายยาเรื่องยาแก้หวัดดูสิ"],
+  "confectionary": ["The kids stared at the chocolates in the confectionary window.", "เด็ก ๆ จ้องมองช็อกโกแลตในตู้กระจกร้านขายขนม"],
+  "deli": ["I grabbed a turkey sandwich from the neighborhood deli.", "ฉันแวะซื้อแซนด์วิชไก่งวงจากร้านขายอาหารแถวบ้าน"],
+  "laundromat": ["I wash my blankets at the coin-operated laundromat.", "ฉันซักผ้าห่มที่ร้านซักผ้าแบบหยอดเหรียญ"],
+  "hair salon": ["She booked an appointment at the hair salon for a trim.", "เธอนัดคิวที่ร้านเสริมสวยเพื่อเล็มผม"],
+  "barbershop": ["My dad goes to the same local barbershop every month.", "คุณพ่อไปตัดผมที่ร้านตัดผมชายเจ้าเดิมทุกเดือน"],
+  "amusement park": ["The roller coaster at the amusement park was thrilling.", "รถไฟเหาะที่สวนสนุกน่าตื่นเต้นมาก"],
+  "gas station": ["Pull over at the next gas station to fill up the tank.", "แวะเข้าปั๊มน้ำมันข้างหน้าเพื่อเติมน้ำมันให้เต็มถังกันเถอะ"],
+  "church": ["The old stone church stands in the center of the village.", "โบสถ์หินเก่าแก่ตั้งอยู่ใจกลางหมู่บ้าน"],
+  "mosque": ["The mosque welcomes visitors outside prayer times.", "มัสยิดเปิดต้อนรับผู้มาเยี่ยมชมนอกเวลาละหมาด"],
+  "shrine": ["Many locals visit the shrine to pray for good luck.", "ชาวบ้านจำนวนมากไปไหว้ขอพรให้โชคดีที่ศาลเจ้า"],
+  "go straight": ["Go straight for two blocks and turn right at the corner.", "ตรงไปสองช่วงตึกแล้วเลี้ยวขวาที่หัวมุม"],
+  "cross": ["Look both ways before you cross the street.", "มองซ้ายขวาให้ดีก่อนข้ามถนน"],
+  "commute": ["It takes me forty minutes to commute to work by train.", "ฉันใช้เวลาเดินทางไปทำงานด้วยรถไฟสี่สิบนาที"],
+  "roundabout": ["Take the second exit at the roundabout.", "ออกทางออกที่สองตรงวงเวียน"],
+  "crossroad": ["Turn left when you reach the main crossroad.", "เลี้ยวซ้ายเมื่อถึงทางแยกหลัก"],
+  "crosswalk": ["Always use the painted crosswalk to stay safe.", "ใช้ทางม้าลายทุกครั้งเพื่อความปลอดภัย"],
+  "bridge": ["The new bridge connects the two sides of the river.", "สะพานข้ามแม่น้ำแห่งใหม่เชื่อมสองฝั่งเข้าด้วยกัน"],
+  "footbridge": ["Students use the footbridge to cross the busy highway.", "นักเรียนใช้สะพานลอยเพื่อข้ามถนนใหญ่ที่รถพลุกพล่าน"],
+  "highway": ["Traffic moves fast on the intercity highway.", "การจราจรบนทางหลวงระหว่างเมืองเคลื่อนตัวเร็วมาก"],
+  "tollway": ["Taking the tollway saves us thirty minutes during rush hour.", "การขึ้นทางด่วนช่วยประหยัดเวลาได้สามสิบนาทีในช่วงชั่วโมงเร่งด่วน"],
+  "shortcut": ["I know a shortcut through the park to the station.", "ฉันรู้จักทางลัดผ่านสวนสาธารณะไปยังสถานี"],
+  "railway": ["The railway runs along the scenic coastline.", "ทางรถไฟทอดยาวไปตามแนวชายฝั่งที่สวยงาม"],
+  "tunnel": ["Turn on your headlights before entering the tunnel.", "เปิดไฟหน้ารถก่อนขับเข้าอุโมงค์ด้วยนะ"],
+  "route": ["Which route do you usually take to the airport?", "ปกติคุณใช้เส้นทางไหนไปสนามบิน"],
+  "traffic light": ["Stop when the traffic light turns red.", "หยุดรถเมื่อไฟจราจรเปลี่ยนเป็นสีแดง"],
+  "bicycle": ["Riding a bicycle to school is eco-friendly.", "การปั่นจักรยานไปโรงเรียนเป็นมิตรต่อสิ่งแวดล้อม"],
+  "truck": ["A delivery truck parked outside the warehouse.", "รถบรรทุกส่งของจอดอยู่ด้านนอกโกดัง"],
+  "racing car": ["The red racing car zoomed past the finish line.", "รถแข่งสีแดงพุ่งผ่านเส้นชัยไปด้วยความเร็วสูง"],
+  "subway": ["Taking the subway is the fastest way to avoid traffic.", "การนั่งรถไฟใต้ดินเป็นวิธีที่เร็วที่สุดในการเลี่ยงรถติด"],
+  "platform": ["The train to Chiang Mai departs from platform 3.", "รถไฟไปเชียงใหม่จะออกจากชานชาลาที่ 3"],
+  "cloudy": ["It looks cloudy today, so bring an umbrella just in case.", "วันนี้ดูมีเมฆหนา พกร่มติดตัวไว้เผื่อฝนตกด้วยนะ"],
+  "gloomy": ["The gloomy sky made everyone want to stay indoors.", "ท้องฟ้าที่มืดครึ้มทำให้ทุกคนอยากอยู่แต่ในบ้าน"],
+  "foggy": ["Drive slowly because the mountain road is very foggy.", "ขับรถช้า ๆ นะเพราะถนนบนภูเขามีหมอกลงจัดมาก"],
+  "smoggy": ["Wear a mask when the city air becomes smoggy.", "สวมหน้ากากอนามัยเมื่ออากาศในเมืองมีหมอกควัน"],
+  "hazy": ["The skyline looked hazy due to dust in the air.", "เส้นขอบฟ้าดูไม่แจ่มใสเพราะฝุ่นละอองในอากาศ"],
+  "windy": ["It's too windy to play badminton outside today.", "วันนี้ลมแรงเกินกว่าจะเล่นแบดมินตันข้างนอก"],
+  "breezy": ["Sitting by the beach is lovely on a breezy evening.", "การนั่งริมทะเลในเย็นวันที่มีลมพัดกำลังดีช่างน่ารื่นรมย์"],
+  "stormy": ["Flights were delayed because of the stormy weather.", "เที่ยวบินล่าช้าเนื่องจากสภาพอากาศมีพายุ"],
+  "thundery": ["Unplug your electronics during a thundery night.", "ถอดปลั๊กเครื่องใช้ไฟฟ้าในคืนที่มีฟ้าผ่าด้วยนะ"],
+  "haily": ["Cars were parked under roofs during the haily storm.", "รถต่างพากันจอดใต้หลังคาในช่วงพายุที่มีลูกเห็บตก"],
+  "drizzly": ["It's just a drizzly morning, not heavy rain.", "เป็นแค่เช้าที่มีฝนปรอย ๆ ไม่ใช่ฝนตกหนัก"],
+  "showery": ["Expect showery weather throughout the afternoon.", "คาดว่าจะมีฝนตกแรงเป็นช่วงสั้น ๆ ตลอดช่วงบ่าย"],
+  "freezing": ["My fingers feel freezing without gloves.", "นิ้วมือของฉันหนาวมากจนแทบแข็งเวลาไม่ใส่ถุงมือ"],
+  "frosty": ["The grass was covered in white on a frosty morning.", "ต้นหญ้าปกคลุมด้วยน้ำค้างแข็งสีขาวในเช้าที่เย็นยะเยือก"],
+  "season": ["Autumn is my favorite season of the year.", "ฤดูใบไม้ร่วงเป็นฤดูกาลที่ฉันชอบที่สุดของปี"],
+  "winter": ["Many tourists visit northern Thailand in winter.", "นักท่องเที่ยวจำนวนมากไปเยือนภาคเหนือของไทยในฤดูหนาว"],
+  "spring": ["Cherry blossoms bloom beautifully in spring.", "ดอกซากุระบานสะพรั่งอย่างงดงามในฤดูใบไม้ผลิ"],
+  "summer": ["Ice cream sells fast during the hot summer.", "ไอศกรีมขายดีมากในช่วงฤดูร้อน"],
+  "fall": ["Leaves turn orange and gold in the fall.", "ใบไม้เปลี่ยนเป็นสีส้มและสีทองในฤดูใบไม้ร่วง"],
+  "the rains": ["Farmers welcome the rains after the dry months.", "ชาวนาต่างยินดีกับการมาของฤดูฝนหลังจากผ่านเดือนที่แห้งแล้ง"],
+  "check-in": ["Arrive at the airport two hours early for check-in.", "ไปถึงสนามบินล่วงหน้าสองชั่วโมงเพื่อเช็กอิน"],
+  "carry-on": ["Keep your passport and valuables in your carry-on bag.", "เก็บพาสปอร์ตและของมีค่าไว้ในกระเป๋าที่ถือขึ้นเครื่อง"],
+  "suitcase": ["My suitcase weighs exactly twenty kilograms.", "กระเป๋าเดินทางของฉันหนักยี่สิบกิโลกรัมพอดี"],
+  "oversized": ["Oversized luggage must be dropped at a special counter.", "สัมภาระที่ขนาดเกินต้องนำไปโหลดที่เคาน์เตอร์พิเศษ"],
+  "excess": ["You have to pay a fee for excess baggage weight.", "คุณต้องจ่ายค่าธรรมเนียมสำหรับน้ำหนักกระเป๋าที่เกินกำหนด"],
+  "fragile": ["Put a fragile sticker on the box containing glass.", "ติดสติกเกอร์ระวังแตกบนกล่องที่มีแก้วด้วยนะ"],
+  "board": ["Passengers in Zone 1 may now board the aircraft.", "ผู้โดยสารโซน 1 สามารถขึ้นเครื่องบินได้แล้วครับ"],
+  "take off": ["Please fasten your seat belt before the plane takes off.", "กรุณารัดเข็มขัดนิรภัยก่อนที่เครื่องบินจะขึ้นบิน"],
+  "land": ["The plane will land in Tokyo at 6:00 PM local time.", "เครื่องบินจะลงจอดที่โตเกียวเวลา 18:00 น. ตามเวลาท้องถิ่น"],
+  "terminal": ["International flights depart from Terminal 1.", "เที่ยวบินระหว่างประเทศออกจากอาคารผู้โดยสาร 1"],
+  "arrival": ["Wait for your friends at the arrival hall.", "รอเพื่อนของคุณที่โถงผู้โดยสารขาเข้า"],
+  "departure": ["Check the departure board for your gate number.", "ตรวจสอบหมายเลขประตูขึ้นเครื่องที่ป้ายผู้โดยสารขาออก"],
+  "first class": ["First class passengers enjoy lie-flat seats.", "ผู้โดยสารชั้นหนึ่งจะได้นั่งเก้าอี้ที่ปรับเอนนอนราบได้"],
+  "coach class": ["We booked coach class tickets to save on travel costs.", "เราจองตั๋วชั้นประหยัดเพื่อประหยัดค่าเดินทาง"],
+  "overhead bin": ["Store your backpack in the overhead bin above your seat.", "เก็บเป้ของคุณไว้ในช่องเก็บของเหนือที่นั่ง"],
+  "life vest": ["The flight attendant showed us where the life vest is.", "พนักงานต้อนรับบนเครื่องบินสาธิตให้ดูว่าเสื้อชูชีพอยู่ตรงไหน"],
+  "seat belt": ["Keep your seat belt fastened while seated.", "รัดเข็มขัดนิรภัยไว้เสมอขณะนั่งอยู่กับที่"],
+  "customs": ["Declare any restricted items at customs.", "สำแดงสิ่งของต้องห้ามหรือสิ่งของต้องเสียภาษีที่ศุลกากร"],
+  "immigration": ["Have your passport ready for the immigration officer.", "เตรียมพาสปอร์ตให้พร้อมสำหรับเจ้าหน้าที่ตรวจคนเข้าเมือง"],
+  "baggage claim": ["Let's meet at the baggage claim area after immigration.", "ไปเจอกันที่จุดรับกระเป๋าหลังผ่านด่านตรวจคนเข้าเมืองนะ"],
+  "lodging": ["We found affordable lodging near the train station.", "เราหาที่พักชั่วคราวราคาประหยัดใกล้สถานีรถไฟได้"],
+  "glamping tent": ["The glamping tent even had air conditioning inside.", "เต็นท์กระโจมหรูหราหลังนั้นมีเครื่องปรับอากาศข้างในด้วย"],
+  "cabin": ["They rented a cozy wooden cabin in the woods.", "พวกเขาเช่าบ้านพักไม้หลังเล็กแสนอบอุ่นในป่า"],
+  "igloo": ["Staying in a glass igloo lets you see the northern lights.", "การพักในกระท่อมน้ำแข็งแบบกระจกช่วยให้คุณเห็นแสงเหนือได้"],
+  "bungalow": ["Our beachfront bungalow was steps away from the sea.", "บังกะโลหน้าหาดของเราอยู่ห่างจากทะเลแค่ไม่กี่ก้าว"],
+  "villa": ["The whole family stayed together in a private pool villa.", "ทั้งครอบครัวพักรวมกันในวิลล่าส่วนตัวที่มีสระว่ายน้ำ"],
+  "lounge": ["Guests can enjoy free snacks in the hotel lounge.", "แขกสามารถเพลิดเพลินกับของว่างฟรีในห้องรับรองของโรงแรม"],
+  "single bed": ["I booked a small room with one single bed.", "ฉันจองห้องเล็กที่มีเตียงเดี่ยวหนึ่งเตียง"],
+  "twin bed": ["Two friends shared a room with twin bed setup.", "เพื่อนสองคนแชร์ห้องพักแบบเตียงคู่สองเตียง"],
+  "suite": ["The honeymoon suite has a separate living area.", "ห้องสวีทสำหรับฮันนีมูนมีโซนนั่งเล่นแยกต่างหาก"],
+  "city view": ["This high-floor room offers a stunning city view.", "ห้องพักชั้นสูงนี้มองเห็นวิวเมืองที่สวยงามตระการตา"],
+  "mountain view": ["Waking up to a misty mountain view is unforgettable.", "การตื่นมาเจอวิวภูเขาที่มีหมอกจาง ๆ เป็นภาพที่ลืมไม่ลงเลย"],
+  "ocean view": ["We paid a little extra for an ocean view balcony.", "เราจ่ายเพิ่มอีกนิดเพื่อห้องที่มีระเบียงวิวทะเล"],
+  "beachfront": ["They chose a beachfront resort for their holiday.", "พวกเขาเลือกรีสอร์ทหน้าหาดสำหรับวันหยุดพักผ่อน"],
+  "complimentary": ["The hotel offers complimentary breakfast every morning.", "ทางโรงแรมมีอาหารเช้าอภินันทนาการให้ฟรีทุกเช้า"],
+  "amenity kit": ["The bathroom includes a complimentary amenity kit.", "ในห้องน้ำมีชุดสิ่งของอำนวยความสะดวกเตรียมไว้ให้ฟรี"],
+  "bed sheet": ["The housekeeper changed the crisp white bed sheet.", "แม่บ้านเปลี่ยนผ้าปูเตียงสีขาวสะอาดตาให้ใหม่"],
+  "pillowcase": ["Please bring me a fresh pillowcase.", "รบกวนขอปลอกหมอนใบใหม่ให้หน่อยครับ"],
+  "towel": ["Dry yourself with a clean bath towel.", "เช็ดตัวให้แห้งด้วยผ้าเช็ดตัวที่สะอาด"],
+  "toilet paper": ["We need to buy an extra pack of toilet paper.", "เราต้องซื้อกระดาษชำระเพิ่มอีกแพ็ก"],
+  "backpacking": ["Backpacking across Europe taught me to travel light.", "การท่องเที่ยวแบบแบ็กแพ็กทั่วยุโรปสอนให้ฉันจัดกระเป๋าแบบเบา ๆ"],
+  "sightseeing": ["We spent the whole afternoon sightseeing in the old town.", "เราใช้เวลาตลอดบ่ายเดินชมเมืองในย่านเมืองเก่า"],
+  "camping": ["Camping under the stars is a wonderful weekend escape.", "การตั้งแคมป์ใต้แสงดาวเป็นการพักผ่อนสุดสัปดาห์ที่วิเศษมาก"],
+  "horseback riding": ["She tried horseback riding along the beach at sunset.", "เธอลองขี่ม้าเลียบชายหาดตอนพระอาทิตย์ตก"],
+  "skiing": ["He goes skiing in Hokkaido every January.", "เขาไปเล่นสกีที่ฮอกไกโดทุกเดือนมกราคม"],
+  "snowboarding": ["Snowboarding takes a little practice to keep your balance.", "การเล่นสโนว์บอร์ดต้องฝึกทรงตัวสักหน่อย"],
+  "skydiving": ["Skydiving was the bravest thing I have ever done.", "การกระโดดร่มเป็นสิ่งที่กล้าหาญที่สุดที่ฉันเคยทำมา"],
+  "rock climbing": ["Indoor rock climbing is a great way to build strength.", "การปีนเขาจำลองในร่มเป็นวิธีสร้างความแข็งแรงที่ดีมาก"],
+  "hot air ballooning": ["Cappadocia is famous for sunrise hot air ballooning.", "คัปปาโดเกียมีชื่อเสียงเรื่องการขึ้นบอลลูนชมพระอาทิตย์ขึ้น"],
+  "sunbathing": ["Tourists love sunbathing on the white sandy beach.", "นักท่องเที่ยวชอบอาบแดดบนหาดทรายขาว"],
+  "windsurfing": ["The strong coastal breeze is ideal for windsurfing.", "ลมชายฝั่งที่แรงกำลังดีเหมาะกับการเล่นวินด์เซิร์ฟมาก"],
+  "paddleboarding": ["Stand-up paddleboarding on a calm lake is peaceful.", "การพายเรือแบบยืนบนทะเลสาบที่สงบเงียบให้ความรู้สึกผ่อนคลาย"],
+  "snorkeling": ["We saw colorful coral reefs while snorkeling.", "เราเห็นแนวปะการังสีสันสวยงามระหว่างการดำน้ำตื้น"],
+  "scuba diving": ["You need a license before going deep scuba diving.", "คุณต้องมีใบอนุญาตก่อนไปดำน้ำลึก"],
+  "cruising": ["They celebrated their anniversary by cruising the Mediterranean.", "พวกเขาฉลองวันครบรอบด้วยการล่องเรือครูซในทะเลเมดิเตอร์เรเนียน"],
+  "rafting": ["White-water rafting is exciting during the rainy season.", "การล่องแก่งน้ำเชี่ยวสนุกตื่นเต้นมากในช่วงฤดูฝน"],
+  "kayaking": ["We rented two kayaks for kayaking through the mangroves.", "เราเช่าเรือคายัคสองลำเพื่อพายเรือคายัคชมป่าชายเลน"],
+  "hot spring": ["Soaking in a natural hot spring relieves sore muscles.", "การแช่น้ำพุร้อนธรรมชาติช่วยคลายกล้ามเนื้อที่ปวดเมื่อย"],
+  "massage": ["A traditional Thai massage helps you relax after walking all day.", "การนวดแผนไทยช่วยให้คุณผ่อนคลายหลังเดินเที่ยวมาทั้งวัน"],
+  "food tour": ["Join a street food tour to taste the best local dishes.", "ร่วมทัวร์อาหารริมทางเพื่อชิมเมนูท้องถิ่นที่ดีที่สุด"],
+  "pastry": ["The bakery smells of freshly baked pastry every morning.", "ร้านเบเกอรีมีกลิ่นหอมของขนมอบสดใหม่ทุกเช้า"],
+  "dairy": ["Milk, cheese, and yogurt are in the dairy aisle.", "นม ชีส และโยเกิร์ต อยู่ในโซนผลิตภัณฑ์จากนม"],
+  "energy drink": ["He bought an energy drink before his night shift.", "เขาซื้อเครื่องดื่มชูกำลังก่อนเข้ากะดึก"],
+  "liquor": ["You must show ID to buy liquor at the store.", "คุณต้องแสดงบัตรประชาชนเพื่อซื้อสุราที่ร้าน"],
+  "fragrance": ["She tested a floral fragrance at the perfume counter.", "เธอลองกลิ่นน้ำหอมแนวฟลอรัลที่เคาน์เตอร์น้ำหอม"],
+  "sunscreen": ["Don't forget to buy waterproof sunscreen for the beach.", "อย่าลืมซื้อครีมกันแดดกันน้ำสำหรับไปทะเลนะ"],
+  "rubber band": ["Tie your hair back with a rubber band.", "มัดผมรวบไว้ด้านหลังด้วยยางรัดผมสิ"],
+  "deodorant": ["Pack a travel-sized deodorant in your gym bag.", "พกผลิตภัณฑ์ระงับกลิ่นกายขนาดพกพาใส่กระเป๋ายิมไว้ด้วยนะ"],
+  "mouthwash": ["Mint mouthwash leaves your breath feeling fresh.", "น้ำยาบ้วนปากกลิ่นมินต์ช่วยให้ลมหายใจสดชื่น"],
+  "tampon": ["You can find pads and tampon boxes in aisle 4.", "คุณสามารถหาผ้าอนามัยแบบแผ่นและแบบสอดได้ที่ช่องทางเดิน 4"],
+  "razor": ["Remember to replace your razor blade regularly.", "อย่าลืมเปลี่ยนใบมีดโกนเป็นประจำนะ"],
+  "insect repellent": ["Spray insect repellent before walking into the forest.", "ฉีดสเปรย์กันแมลงก่อนเดินเข้าไปในป่า"],
+  "travel adapter": ["Bring a universal travel adapter when visiting Europe.", "พกปลั๊กแปลงไฟแบบสากลไปด้วยเวลาไปเที่ยวยุโรป"],
+  "motion sickness pill": ["Take a motion sickness pill before boarding the boat.", "กินยาแก้เมารถ/เรือก่อนขึ้นเรือนะ"],
+  "select": ["Please select your preferred payment method.", "กรุณาเลือกวิธีการชำระเงินที่คุณต้องการ"],
+  "choose": ["It's hard to choose just one flavor of ice cream.", "เลือกไอศกรีมแค่รสเดียวช่างยากเหลือเกิน"],
+  "compare": ["Always compare prices before buying electronics.", "เปรียบเทียบราคาก่อนซื้อเครื่องใช้ไฟฟ้าเสมอ"],
+  "carry": ["Let me help you carry those heavy shopping bags.", "ให้ฉันช่วยถือถุงช้อปปิ้งหนัก ๆ พวกนั้นนะ"],
+  "deliver": ["The store can deliver the sofa to your house tomorrow.", "ทางร้านสามารถส่งโซฟาไปที่บ้านคุณได้พรุ่งนี้"],
+  "shoplift": ["Security cameras help prevent people from trying to shoplift.", "กล้องวงจรปิดช่วยป้องกันไม่ให้คนพยายามขโมยของในร้าน"],
+  "spend": ["Try not to spend too much money on impulse buys.", "พยายามอย่าใช้เงินมากเกินไปกับการซื้อของตามอารมณ์"],
+  "afford": ["I can't afford a luxury watch right now.", "ตอนนี้ฉันยังไม่สามารถซื้อนาฬิกาหรูได้"],
+  "price tag": ["Check the price tag before taking it to the counter.", "ดูป้ายราคาก่อนนำไปที่เคาน์เตอร์นะ"],
+  "wholesale": ["Buying in bulk at wholesale prices saves a lot of money.", "การซื้อจำนวนมากในราคาขายส่งช่วยประหยัดเงินได้มาก"],
+  "bargain": ["Shoppers often bargain at local night markets.", "นักช้อปมักจะต่อรองราคากันที่ตลาดกลางคืน"],
+  "refund": ["You can ask for a refund if the item is damaged.", "คุณสามารถขอเงินคืนได้หากสินค้าชำรุดเสียหาย"],
+  "discount": ["Students get a 15% discount with a valid ID card.", "นักเรียนได้รับส่วนลด 15% เมื่อแสดงบัตรนักเรียน"],
+  "deal": ["Getting two shirts for the price of one is a great deal.", "ได้เสื้อสองตัวในราคาตัวเดียวถือเป็นข้อเสนอที่คุ้มมาก"],
+  "self-checkout": ["Use the self-checkout lane if you only have a few items.", "ใช้ช่องคิดเงินด้วยตัวเองได้ถ้าคุณมีสินค้าไม่กี่ชิ้น"],
+  "cash register": ["The cashier opened the cash register to give me change.", "แคชเชียร์เปิดเครื่องคิดเงินเพื่อทอนเงินให้ฉัน"],
+  "payment": ["We accept card and QR code payment.", "ทางเรารับการชำระเงินผ่านบัตรและคิวอาร์โค้ด"],
+  "installment": ["You can pay for the phone in 10 monthly installment plans.", "คุณสามารถผ่อนชำระค่าโทรศัพท์แบบรายเดือน 10 งวดได้"],
+  "coupon": ["Apply this promo coupon to get free shipping.", "ใช้คูปองโปรโมชันนี้เพื่อรับสิทธิ์ส่งฟรี"],
+  "voucher": ["She received a gift voucher for her birthday.", "เธอได้รับบัตรกำนัลเป็นของขวัญวันเกิด"],
+  "out of stock": ["Sorry, that popular size is currently out of stock.", "ขออภัย ไซส์ยอดนิยมนั้นตอนนี้สินค้าหมดชั่วคราว"],
+  "cashless": ["More cafes are becoming completely cashless nowadays.", "ปัจจุบันคาเฟ่จำนวนมากหันมาเป็นระบบไร้เงินสดทั้งหมดแล้ว"],
+  "change": ["Keep the change, thank you!", "ไม่ต้องทอนครับ ขอบคุณครับ"],
+  "receipt": ["Keep your receipt in case you need to exchange the shirt.", "เก็บใบเสร็จรับเงินไว้เผื่อต้องนำเสื้อมาเปลี่ยนนะ"],
+  "cashback": ["This credit card offers 5% cashback on dining.", "บัตรเครดิตใบนี้ให้เครดิตเงินคืน 5% สำหรับหมวดร้านอาหาร"],
+  "warranty": ["The laptop comes with a two-year warranty.", "โน้ตบุ๊กเครื่องนี้มาพร้อมการรับประกันสินค้าสองปี"],
+  "office worker": ["Many office worker commuters take the BTS every morning.", "พนักงานออฟฟิศจำนวนมากนั่งรถไฟฟ้าบีทีเอสไปทำงานทุกเช้า"],
+  "intern": ["Our marketing intern learned a lot during the summer.", "เด็กฝึกงานฝ่ายการตลาดของเราได้เรียนรู้เยอะมากในช่วงซัมเมอร์"],
+  "investor": ["The startup pitched its idea to a wealthy investor.", "สตาร์ทอัปนำเสนอไอเดียต่อนักลงทุนผู้มั่งคั่ง"],
+  "manager": ["Speak to the store manager if you have any complaints.", "ติดต่อผู้จัดการร้านได้เลยหากคุณมีข้อร้องเรียน"],
+  "secretary": ["The secretary scheduled the meeting for Monday morning.", "เลขานุการนัดหมายการประชุมไว้ในเช้าวันจันทร์"],
+  "engineer": ["A civil engineer inspected the bridge structure.", "วิศวกรโยธาตรวจสอบโครงสร้างของสะพาน"],
+  "programmer": ["She works as a senior programmer at a tech company.", "เธอทำงานเป็นโปรแกรมเมอร์อาวุโสที่บริษัทเทคโนโลยี"],
+  "consultant": ["The company hired a business consultant to boost sales.", "บริษัทจ้างที่ปรึกษาทางธุรกิจมาเพื่อช่วยเพิ่มยอดขาย"],
+  "accountant": ["Our accountant prepares the tax reports every year.", "นักบัญชีของเราจัดทำรายงานภาษีทุกปี"],
+  "flight attendant": ["The flight attendant greeted passengers with a warm smile.", "พนักงานต้อนรับบนเครื่องบินทักทายผู้โดยสารด้วยรอยยิ้มอันอบอุ่น"],
+  "firefighter": ["The brave firefighter rescued the cat from the tree.", "นักดับเพลิงผู้กล้าหาญช่วยแมวลงมาจากต้นไม้"],
+  "photographer": ["We hired a professional photographer for the wedding.", "เราจ้างช่างภาพมืออาชีพสำหรับงานแต่งงาน"],
+  "news anchor": ["The evening news anchor read the headlines clearly.", "ผู้ประกาศข่าวภาคค่ำอ่านพาดหัวข่าวได้อย่างชัดเจน"],
+  "deliveryman": ["The deliveryman left the parcel at the front door.", "พนักงานส่งของวางพัสดุไว้ที่หน้าประตูบ้าน"],
+  "salesclerk": ["A helpful salesclerk showed me where the jackets were.", "พนักงานขายที่ใจดีพาฉันไปดูจุดที่แขวนเสื้อแจ็กเก็ต"],
+  "street vendor": ["I bought mango sticky rice from a friendly street vendor.", "ฉันซื้อข้าวเหนียวมะม่วงจากแม่ค้าริมทางที่อัธยาศัยดี"],
+  "handyman": ["Call the handyman to fix the leaking kitchen sink.", "เรียกช่างรับจ้างทั่วไปมาซ่อมซิงก์ล้างจานที่รั่วที"],
+  "vet": ["Take your puppy to the vet for its annual checkup.", "พาลูกสุนัขไปหาสัตวแพทย์เพื่อตรวจสุขภาพประจำปี"],
+  "surgeon": ["The heart surgeon performed a successful operation.", "ศัลยแพทย์หัวใจทำการผ่าตัดสำเร็จลุล่วงไปด้วยดี"],
+  "psychiatrist": ["A psychiatrist can help patients manage severe anxiety.", "จิตแพทย์สามารถช่วยผู้ป่วยจัดการกับความวิตกกังวลรุนแรงได้"],
+  "discuss": ["Let's meet at 2 PM to discuss the new marketing plan.", "เรามาเจอกันตอนบ่ายสองเพื่อพูดคุยเรื่องแผนการตลาดใหม่กันเถอะ"],
+  "receive": ["You will receive a confirmation email shortly.", "คุณจะได้รับอีเมลยืนยันในอีกสักครู่"],
+  "prepare": ["I need to prepare slides for tomorrow's presentation.", "ฉันต้องเตรียมสไลด์สำหรับการนำเสนอในวันพรุ่งนี้"],
+  "offer": ["They decided to offer her the full-time position.", "พวกเขาตัดสินใจยื่นข้อเสนอตำแหน่งงานประจำให้เธอ"],
+  "sign": ["Please sign your name at the bottom of the contract.", "กรุณาเซ็นชื่อของคุณที่ด้านล่างของสัญญา"],
+  "reply": ["I will reply to your message as soon as I'm free.", "ฉันจะตอบกลับข้อความของคุณทันทีที่ว่าง"],
+  "remind": ["Set an alarm to remind yourself about the meeting.", "ตั้งนาฬิกาปลุกเพื่อเตือนตัวเองเรื่องการประชุมนะ"],
+  "convince": ["He used clear data to convince the client.", "เขาใช้ข้อมูลที่ชัดเจนเพื่อโน้มน้าวลูกค้า"],
+  "promote": ["The board plans to promote him to team lead next month.", "คณะกรรมการมีแผนจะเลื่อนขั้นให้เขาเป็นหัวหน้าทีมในเดือนหน้า"],
+  "organize": ["Use folders to organize all your project files.", "ใช้โฟลเดอร์เพื่อจัดไฟล์โปรเจกต์ทั้งหมดให้เป็นระเบียบ"],
+  "install": ["The IT team will install the new software today.", "ทีมไอทีจะติดตั้งซอฟต์แวร์ใหม่ในวันนี้"],
+  "announce": ["The CEO will announce the annual bonus next week.", "ซีอีโอจะประกาศเรื่องโบนัสประจำปีในสัปดาห์หน้า"],
+  "approve": ["My manager has to approve the budget first.", "ผู้จัดการของฉันต้องอนุมัติงบประมาณก่อน"],
+  "revise": ["Please revise the second paragraph to make it clearer.", "กรุณาแก้ไขย่อหน้าที่สองให้ชัดเจนยิ่งขึ้น"],
+  "review": ["Always review your work before submitting it.", "ทบทวนงานของคุณก่อนส่งเสมอ"],
+  "reject": ["The client decided to reject the initial design.", "ลูกค้าตัดสินใจปฏิเสธแบบร่างแรก"],
+  "collaborate": ["Our two departments will collaborate on this campaign.", "ทั้งสองแผนกของเราจะร่วมมือกันในแคมเปญนี้"],
+  "duplicate": ["Please duplicate this document for everyone in the room.", "กรุณาทำสำเนาเอกสารนี้ให้ทุกคนในห้องด้วย"],
+  "notify": ["We will notify you once your order is ready.", "เราจะแจ้งเตือนคุณเมื่อคำสั่งซื้อของคุณพร้อมแล้ว"],
+  "propose": ["She wants to propose a greener way to pack orders.", "เธอต้องการเสนอแนวทางที่เป็นมิตรต่อสิ่งแวดล้อมมากขึ้นในการแพ็กสินค้า"],
+  "clocking machine": ["Employees tap their cards at the clocking machine every morning.", "พนักงานแตะบัตรที่เครื่องตอกบัตรทุกเช้า"],
+  "air purifier": ["The office installed an air purifier in every meeting room.", "ออฟฟิศติดตั้งเครื่องฟอกอากาศไว้ในห้องประชุมทุกห้อง"],
+  "coffee machine": ["Everyone gathers around the coffee machine at 9 AM.", "ทุกคนมารวมตัวกันที่เครื่องชงกาแฟตอนเก้าโมงเช้า"],
+  "partition": ["A glass partition separates the quiet zone from the hall.", "ฉากกั้นกระจกแยกโซนเงียบออกจากโถงทางเดิน"],
+  "revolving chair": ["A comfortable revolving chair helps prevent backache.", "เก้าอี้หมุนที่นั่งสบายช่วยป้องกันอาการปวดหลังได้"],
+  "office desk": ["Keep only essential items on your office desk.", "วางเฉพาะของที่จำเป็นไว้บนโต๊ะทำงานของคุณ"],
+  "drawer": ["I keep spare pens inside the top drawer.", "ฉันเก็บปากกาสำรองไว้ในลิ้นชักบนสุด"],
+  "file cabinet": ["Lock confidential contracts in the metal file cabinet.", "ล็อกสัญญาที่เป็นความลับไว้ในตู้เก็บเอกสารเหล็ก"],
+  "shelf": ["Put the reference books back on the shelf.", "วางหนังสืออ้างอิงกลับเข้าที่บนชั้นวางของ"],
+  "photocopier": ["The photocopier on the third floor is out of paper.", "เครื่องถ่ายเอกสารบนชั้นสามกระดาษหมด"],
+  "power strip": ["Plug your laptop charger into the power strip.", "เสียบสายชาร์จโน้ตบุ๊กเข้ากับปลั๊กพ่วงได้เลย"],
+  "calendar": ["Mark the project deadline on the wall calendar.", "ทำเครื่องหมายวันกำหนดส่งโปรเจกต์ไว้บนปฏิทินแขวนผนัง"],
+  "notepad": ["Jot down the phone number on this notepad.", "จดเบอร์โทรศัพท์ลงบนกระดาษจดโน้ตแผ่นนี้สิ"],
+  "correction fluid": ["Use correction fluid to cover the typo on the form.", "ใช้น้ำยาลบคำผิดลบคำที่พิมพ์ผิดบนแบบฟอร์ม"],
+  "rubber stamp": ["The clerk marked the invoice as paid with a rubber stamp.", "เสมียนประทับตราว่าชำระแล้วลงบนใบแจ้งหนี้ด้วยตรายาง"],
+  "stamp pad": ["Press the stamp onto the blue stamp pad first.", "กดตรายางลงบนหมึกพิมพ์ตรายางสีน้ำเงินก่อน"],
+  "wastebasket": ["Toss the crumpled paper into the wastebasket.", "ทิ้งกระดาษที่ขยำแล้วลงในถังขยะ"],
+  "stapler": ["May I borrow your stapler to bind these pages?", "ขอยืมที่เย็บกระดาษมาเย็บหน้ากระดาษพวกนี้หน่อยได้ไหม"],
+  "calculator": ["Use a calculator to double-check the total cost.", "ใช้เครื่องคิดเลขตรวจสอบยอดรวมอีกครั้ง"],
+  "masking tape": ["Use masking tape to label the moving boxes.", "ใช้เทปกาวติดเพื่อเขียนป้ายชื่อบนกล่องย้ายของ"],
+  "hold": ["Hold the plank position for thirty seconds.", "ค้างท่าแพลงก์ไว้สามสิบวินาที"],
+  "lift": ["Bend your knees when you lift heavy weights.", "งอเข่าทุกครั้งเวลาคุณยกน้ำหนักเยอะ ๆ"],
+  "punch": ["Put on boxing gloves before you punch the bag.", "สวมนวมชกมวยก่อนชกกระสอบทรายนะ"],
+  "kneel": ["Kneel on the yoga mat to stretch your thighs.", "คุกเข่าลงบนเสื่อโยคะเพื่อยืดกล้ามเนื้อต้นขา"],
+  "bounce": ["Softly bounce on your toes to warm up.", "เด้งตัวเบา ๆ บนปลายเท้าเพื่ออบอุ่นร่างกาย"],
+  "bend": ["Slowly bend forward and touch your toes.", "ค่อย ๆ ก้มตัวไปข้างหน้าแล้วแตะปลายเท้า"],
+  "breathe": ["Remember to breathe steadily during every exercise.", "อย่าลืมหายใจอย่างสม่ำเสมอระหว่างออกกำลังกายทุกท่า"],
+  "stretch": ["Always stretch your muscles after running.", "ยืดกล้ามเนื้อหลังวิ่งทุกครั้ง"],
+  "lie down": ["Lie down flat on your back to start the sit-ups.", "นอนราบลงบนพื้นเพื่อเริ่มท่าซิทอัป"],
+  "push-up": ["Doing twenty push-up reps every morning builds upper body strength.", "การวิดพื้นยี่สิบครั้งทุกเช้าช่วยสร้างความแข็งแรงให้ร่างกายส่วนบน"],
+  "jumping jack": ["Start your warm-up with thirty jumping jack reps.", "เริ่มอบอุ่นร่างกายด้วยการกระโดดตบสามสิบครั้ง"],
+  "shoulder circle": ["Do a gentle shoulder circle to release neck tension.", "หมุนหัวไหล่เบา ๆ เพื่อคลายความตึงบริเวณคอ"],
+  "punch bag": ["Hitting the punch bag is great for cardio and stress relief.", "การชกกระสอบทรายดีมากสำหรับคาร์ดิโอและระบายความเครียด"],
+  "pull-up bar": ["We installed a pull-up bar in the doorway.", "เราติดตั้งบาร์โหนไว้ตรงกรอบประตู"],
+  "barbell": ["Add smaller plates to the barbell if it feels too heavy.", "ใส่แผ่นน้ำหนักที่เบาลงบนบาร์ยกน้ำหนักถ้ารู้สึกว่าหนักเกินไป"],
+  "dumbbell": ["Hold one dumbbell in each hand for bicep curls.", "ถือดัมบ์เบลข้างละอันเพื่อฝึกท่าบริหารแขน"],
+  "treadmill": ["I ran five kilometers on the treadmill today.", "วันนี้ฉันวิ่งบนเครื่องลู่วิ่งไปห้ากิโลเมตร"],
+  "stationary bike": ["Thirty minutes on the stationary bike burns lots of calories.", "ปั่นเครื่องปั่นจักรยานสามสิบนาทีช่วยเผาผลาญแคลอรีได้มาก"],
+  "scale": ["Step onto the digital scale to check your weight.", "ก้าวขึ้นไปบนเครื่องชั่งน้ำหนักดิจิทัลเพื่อดูน้ำหนักตัว"],
+  "weight bench": ["Lie on the weight bench for chest presses.", "นอนบนม้านั่งยกน้ำหนักเพื่อเล่นท่าบริหารหน้าอก"],
+  "headache": ["I need some water and rest because I have a terrible headache.", "ฉันต้องการน้ำและการพักผ่อนเพราะปวดหัวมาก"],
+  "sore throat": ["Drink warm honey lemon tea to soothe a sore throat.", "ดื่มชาน้ำผึ้งมะนาวอุ่น ๆ เพื่อบรรเทาอาการเจ็บคอ"],
+  "cough": ["Cover your mouth when you cough.", "ปิดปากทุกครั้งเวลาไอ"],
+  "sneeze": ["Dust in the attic always makes me sneeze.", "ฝุ่นในห้องใต้หลังคามักทำให้ฉันจามเสมอ"],
+  "allergy": ["She has a severe allergy to peanuts.", "เธอมีอาการแพ้ถั่วลิสงอย่างรุนแรง"],
+  "rash": ["This cream helps calm an itchy skin rash.", "ครีมตัวนี้ช่วยบรรเทาอาการผื่นคันบนผิวหนัง"],
+  "injury": ["He missed the match due to a knee injury.", "เขาพลาดการแข่งขันเนื่องจากอาการบาดเจ็บที่หัวเข่า"],
+  "back pain": ["Sitting with good posture prevents chronic back pain.", "การนั่งในท่าทางที่ถูกต้องช่วยป้องกันอาการปวดหลังเรื้อรัง"],
+  "pins and needles": ["I sat cross-legged too long and got pins and needles.", "ฉันนั่งขัดสมาธินานเกินไปจนเกิดอาการเหน็บชา"],
+  "sprain": ["Ice packs help reduce swelling from an ankle sprain.", "ถุงน้ำแข็งช่วยลดอาการบวมจากข้อเท้าแพลง"],
+  "bruise": ["He got a dark bruise on his arm after bumping the door.", "เขามีแผลฟกช้ำสีคล้ำที่แขนหลังจากเดินชนประตู"],
+  "wound": ["Clean the wound with antiseptic before covering it.", "ล้างบาดแผลด้วยน้ำยาฆ่าเชื้อก่อนปิดแผล"],
+  "scar": ["The cut healed completely, leaving only a tiny scar.", "แผลหายสนิทแล้ว เหลือไว้เพียงรอยแผลเป็นเล็ก ๆ"],
+  "food poisoning": ["Always wash your hands to avoid food poisoning.", "ล้างมือเสมอเพื่อหลีกเลี่ยงอาการอาหารเป็นพิษ"],
+  "stomachache": ["Eating too fast often gives me a stomachache.", "การกินเร็วเกินไปมักทำให้ฉันปวดท้อง"],
+  "diarrhea": ["Drink plenty of electrolyte water if you have diarrhea.", "ดื่มน้ำเกลือแร่เยอะ ๆ หากคุณมีอาการท้องเสีย"],
+  "diabetes": ["Reducing sugar intake helps control diabetes.", "การลดปริมาณน้ำตาลช่วยควบคุมโรคเบาหวานได้"],
+  "stroke": ["Regular exercise lowers the risk of a stroke.", "การออกกำลังกายสม่ำเสมอช่วยลดความเสี่ยงโรคหลอดเลือดสมอง"],
+  "heart disease": ["A balanced diet is essential for preventing heart disease.", "อาหารที่สมดุลเป็นสิ่งสำคัญในการป้องกันโรคหัวใจ"],
+  "high blood pressure": ["Cut down on salty food if you have high blood pressure.", "ลดอาหารเค็มลงหากคุณเป็นโรคความดันโลหิตสูง"],
+  "emergency room": ["The ambulance rushed the injured player to the emergency room.", "รถพยาบาลรีบนำนักกีฬาที่บาดเจ็บส่งห้องฉุกเฉิน"],
+  "examining room": ["Please wait inside the examining room for the doctor.", "กรุณารอคุณหมอภายในห้องตรวจครับ"],
+  "operating room": ["The surgical team prepared the operating room.", "ทีมศัลยแพทย์เตรียมความพร้อมของห้องผ่าตัด"],
+  "delivery room": ["The proud father waited outside the delivery room.", "คุณพ่อผู้ภาคภูมิใจรออยู่นอกห้องคลอด"],
+  "maternity ward": ["Flowers were sent to the new mom in the maternity ward.", "ดอกไม้ถูกส่งไปให้คุณแม่มือใหม่ที่แผนกสูติกรรม"],
+  "pediatric ward": ["The pediatric ward is decorated with cheerful cartoons.", "แผนกกุมารเวชกรรมตกแต่งด้วยการ์ตูนที่สดใสร่าเริง"],
+  "orthopedic ward": ["Patients with broken bones are treated in the orthopedic ward.", "ผู้ป่วยกระดูกหักจะได้รับการรักษาที่แผนกกระดูกและข้อ"],
+  "dispensary": ["Pick up your prescribed medicine at the dispensary.", "รับยาตามใบสั่งแพทย์ได้ที่ห้องจ่ายยา"],
+  "admit": ["The hospital had to admit him overnight for observation.", "โรงพยาบาลต้องรับเขาเข้ารับการรักษาค้างคืนเพื่อดูอาการ"],
+  "examine": ["The doctor will examine your throat and ears.", "คุณหมอจะตรวจคอและหูของคุณ"],
+  "diagnose": ["Blood tests help doctors diagnose infections accurately.", "การตรวจเลือดช่วยให้แพทย์วินิจฉัยการติดเชื้อได้อย่างแม่นยำ"],
+  "cure": ["Rest and medicine will help cure your cold soon.", "การพักผ่อนและกินยาจะช่วยรักษาหวัดของคุณให้หายเร็ว ๆ นี้"],
+  "treat": ["Nurses know how to treat minor burns properly.", "พยาบาลรู้วิธีรักษาแผลไฟไหม้เล็กน้อยอย่างถูกวิธี"],
+  "sterilize": ["Hospitals sterilize all surgical tools after each use.", "โรงพยาบาลฆ่าเชื้อเครื่องมือผ่าตัดทุกชิ้นหลังใช้งานเสร็จ"],
+  "cleanse": ["Use mild soap and clean water to cleanse the skin.", "ใช้สบู่อ่อน ๆ และน้ำสะอาดล้างทำความสะอาดผิว"],
+  "bandage": ["Wrap a clean bandage snugly around the wrist.", "พันผ้าปิดแผลที่สะอาดรอบข้อมือให้กระชับพอดี"],
+  "stitch": ["Deep cuts often require a doctor to stitch them closed.", "แผลลึกมักต้องให้หมอเย็บแผลเพื่อปิดปากแผล"],
+  "inject": ["The nurse will inject the vaccine into your upper arm.", "พยาบาลจะฉีดวัคซีนเข้าที่ต้นแขนของคุณ"],
+  "operate": ["The surgeon decided to operate early tomorrow morning.", "ศัลยแพทย์ตัดสินใจจะผ่าตัดในเช้าวันพรุ่งนี้"],
+  "discharge": ["The doctor plans to discharge the patient this afternoon.", "คุณหมอวางแผนจะอนุญาตให้ผู้ป่วยออกจากโรงพยาบาลบ่ายวันนี้"]
+};
+
+function buildExample(item) {
+  if (CUSTOM_EXAMPLES[item.word]) {
+    return { en: CUSTOM_EXAMPLES[item.word][0], th: CUSTOM_EXAMPLES[item.word][1] };
+  }
+  return {
+    en: `Let's practice using "${item.word}" in a sentence.`,
+    th: `มาฝึกใช้คำว่า "${item.meaning}" ในประโยคกัน`
+  };
+}
+
+const VOCAB = RAW_VOCAB.map(([id, ep, word, phonetic, pos, meaning]) => {
+  const ex = buildExample({ word, pos, meaning });
+  return { id, ep, word, phonetic, pos, meaning, exEn: ex.en, exTh: ex.th };
+});
+
+const STORAGE_KEY = "kd_vocab_500_stats_v1";
+
+const state = {
+  selectedUnit: "all",
+  selectedEp: 1,
+  searchQuery: "",
+  mode: "vocab",
+  selectedWordId: 1,
+  customSentences: {},
+  masteredIds: new Set(),
+  quizStats: {
+    attempts: 0,
+    totalCorrect: 0,
+    totalQuestions: 0,
+    bestPct: null
+  },
+  resetConfirming: false,
+  fcIndex: 0,
+  fcOrder: [],
+  quiz: {
+    type: "meaning",
+    questions: [],
+    index: 0,
+    score: 0,
+    answered: false
+  }
+};
+
+function loadPersistentStats() {
+  const statusEl = document.getElementById("storageStatusText");
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.masteredIds)) {
+        state.masteredIds = new Set(parsed.masteredIds);
+      }
+      if (parsed.customSentences && typeof parsed.customSentences === "object") {
+        state.customSentences = parsed.customSentences;
+      }
+      if (parsed.quizStats && typeof parsed.quizStats === "object") {
+        state.quizStats = {
+          attempts: Number(parsed.quizStats.attempts) || 0,
+          totalCorrect: Number(parsed.quizStats.totalCorrect) || 0,
+          totalQuestions: Number(parsed.quizStats.totalQuestions) || 0,
+          bestPct: parsed.quizStats.bestPct !== undefined ? parsed.quizStats.bestPct : null
+        };
+      }
+    }
+    if (statusEl) statusEl.textContent = "บันทึกในเบราว์เซอร์แล้ว";
+  } catch (e) {
+    if (statusEl) statusEl.textContent = "โหมดชั่วคราว (Preview)";
+  }
+}
+
+function savePersistentStats() {
+  try {
+    const payload = {
+      masteredIds: Array.from(state.masteredIds),
+      customSentences: state.customSentences,
+      quizStats: state.quizStats
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function renderStats() {
+  const masteredCount = state.masteredIds.size;
+  const pct = Math.round((masteredCount / VOCAB.length) * 100);
+  document.getElementById("masteredProgressFill").style.width = `${pct}%`;
+  document.getElementById("statMasteredVal").textContent = `${masteredCount} / ${VOCAB.length}`;
+
+  const q = state.quizStats;
+  const avgPct = q.totalQuestions > 0 ? Math.round((q.totalCorrect / q.totalQuestions) * 100) : 0;
+  document.getElementById("statQuizVal").textContent = `${avgPct}%`;
+  document.getElementById("statQuizLbl").textContent = `Quiz (${q.attempts} ครั้ง)`;
+
+  const totalSentences = Object.values(state.customSentences).reduce((sum, arr) => sum + arr.length, 0);
+  document.getElementById("statSentencesVal").textContent = String(totalSentences);
+  document.getElementById("statBestQuizVal").textContent = q.bestPct !== null ? `${q.bestPct}%` : "-";
+}
+
+function toggleMastered(wordId) {
+  if (state.masteredIds.has(wordId)) {
+    state.masteredIds.delete(wordId);
+  } else {
+    state.masteredIds.add(wordId);
+  }
+  savePersistentStats();
+  renderStats();
+  renderVocabTable();
+  if (state.mode === "flashcard") renderFlashcard();
+}
+
+const unitSelect = document.getElementById("unitSelect");
+const epList = document.getElementById("epList");
+const searchInput = document.getElementById("searchInput");
+const bannerUnit = document.getElementById("bannerUnit");
+const bannerTitle = document.getElementById("bannerTitle");
+const bannerCount = document.getElementById("bannerCount");
+const vocabTableBody = document.getElementById("vocabTableBody");
+const vocabEmptyState = document.getElementById("vocabEmptyState");
+
+UNITS.forEach(u => {
+  const opt = document.createElement("option");
+  opt.value = String(u.id);
+  opt.textContent = u.name;
+  unitSelect.appendChild(opt);
+});
+
+function getFilteredWords() {
+  const q = state.searchQuery.trim().toLowerCase();
+  if (q) {
+    return VOCAB.filter(v =>
+      v.word.toLowerCase().includes(q) ||
+      v.meaning.toLowerCase().includes(q) ||
+      v.phonetic.toLowerCase().includes(q)
+    );
+  }
+  return VOCAB.filter(v => v.ep === state.selectedEp);
+}
+
+function speakText(text) {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
+function setThemeForEp(epNum) {
+  const epObj = EPS.find(e => e.ep === epNum) || EPS[0];
+  document.documentElement.style.setProperty("--ep-color", epObj.color);
+  const unitObj = UNITS.find(u => u.id === epObj.unit);
+  if (state.searchQuery.trim()) {
+    bannerUnit.textContent = "ผลการค้นหาจากคลัง 500 คำ";
+    bannerTitle.textContent = `ค้นหา: "${state.searchQuery.trim()}"`;
+  } else {
+    bannerUnit.textContent = unitObj ? unitObj.name : "";
+    bannerTitle.textContent = epObj.title;
+  }
+  const words = getFilteredWords();
+  bannerCount.textContent = `${words.length} คำศัพท์`;
+}
+
+function renderEpSidebar() {
+  epList.innerHTML = "";
+  const visibleEps = state.selectedUnit === "all"
+    ? EPS
+    : EPS.filter(e => String(e.unit) === state.selectedUnit);
+
+  visibleEps.forEach(epObj => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ep-btn" + (epObj.ep === state.selectedEp && !state.searchQuery.trim() ? " active" : "");
+    const startIdx = (epObj.ep - 1) * 20 + 1;
+    const endIdx = epObj.ep * 20;
+    btn.innerHTML = `<span>${epObj.title}</span><span class="ep-badge">${startIdx}–${endIdx}</span>`;
+    btn.addEventListener("click", () => {
+      state.searchQuery = "";
+      searchInput.value = "";
+      state.selectedEp = epObj.ep;
+      const firstWord = VOCAB.find(v => v.ep === epObj.ep);
+      if (firstWord) state.selectedWordId = firstWord.id;
+      refreshAll();
+    });
+    epList.appendChild(btn);
+  });
+}
+
+function highlightWordInSentence(sentence, word) {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(${escaped})`, "gi");
+  return sentence.replace(re, "<mark>$1</mark>");
+}
+
+function renderSelectedWordPractice() {
+  const words = getFilteredWords();
+  const area = document.getElementById("sentencePracticeArea");
+  if (!words.length) {
+    area.classList.add("hidden");
+    return;
+  }
+  area.classList.remove("hidden");
+
+  let item = words.find(w => w.id === state.selectedWordId) || words[0];
+  state.selectedWordId = item.id;
+
+  document.getElementById("selWordTitle").textContent = item.word;
+  document.getElementById("selWordPos").textContent = item.pos;
+  document.getElementById("selWordPhonetic").textContent = item.phonetic;
+  document.getElementById("selWordMeaning").textContent = `— ${item.meaning}`;
+  document.getElementById("selExEn").innerHTML = highlightWordInSentence(item.exEn, item.word);
+  document.getElementById("selExTh").textContent = item.exTh;
+  document.getElementById("targetWordLabel").textContent = item.word;
+  document.getElementById("builderFeedback").classList.add("hidden");
+  document.getElementById("userSentenceInput").value = "";
+
+  document.getElementById("speakSentenceBtn").onclick = () => speakText(item.exEn);
+  renderSavedSentences(item.id);
+}
+
+function renderSavedSentences(wordId) {
+  const listEl = document.getElementById("savedSentencesList");
+  const saved = state.customSentences[wordId] || [];
+  listEl.innerHTML = "";
+  saved.forEach((s) => {
+    const div = document.createElement("div");
+    div.className = "saved-item";
+    div.innerHTML = `<span>✏️ ${s}</span>`;
+    const spk = document.createElement("button");
+    spk.type = "button";
+    spk.className = "speak-btn";
+    spk.textContent = "🔊";
+    spk.onclick = () => speakText(s);
+    div.appendChild(spk);
+    listEl.appendChild(div);
+  });
+}
+
+function renderVocabTable() {
+  const words = getFilteredWords();
+  vocabTableBody.innerHTML = "";
+  if (!words.length) {
+    vocabEmptyState.classList.remove("hidden");
+    return;
+  }
+  vocabEmptyState.classList.add("hidden");
+
+  words.forEach(item => {
+    const tr = document.createElement("tr");
+    if (item.id === state.selectedWordId) tr.classList.add("selected-row");
+
+    tr.innerHTML = `
+      <td class="word-num">${item.id}.</td>
+      <td class="word-en">${item.word}</td>
+      <td>${item.phonetic}</td>
+      <td class="word-pos">${item.pos}</td>
+      <td>${item.meaning}</td>
+      <td></td>
+      <td></td>
+    `;
+
+    const speakBtn = document.createElement("button");
+    speakBtn.type = "button";
+    speakBtn.className = "speak-btn";
+    speakBtn.textContent = "🔊 ฟัง";
+    speakBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      speakText(item.word);
+    });
+    tr.children[5].appendChild(speakBtn);
+
+    const isMastered = state.masteredIds.has(item.id);
+    const mBtn = document.createElement("button");
+    mBtn.type = "button";
+    mBtn.className = "mastered-btn" + (isMastered ? " active" : "");
+    mBtn.textContent = isMastered ? "✓ จำได้แล้ว" : "○ ยังไม่จำ";
+    mBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMastered(item.id);
+    });
+    tr.children[6].appendChild(mBtn);
+
+    tr.addEventListener("click", () => {
+      state.selectedWordId = item.id;
+      renderVocabTable();
+      renderSelectedWordPractice();
+    });
+
+    vocabTableBody.appendChild(tr);
+  });
+}
+
+document.getElementById("builderForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const input = document.getElementById("userSentenceInput");
+  const fb = document.getElementById("builderFeedback");
+  const val = input.value.trim();
+  const item = VOCAB.find(v => v.id === state.selectedWordId);
+  if (!item) return;
+
+  fb.classList.remove("hidden", "feedback-ok", "feedback-warn");
+  if (!val) {
+    fb.textContent = "กรุณาพิมพ์ประโยคภาษาอังกฤษก่อนกดตรวจ";
+    fb.classList.add("feedback-warn");
+    return;
+  }
+
+  const hasWord = val.toLowerCase().includes(item.word.toLowerCase());
+  const startsUpper = /^[A-Z]/.test(val);
+  const endsPunct = /[.!?]$/.test(val);
+
+  if (!hasWord) {
+    fb.textContent = `ลองใส่คำว่า "${item.word}" ลงในประโยคของคุณด้วยนะครับ`;
+    fb.classList.add("feedback-warn");
+    return;
+  }
+
+  if (!state.customSentences[item.id]) state.customSentences[item.id] = [];
+  state.customSentences[item.id].unshift(val);
+  savePersistentStats();
+  renderStats();
+  renderSavedSentences(item.id);
+  input.value = "";
+
+  if (startsUpper && endsPunct) {
+    fb.textContent = `เยี่ยมมาก! คุณใช้คำว่า "${item.word}" ได้ถูกต้องและโครงสร้างประโยคสมบูรณ์`;
+  } else {
+    fb.textContent = `บันทึกประโยคแล้ว! (คำแนะนำ: ขึ้นต้นประโยคด้วยตัวพิมพ์ใหญ่และลงท้ายด้วยจุด . หรือ ? จะสมบูรณ์ยิ่งขึ้น)`;
+  }
+  fb.classList.add("feedback-ok");
+});
+
+function initFlashcards(shuffle = false) {
+  const words = getFilteredWords();
+  state.fcOrder = [...words];
+  if (shuffle) {
+    for (let i = state.fcOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [state.fcOrder[i], state.fcOrder[j]] = [state.fcOrder[j], state.fcOrder[i]];
+    }
+  }
+  state.fcIndex = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const fc = document.getElementById("flashcardEl");
+  fc.classList.remove("flipped");
+  if (!state.fcOrder.length) {
+    document.getElementById("fcWord").textContent = "ไม่มีคำศัพท์";
+    document.getElementById("fcCounter").textContent = "0 / 0";
+    return;
+  }
+  const item = state.fcOrder[state.fcIndex];
+  document.getElementById("fcPos").textContent = item.pos;
+  document.getElementById("fcWord").textContent = item.word;
+  document.getElementById("fcPhonetic").textContent = item.phonetic;
+  document.getElementById("fcMeaning").textContent = item.meaning;
+  document.getElementById("fcExEn").innerHTML = highlightWordInSentence(item.exEn, item.word);
+  document.getElementById("fcExTh").textContent = item.exTh;
+  document.getElementById("fcCounter").textContent = `${state.fcIndex + 1} / ${state.fcOrder.length}`;
+  document.getElementById("fcSpeakBtn").onclick = (e) => {
+    e.stopPropagation();
+    speakText(item.word);
+  };
+  const fcMBtn = document.getElementById("fcMasteredBtn");
+  const isM = state.masteredIds.has(item.id);
+  fcMBtn.classList.toggle("active", isM);
+  fcMBtn.textContent = isM ? "✓ จำได้แล้ว" : "○ ยังไม่จำ";
+  fcMBtn.onclick = () => toggleMastered(item.id);
+}
+
+document.getElementById("flashcardEl").addEventListener("click", () => {
+  document.getElementById("flashcardEl").classList.toggle("flipped");
+});
+document.getElementById("fcPrevBtn").addEventListener("click", () => {
+  if (!state.fcOrder.length) return;
+  state.fcIndex = (state.fcIndex - 1 + state.fcOrder.length) % state.fcOrder.length;
+  renderFlashcard();
+});
+document.getElementById("fcNextBtn").addEventListener("click", () => {
+  if (!state.fcOrder.length) return;
+  state.fcIndex = (state.fcIndex + 1) % state.fcOrder.length;
+  renderFlashcard();
+});
+document.getElementById("fcShuffleBtn").addEventListener("click", () => initFlashcards(true));
+
+function initQuiz() {
+  const words = getFilteredWords();
+  const pool = words.length >= 4 ? words : VOCAB.slice(0, 20);
+  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+
+  state.quiz.questions = shuffled.map(target => {
+    const distractors = VOCAB
+      .filter(v => v.id !== target.id)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3);
+    const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+    return { target, options };
+  });
+  state.quiz.index = 0;
+  state.quiz.score = 0;
+  state.quiz.answered = false;
+
+  document.getElementById("quizBody").classList.remove("hidden");
+  document.getElementById("quizResult").classList.add("hidden");
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const qData = state.quiz.questions[state.quiz.index];
+  if (!qData) return;
+
+  state.quiz.answered = false;
+  document.getElementById("quizProgress").textContent = `${state.quiz.index + 1}/${state.quiz.questions.length}`;
+  document.getElementById("quizScore").textContent = state.quiz.score;
+  document.getElementById("quizFeedback").classList.add("hidden");
+  document.getElementById("quizNextBtn").classList.add("hidden");
+
+  const promptEl = document.getElementById("quizPrompt");
+  const subEl = document.getElementById("quizSubPrompt");
+  const speakBtn = document.getElementById("quizSpeakBtn");
+  const optsEl = document.getElementById("quizOptions");
+  optsEl.innerHTML = "";
+
+  if (state.quiz.type === "meaning") {
+    promptEl.textContent = `${qData.target.word} ${qData.target.pos}`;
+    subEl.textContent = `คำอ่าน: ${qData.target.phonetic}`;
+    speakBtn.classList.remove("hidden");
+    speakBtn.onclick = () => speakText(qData.target.word);
+  } else {
+    const escaped = qData.target.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const blanked = qData.target.exEn.replace(new RegExp(escaped, "gi"), "_____");
+    promptEl.textContent = blanked;
+    subEl.textContent = `คำแปลประโยค: ${qData.target.exTh}`;
+    speakBtn.classList.add("hidden");
+  }
+
+  qData.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "quiz-opt";
+    btn.textContent = state.quiz.type === "meaning" ? opt.meaning : `${opt.word} (${opt.pos.replace(/[()]/g, "")})`;
+
+    btn.addEventListener("click", () => {
+      if (state.quiz.answered) return;
+      state.quiz.answered = true;
+      const allBtns = optsEl.querySelectorAll(".quiz-opt");
+      allBtns.forEach((b, idx) => {
+        b.disabled = true;
+        if (qData.options[idx].id === qData.target.id) {
+          b.classList.add("correct");
+        }
+      });
+
+      const fb = document.getElementById("quizFeedback");
+      fb.classList.remove("hidden", "feedback-ok", "feedback-warn");
+      if (opt.id === qData.target.id) {
+        state.quiz.score += 1;
+        document.getElementById("quizScore").textContent = state.quiz.score;
+        fb.textContent = `ถูกต้อง! "${qData.target.word}" แปลว่า "${qData.target.meaning}"`;
+        fb.classList.add("feedback-ok");
+      } else {
+        btn.classList.add("wrong");
+        fb.textContent = `ยังไม่ถูก — คำตอบที่ถูกคือ "${qData.target.word}" (${qData.target.meaning})`;
+        fb.classList.add("feedback-warn");
+      }
+      document.getElementById("quizNextBtn").classList.remove("hidden");
+    });
+
+    optsEl.appendChild(btn);
+  });
+}
+
+document.getElementById("quizNextBtn").addEventListener("click", () => {
+  state.quiz.index += 1;
+  if (state.quiz.index >= state.quiz.questions.length) {
+    const totalQ = state.quiz.questions.length;
+    const pct = totalQ > 0 ? Math.round((state.quiz.score / totalQ) * 100) : 0;
+    state.quizStats.attempts += 1;
+    state.quizStats.totalCorrect += state.quiz.score;
+    state.quizStats.totalQuestions += totalQ;
+    if (state.quizStats.bestPct === null || pct > state.quizStats.bestPct) {
+      state.quizStats.bestPct = pct;
+    }
+    savePersistentStats();
+    renderStats();
+
+    document.getElementById("quizBody").classList.add("hidden");
+    document.getElementById("quizResult").classList.remove("hidden");
+    document.getElementById("quizFinalScore").textContent = `คุณได้ ${state.quiz.score} / ${totalQ} คะแนน (${pct}%)`;
+  } else {
+    renderQuizQuestion();
+  }
+});
+
+document.getElementById("quizRetryBtn").addEventListener("click", initQuiz);
+document.getElementById("quizTypeSelect").addEventListener("change", (e) => {
+  state.quiz.type = e.target.value;
+  initQuiz();
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.mode = btn.dataset.mode;
+    ["vocab", "flashcard", "quiz"].forEach(m => {
+      document.getElementById(`mode-${m}`).classList.toggle("hidden", m !== state.mode);
+    });
+    if (state.mode === "flashcard") initFlashcards(false);
+    if (state.mode === "quiz") initQuiz();
+  });
+});
+
+unitSelect.addEventListener("change", (e) => {
+  state.selectedUnit = e.target.value;
+  renderEpSidebar();
+});
+
+searchInput.addEventListener("input", (e) => {
+  state.searchQuery = e.target.value;
+  refreshAll();
+});
+
+function refreshAll() {
+  setThemeForEp(state.selectedEp);
+  renderEpSidebar();
+  renderVocabTable();
+  renderSelectedWordPractice();
+  if (state.mode === "flashcard") initFlashcards(false);
+  if (state.mode === "quiz") initQuiz();
+}
+
+const resetStatsBtn = document.getElementById("resetStatsBtn");
+resetStatsBtn.addEventListener("click", () => {
+  if (!state.resetConfirming) {
+    state.resetConfirming = true;
+    resetStatsBtn.textContent = "ยืนยันการล้าง?";
+    setTimeout(() => {
+      if (state.resetConfirming) {
+        state.resetConfirming = false;
+        resetStatsBtn.textContent = "ล้างสถิติ";
+      }
+    }, 3500);
+    return;
+  }
+  state.resetConfirming = false;
+  resetStatsBtn.textContent = "ล้างสถิติ";
+  state.masteredIds = new Set();
+  state.customSentences = {};
+  state.quizStats = { attempts: 0, totalCorrect: 0, totalQuestions: 0, bestPct: null };
+  savePersistentStats();
+  renderStats();
+  refreshAll();
+});
+
+loadPersistentStats();
+renderStats();
+refreshAll();
+</script>
+</body>
+</html>
