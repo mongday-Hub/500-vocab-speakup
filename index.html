@@ -25,12 +25,12 @@
       --surface: #FFFFFF;
       --border: #E2E4E8;
       --ep-color: #ED165E;
-      --radius: 12px;
-      --shadow: 0 2px 8px rgba(35, 31, 32, 0.07);
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(35, 31, 32, 0.07);
       --font: 'Anakotmai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -39,14 +39,30 @@
       background: var(--bg);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
+    /* Dynamic Category Page Backdrop */
+    #categoryBackdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Header */
     .app-header {
+      position: relative;
+      z-index: 10;
       background: var(--ink);
       color: #FFFFFF;
-      padding: 16px 20px;
+      padding: 12px 16px;
       border-bottom: 4px solid var(--ep-color);
-      transition: border-color 0.2s ease;
+      transition: border-color 0.25s ease;
     }
 
     .header-inner {
@@ -55,20 +71,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .brand-title-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .brand-title {
       margin: 0;
-      font-size: clamp(20px, 3vw, 28px);
+      font-size: clamp(18px, 3vw, 26px);
       font-weight: 700;
       letter-spacing: 0.5px;
       color: var(--gold);
@@ -79,70 +95,129 @@
       display: inline-block;
       background: var(--pink);
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sfx-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .sfx-toggle-btn:active { transform: scale(0.95); }
+    .sfx-toggle-btn.muted { opacity: 0.6; }
 
     .brand-logo-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
       background: #FFFFFF;
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 10px;
     }
 
     .brand-logo-wrap img {
-      height: 36px;
+      height: 32px;
       width: auto;
       display: block;
       object-fit: contain;
     }
 
+    /* Main Container */
     .container {
+      position: relative;
+      z-index: 1;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 16px 12px 48px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 20px 18px 48px; }
     }
 
     .workspace {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 16px;
       align-items: start;
     }
 
     @media (min-width: 920px) {
       .workspace {
         grid-template-columns: 300px 1fr;
+        gap: 20px;
       }
     }
 
+    /* Sidebar / Mobile Controls */
     .sidebar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 16px;
+      padding: 14px;
     }
 
     .sidebar-section-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin: 0 0 10px;
+      letter-spacing: 0.3px;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats-toggle-mobile {
+      background: none;
+      border: none;
+      color: var(--ep-color);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    @media (min-width: 920px) {
+      .stats-toggle-mobile { display: none; }
     }
 
     .stats-card {
       background: #FAFAFB;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 16px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .stats-mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
 
     .stats-grid {
@@ -150,6 +225,15 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 10px;
+    }
+
+    .stats-collapsible.collapsed {
+      display: none;
+    }
+
+    @media (min-width: 920px) {
+      .stats-collapsible.collapsed { display: block; }
+      .stats-mini-row { display: none; }
     }
 
     .stat-box {
@@ -160,7 +244,7 @@
     }
 
     .stat-val {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.2;
@@ -185,7 +269,7 @@
       height: 100%;
       background: var(--mint);
       width: 0%;
-      transition: width 0.25s ease;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .stats-footer {
@@ -208,20 +292,31 @@
       text-decoration: underline;
     }
 
-    .reset-stats-btn:hover {
-      color: var(--pink);
+    .reset-stats-btn:hover { color: var(--pink); }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
     }
 
     .search-box {
       width: 100%;
-      padding: 10px 12px;
+      padding: 10px 12px 10px 36px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       font: inherit;
       font-size: 14px;
       color: var(--ink);
       background: #FAFAFB;
-      margin-bottom: 16px;
     }
 
     .search-box:focus {
@@ -230,27 +325,44 @@
       background: #FFFFFF;
     }
 
+    .filter-row-mobile {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
     .unit-select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       font: inherit;
       font-size: 14px;
       font-weight: 600;
       color: var(--ink);
       background: var(--surface);
-      margin-bottom: 12px;
       cursor: pointer;
+      min-height: 42px;
+    }
+
+    .ep-select-mobile {
+      display: block;
+      margin-top: 4px;
     }
 
     .ep-list {
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 6px;
-      max-height: 440px;
+      max-height: 410px;
       overflow-y: auto;
       padding-right: 4px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 920px) {
+      .ep-select-mobile { display: none; }
+      .ep-list { display: flex; }
     }
 
     .ep-btn {
@@ -258,7 +370,7 @@
       text-align: left;
       background: #FAFAFB;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 9px 12px;
       font: inherit;
       font-size: 13px;
@@ -268,13 +380,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      transition: all 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .ep-btn:hover {
-      border-color: var(--muted);
-      background: #F1F2F5;
-    }
+    .ep-btn:hover { border-color: var(--muted); background: #F1F2F5; }
+    .ep-btn:active { transform: scale(0.98); }
 
     .ep-btn.active {
       background: var(--ep-color);
@@ -297,15 +407,19 @@
       color: #FFFFFF;
     }
 
+    /* Main Panel */
     .main-panel {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       min-width: 0;
     }
 
+    /* Themed Hero Banner with Generated SVG Art */
     .ep-banner {
-      background: var(--ep-color);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--ep-color) 0%, #231F20 140%);
       color: #FFFFFF;
       border-radius: var(--radius);
       padding: 18px 20px;
@@ -315,60 +429,91 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      transition: background-color 0.2s ease;
+      transition: background 0.3s ease;
+    }
+
+    .ep-banner-art {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 160px;
+      height: 160px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .ep-banner-content {
+      position: relative;
+      z-index: 1;
     }
 
     .ep-unit-chip {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: rgba(255, 255, 255, 0.22);
       padding: 3px 10px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .ep-banner h2 {
       margin: 0;
-      font-size: clamp(18px, 2.4vw, 22px);
+      font-size: clamp(17px, 2.4vw, 22px);
       font-weight: 700;
     }
 
     .ep-meta-note {
+      position: relative;
+      z-index: 1;
       font-size: 12px;
-      background: rgba(35, 31, 32, 0.25);
+      font-weight: 600;
+      background: rgba(35, 31, 32, 0.38);
       padding: 6px 12px;
-      border-radius: 8px;
+      border-radius: 999px;
       color: #FFFFFF;
     }
 
+    /* Mode Tabs */
     .mode-tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .tab-btn {
       font: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 8px;
+      padding: 10px 8px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-soft);
       cursor: pointer;
-      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .tab-btn:hover {
-      background: #EFEFF2;
+    @media (min-width: 640px) {
+      .tab-btn { font-size: 14px; padding: 10px 16px; }
     }
+
+    .tab-btn:hover { background: #EFEFF2; }
+    .tab-btn:active { transform: scale(0.97); }
 
     .tab-btn.active {
       background: var(--ink);
       color: #FFFFFF;
       border-color: var(--ink);
+      box-shadow: 0 3px 10px rgba(35, 31, 32, 0.15);
     }
 
     .card {
@@ -376,131 +521,186 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 20px;
+      padding: 14px;
     }
 
-    .table-wrap {
-      overflow-x: auto;
+    @media (min-width: 640px) {
+      .card { padding: 20px; }
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    thead th {
-      text-align: left;
-      padding: 11px 12px;
-      background: var(--ep-color);
-      color: #FFFFFF;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    thead th:first-child { border-top-left-radius: 8px; }
-    thead th:last-child { border-top-right-radius: 8px; }
-
-    tbody tr {
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      transition: background-color 0.12s ease;
-    }
-
-    tbody tr:hover {
-      background: #F8F9FB;
-    }
-
-    tbody tr.selected-row {
-      background: rgba(237, 22, 94, 0.06);
-    }
-
-    tbody td {
-      padding: 10px 12px;
-      vertical-align: middle;
-    }
-
-    .word-num {
-      color: var(--muted);
-      font-weight: 600;
-      width: 44px;
-    }
-
-    .word-en {
-      font-weight: 700;
-      color: var(--ink);
-      font-size: 15px;
-    }
-
-    .word-pos {
-      color: var(--muted);
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .speak-btn {
-      border: 1px solid var(--border);
-      background: #FAFAFB;
-      color: var(--ink);
-      border-radius: 6px;
-      padding: 4px 9px;
-      font: inherit;
-      font-size: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
-    .speak-btn:hover {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
-
-    .mastered-btn {
-      border: 1px solid var(--border);
-      background: #FAFAFB;
-      color: var(--muted);
-      border-radius: 6px;
-      padding: 4px 9px;
-      font: inherit;
-      font-size: 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
-    .mastered-btn:hover {
-      border-color: var(--mint);
-      color: #164E3A;
-    }
-
-    .mastered-btn.active {
-      background: rgba(96, 194, 159, 0.2);
-      border-color: var(--mint);
-      color: #164E3A;
-      font-weight: 600;
-    }
-
-    .sentence-box {
-      border-left: 4px solid var(--ep-color);
-      background: #FAFAFB;
-      border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .sentence-box-header {
+    /* Inline Vocab + Sentence Accordion Cards */
+    .vocab-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vocab-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFFFF;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .vocab-item.expanded {
+      border-color: var(--ep-color);
+      box-shadow: 0 4px 16px rgba(35, 31, 32, 0.08);
+    }
+
+    .vocab-item-head {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: background 0.15s ease;
+    }
+
+    .vocab-item-head:hover { background: #FAFAFB; }
+    .vocab-item.expanded .vocab-item-head { background: rgba(237, 22, 94, 0.04); }
+
+    .vocab-main-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .vocab-top-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .word-num {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .word-en {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .word-pos {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .word-phonetic {
+      color: var(--ep-color);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .word-meaning {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .vocab-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: #FAFAFB;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .mastered-btn {
+      border: 1px solid var(--border);
+      background: #FAFAFB;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      transition: transform 0.12s ease, all 0.15s ease;
+    }
+
+    .mastered-btn:active { transform: scale(0.94); }
+    .mastered-btn:hover { border-color: var(--mint); color: #164E3A; }
+    .mastered-btn.active {
+      background: rgba(96, 194, 159, 0.22);
+      border-color: var(--mint);
+      color: #164E3A;
+    }
+
+    .chevron-icon {
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .vocab-item.expanded .chevron-icon {
+      transform: rotate(180deg);
+      color: var(--ep-color);
+    }
+
+    /* Inline Sentence Drawer */
+    .vocab-item-body {
+      display: none;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: #FAFAFB;
+      animation: slideDown 0.2s ease;
+    }
+
+    .vocab-item.expanded .vocab-item-body {
+      display: block;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ex-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
     }
 
     .sample-tag {
@@ -513,21 +713,21 @@
     }
 
     .ex-en {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--ink);
       margin: 4px 0;
     }
 
     .ex-en mark {
-      background: rgba(245, 127, 34, 0.22);
+      background: rgba(245, 127, 34, 0.24);
       color: var(--ink);
       padding: 1px 4px;
       border-radius: 4px;
     }
 
     .ex-th {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
       margin: 0;
     }
@@ -535,7 +735,10 @@
     .builder-form {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
     }
 
     .builder-row {
@@ -546,12 +749,13 @@
 
     .builder-input {
       flex: 1;
-      min-width: 220px;
+      min-width: 180px;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font: inherit;
       font-size: 14px;
+      background: #FFFFFF;
     }
 
     .builder-input:focus {
@@ -564,32 +768,34 @@
       color: #FFFFFF;
       border: none;
       border-radius: 8px;
-      padding: 10px 18px;
+      padding: 10px 16px;
       font: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      min-height: 40px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    .btn-primary:hover {
-      opacity: 0.92;
-    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:active { transform: scale(0.96); }
 
     .btn-secondary {
       background: var(--surface);
       color: var(--ink);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 14px;
+      padding: 8px 12px;
       font: inherit;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      min-height: 38px;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .btn-secondary:hover {
-      background: #F1F2F5;
-    }
+    .btn-secondary:hover { background: #F1F2F5; }
+    .btn-secondary:active { transform: scale(0.96); }
 
     .feedback-msg {
       font-size: 13px;
@@ -611,7 +817,7 @@
     }
 
     .saved-sentences {
-      margin-top: 10px;
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -621,7 +827,7 @@
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 8px 10px;
       font-size: 13px;
       display: flex;
       justify-content: space-between;
@@ -629,6 +835,7 @@
       gap: 8px;
     }
 
+    /* Flashcards */
     .flashcard-stage {
       display: flex;
       flex-direction: column;
@@ -639,7 +846,7 @@
     .flashcard {
       width: 100%;
       max-width: 560px;
-      min-height: 270px;
+      min-height: 260px;
       perspective: 1000px;
       cursor: pointer;
     }
@@ -647,14 +854,12 @@
     .flashcard-inner {
       position: relative;
       width: 100%;
-      min-height: 270px;
-      transition: transform 0.45s ease;
+      min-height: 260px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
 
-    .flashcard.flipped .flashcard-inner {
-      transform: rotateY(180deg);
-    }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
 
     .flashcard-face {
       position: absolute;
@@ -663,7 +868,7 @@
       background: #FFFFFF;
       border: 2px solid var(--ep-color);
       border-radius: 16px;
-      padding: 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -672,45 +877,43 @@
       box-shadow: var(--shadow);
     }
 
-    .flashcard-back {
-      transform: rotateY(180deg);
-      background: #FAFAFB;
-    }
+    .flashcard-back { transform: rotateY(180deg); background: #FAFAFB; }
 
     .fc-word {
-      font-size: clamp(26px, 4vw, 34px);
+      font-size: clamp(24px, 4vw, 32px);
       font-weight: 700;
       color: var(--ink);
-      margin: 8px 0 4px;
+      margin: 8px 0 6px;
     }
 
     .fc-phonetic {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--ep-color);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .fc-meaning {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .fc-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
     }
 
+    /* Quiz */
     .quiz-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
@@ -723,14 +926,12 @@
     }
 
     @media (min-width: 600px) {
-      .quiz-options {
-        grid-template-columns: 1fr 1fr;
-      }
+      .quiz-options { grid-template-columns: 1fr 1fr; }
     }
 
     .quiz-opt {
       text-align: left;
-      padding: 13px 16px;
+      padding: 13px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #FAFAFB;
@@ -739,13 +940,12 @@
       font-weight: 500;
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.15s ease;
+      min-height: 46px;
+      transition: transform 0.12s ease, all 0.15s ease;
     }
 
-    .quiz-opt:hover:not(:disabled) {
-      border-color: var(--ep-color);
-      background: #FFFFFF;
-    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--ep-color); background: #FFFFFF; }
+    .quiz-opt:active:not(:disabled) { transform: scale(0.98); }
 
     .quiz-opt.correct {
       background: rgba(96, 194, 159, 0.22);
@@ -766,10 +966,28 @@
       color: var(--muted);
     }
 
+    /* Celebratory Particle Burst */
+    .fx-particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fxBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fxBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
+
+<svg id="categoryBackdrop" width="100%" height="100%" aria-hidden="true"></svg>
 
 <header class="app-header">
   <div class="header-inner">
@@ -777,8 +995,14 @@
       <h1 class="brand-title">500 VOCAB SPEAK UP</h1>
       <span class="brand-pill">รวมศัพท์ 500 คำ</span>
     </div>
-    <div class="brand-logo-wrap">
-      <img src="data:image/jpeg;base64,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" alt="KRU DEW ENGLISH">
+    <div class="header-actions">
+      <button type="button" id="sfxToggleBtn" class="sfx-toggle-btn" aria-label="เปิดหรือปิดเสียงเอฟเฟกต์">
+        <span id="sfxIcon">🔊</span>
+        <span id="sfxLabel">เสียงเอฟเฟกต์</span>
+      </button>
+      <div class="brand-logo-wrap">
+        <img src="data:image/jpeg;base64,/9j/7gAOQWRvYmUAZAAAAAAA/9sAQwACAgICAgICAgICAwICAgMEAwMDAwQFBAQEBAQFBQUFBQUFBQUFBwgICAcFCQoKCgoJDAwMDAwMDA8MDAwMDAwM/90ABAAb/8AACwgBWgDSAQARAP/EANIAAAMAAQMFAAAAAAAAAAAAAAAJCgUBAgcDBAYICxAAAQEDAwAGEWgbAAAAAAAAAAECAwUENHIGBxESYZEIExQVFxghJDFBUVNUVWJxkgkKFhkaIiMlJicoKSoyMzU2Nzg5OkJDREVGR0hJSlJWV1hZWmNkZWZnaGlqc3R1dnd4eXqBgoOEhYaHiImKk5SVlpeYmZqhoqOkpaanqKmqsbKztLW2t7i5usHCw8TFxsfIycrR0tPU1dbX2Nna4eLj5OXm5+jp6vDx8vP09fb3+Pn6/9oACAEAAAA/AJ/zru3Dx5eEU7tmGShrQNpd8N9uqU36asgt1Sm/TVkFuqU36asgt1Sm/TVkFuqU36asgt1Sm/TVkFuqU36asgt1Sm/TVkFuqU36asgt1Sm/TVkFuqU36asgt1Sm/TVkFuqU36asgt1Sm/TVkFuqU36asgt1Sm/TVkFuqU36asgt1Sm/TVkFuqU36asgt1Sm/TVkaLC5SiZhtJvh2rySPXeXmVQ7ZUVLopof/9BAzh3ax4iWJznUCqBPY+9dMMOlarypej2/qP2jHLohJ3bxJE01XkRcunlCWidL8AGsRC5TpfgvaxELlOl+C9rEQuU6X4L2sRC5TpfgvaxELlOl+C9rEQuU6X4L2sRC5TpfgvaxELlOl+C9rEQuU6X4L2sRC5TpfgvaxELlOl+C9rEQuU6X4L2sRC5TpfgvaxELlOl+C9rEQuU6X4L2sRC5TpfgvaxELlOl+C9rEQuU6X4L2sRC5TpfgvaxExsRtFiXSZy22shaRETUP1D1gqw6qd/UetbX3CsVytvKHrDEZKsnfNsKlZXVMaf/0UIwxmvSh3YtIMntGOo/J4hLpEjx2jVeaZvKD5Kq+qvhUohUmaakzCqrCXpL4c0M1UsHrErZIxZIa3CSDYCMWSBcJINgIxZIFwkg2AjFkgXCSDYCMWSBcJINgIxZIFwkg2AjFkgXCSDYCMWSBcJINgIxZIFwkg2AjFkgXCSDYCMWSBcJINgIxZIFwkg2AjFkgXCSDYCMWSBcJINgIxZIFwkg2AjFkgXCSDYCMWSBcJINgIxZIFwkg2AjFkgXCSD4CMWSHh1SyqphLuQP2kkrFajK59QTbaVVRKRw6221bpGayvXhBNtSx0juXv2UvCNKeHH/0kKQqcuqSDTLROS7+QUmSiSqlZS3PJFrM+J2hzoyyzXUuhrXWb4FdZvgV1m+BXWb4FdZvgV1m+BXWb4FdZvgV1m+BXWb4FdZvgV1m+BXWb4FdZvgV1m+BXWb4FdZvgV1m+BXWb4eE1MGUt2yi6Z9XtBHFpgIl32/hHFTDMylFJe1PCT/00KQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1EKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1UKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1kKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//10KQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//0EKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//0UKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//0kKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//00KQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1EKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1UKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1kKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//10KQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//0EKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//0UKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//0kKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//00KQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1EKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1UKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1kKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//10KQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//0EKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//0UKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//0kKQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//00KQqcuqSDTLROn8PpMlEtVJmTSSgnaHOjOXUNwAAAAAAAAAAAB4RUwzLZRRXtBHFpgaHt/CN6mGZlKKS9qeEn//1EKQqcuqSDS7ROVEl8gsGmSiWqlXInklBO0OdWcuobgAAAAAAAAAAADwiphmWyiivaCOLTA0Pb+Eb1MMzKUUl7U8JP/VQjDGqyUu6SDO7RTljLEQkKKufmSiuqefo8g8kutbjxntD2CZy6huAAAAAAAAAAAAPBamTVdhsoVbxXV7QRpaYD1lVl6VuohHtS9pFiMoXCl7U8KP/9ZBciarr9jDoMKtGKJWpikhSvVmP2SjyqLl6P4PI7rnxntD2ndrWsIpvAAAAAAAAAAAAONKn8pRzC5SqrWY8XtBCdpeRdlp7L2a9e2vJEx1J3trJc/XClPFj//XQK4arrxlbE9w7R/jSSSLyNK/WY/Z7Uo6tG6PMyqFSJmv1uPGb2e98kbr7llbBDugAAAAAAAAAAA2tLWMqp6/1b0XZkkIlePqysYXtCeK0q6kiSiXy5hG62taaS8iuIu9tbKni31pTEn/0EAMrWKinN9VZGLYYrJWq9WVjadqUDWijU0YfSSQu1e3plLyNlgErZlMjdNItbWsoeQgAAAAAAAAAAB2kseo6cttKtZWIeitpGVLGJDC5aza2sx41eyc60gqk6y+LSxEeV7H7V7sT0wlLdfetLYnQP/Rn/PKajUvakcsdNotZWNIN0tFSrFSTSiQum39ZdWUrK0fdVYVJXcThkmaR4jVawl7ObmGkaZRUN4AAAAAAAAAAXg8NqVRRiRSJ8200iVjKidrSvqxGHbmXOWX6XhpLyIdqx441EInKWq/Xq1tTiFVrVVTQ//Sn/O4k71XTxlpFrKxT2yqkanLcIickyGrqI0ze7EoEtG2rRcxCQyJ03KEVVZZS8jIYNEXcsk7ttlpFryIZ0AAAAAAAAAA7WVP2XLtppVrKxD1Lq7asBxCIbK0tejKoy1eyfy0lKs1qJy2Wu2H9eRWmkvIt2LyxqVSl42q1taqmGA//9Of8LweW1G4u8h8rdPGW1ZrrSDSLRqq4mofKJE5eSquoispdVHu1UFWLJozD5LkOjStMpez2fkspYfu2WmVrUVDuwAAAAAAAANjxtGGVVVrDiep5Uuk8IkL9tp6jNdZW9ia7Sdq6WayXOHUq1El0aEqVYdSp9F5fKG1eK0jTS3s4gbaVppVNgH/1J/wOo7bVhpFQ5kqvqmT+DS6TtsvlZrrSXscdaNtXwjCSJw+leoUurQ4yq8qwJJGZFJ1R+y0rTKXs5xk8pYfMIrLSLW3w7kAAAAAAANjbxlhFVVvBx5UrqVyaEyZ6229RlWUW9ixbSGq+HMjcSxy6laJWI0l0aEfVcVWa/jsulV3CtMtNLez1RlkpalDxppVra1TsgA//9Wf8AO6k0oacNo0ytYqKewlVrVkSuBSuTtI/VhGWkvY3mqBtI1lGZG5fy3UKXVoa9Ve1asgjUmcXcstK0iXs9gZDE3EqYZaYbRa1L6ZVFRbwpqAAAAAVtYdq/lTtyyqtNIlYcXVLqnkhhEnetNv2Wa6i3sW1V8WkM4kbmVunMsRKxGkujQmCriq4pXHJXKmWZUrTLSrez08ikSeyx82220rVaphbyAAf//Wn/AAO7ksqeOG0aZaVFQ5qqDVY8ugsocqzKGmUZVL2MoqlrSXfSNqSun8tVESsS6tDU6rC0hJBFHEnZeSxlVaRM/Ht5AankPiTt20zKGWq8l9Q8+k8Sk79lFZbRa2xO/ZeMNXhpDfWgAG1WmUvKnbPZY5dIqtNIlYeJxapbIZAw202+ZSu2J64VPqvGGQly/rJWwisoufhatXRaTzKsyp1J5dqJErGhV1WbVxS6Ov5Rd000y0q3s9XolFH0setNttqteUwqrWgAAf/9ef8AADrOnzbtUVlaysPNYDUslkMesNO3zTNdVLwp7XVXdX7EYQ8cI1LGkRlUz8MHqs7SuVhmTsv5deKy8tHvLULtJqGy125R5LmbqiZ++qexMDq64RLWWFtsYuuFIciSOrJhT9EVJUwtbYoZt1U3hrxLpKGLNDe3U0hrKVqyhizQxUpqw4W5RVWUsXSxQ8Li1XBCJKy2ttbCVmFIcHVLLSNhchdva7LWEVmtz8emFWTaVzphl+w5lyVt1vDQvSrJtJKXxNt+w7lrSotbeGj0zqUVYUQi714rcoaaRpVvZxZKZY8lDSq00q1p2V5AAAD//Qn/AAADVFVLwd7J5c+cNIrLapWHmsIqbRCQNMKw/aZrtipzZUbq8YtDld1ksbRGazPynsJUatKGJSVHaNS5pKzCjm+DWlzKWEYr0vW9Z++qciSK0vmkZStl/Rvqncyi0v2q6t3/RjwaLWl2/aRpGZeuJfVOHqkNpVy+UI8RmXNXWtz8ev9Sa0gorL7WIktbWvVuflOB47VjROItNq3KW1r1iccSuKyiVNKrbxVrbExbTbTS1qqbQAAAD/0Z/wAAAACtrDqsvm2bwp3jqJSh3eG1QyDqpBLXd4fNJWWJkHdS2IM3RH7VmpubqXRBUrFftWanYvakkueVta+aXfTHvYtKXl5eNLvp2Lcoet3lpToqqreVNAAAAAA//Sn/AAAAAAAAAAAAAAAAAD/9k=" alt="KRU DEW ENGLISH">
+      </div>
     </div>
   </div>
 </header>
@@ -786,50 +1010,63 @@
 <div class="container">
   <div class="workspace">
     <aside class="sidebar">
-      <p class="sidebar-section-title">สถิติการฝึกฝน (บันทึกอัตโนมัติ)</p>
+      <div class="sidebar-section-title">
+        <span>สถิติการฝึกฝน</span>
+        <button type="button" id="toggleStatsMobileBtn" class="stats-toggle-mobile">ดูรายละเอียด ▾</button>
+      </div>
       <div class="stats-card">
+        <div class="stats-mini-row">
+          <span>จำได้แล้ว: <strong id="statMasteredMini">0 / 500</strong></span>
+          <span>Quiz: <strong id="statQuizMini">0%</strong></span>
+        </div>
         <div class="progress-track" title="ความคืบหน้าคำศัพท์ที่จำได้แล้ว">
           <div id="masteredProgressFill" class="progress-fill"></div>
         </div>
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-val" id="statMasteredVal">0 / 500</div>
-            <div class="stat-lbl">คำศัพท์ที่จำได้แล้ว</div>
+        <div id="statsCollapsible" class="stats-collapsible collapsed">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="statMasteredVal">0 / 500</div>
+              <div class="stat-lbl">คำศัพท์ที่จำได้แล้ว</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statQuizVal">0%</div>
+              <div class="stat-lbl" id="statQuizLbl">Quiz (0 ครั้ง)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statSentencesVal">0</div>
+              <div class="stat-lbl">ประโยคที่แต่งเอง</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="statBestQuizVal">-</div>
+              <div class="stat-lbl">คะแนนสูงสุด</div>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statQuizVal">0%</div>
-            <div class="stat-lbl" id="statQuizLbl">Quiz (0 ครั้ง)</div>
+          <div class="stats-footer">
+            <span id="storageStatusText">บันทึกในเบราว์เซอร์</span>
+            <button type="button" id="resetStatsBtn" class="reset-stats-btn">ล้างสถิติ</button>
           </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statSentencesVal">0</div>
-            <div class="stat-lbl">ประโยคที่แต่งเอง</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statBestQuizVal">-</div>
-            <div class="stat-lbl">คะแนนสูงสุด</div>
-          </div>
-        </div>
-        <div class="stats-footer">
-          <span id="storageStatusText">บันทึกในเบราว์เซอร์</span>
-          <button type="button" id="resetStatsBtn" class="reset-stats-btn">ล้างสถิติ</button>
         </div>
       </div>
 
-      <p class="sidebar-section-title">ค้นหาคำศัพท์ (500 คำ)</p>
-      <input type="search" id="searchInput" class="search-box" placeholder="พิมพ์คำศัพท์ หรือ คำแปล...">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" class="search-box" placeholder="ค้นหาคำศัพท์ หรือ คำแปล...">
+      </div>
 
-      <p class="sidebar-section-title">เลือกบทเรียน (Unit)</p>
-      <select id="unitSelect" class="unit-select" aria-label="เลือกบทเรียน">
-        <option value="all">ทุกบทเรียน (Unit 1–7)</option>
-      </select>
+      <div class="filter-row-mobile">
+        <select id="unitSelect" class="unit-select" aria-label="เลือกบทเรียน">
+          <option value="all">ทุกบทเรียน (Unit 1–7)</option>
+        </select>
+        <select id="epSelectMobile" class="unit-select ep-select-mobile" aria-label="เลือกหมวดหมู่ EP"></select>
+      </div>
 
-      <p class="sidebar-section-title">หมวดหมู่ (EP 1–25)</p>
       <div id="epList" class="ep-list"></div>
     </aside>
 
     <main class="main-panel">
       <section class="ep-banner">
-        <div>
+        <svg id="bannerArt" class="ep-banner-art" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true"></svg>
+        <div class="ep-banner-content">
           <span id="bannerUnit" class="ep-unit-chip">Unit 1: KD School Assembly</span>
           <h2 id="bannerTitle">EP 1: Appearances ลักษณะภายนอก</h2>
         </div>
@@ -837,71 +1074,40 @@
       </section>
 
       <div class="mode-tabs" role="tablist">
-        <button class="tab-btn active" data-mode="vocab" role="tab">คลังคำศัพท์ &amp; แต่งประโยค</button>
-        <button class="tab-btn" data-mode="flashcard" role="tab">Flashcards</button>
-        <button class="tab-btn" data-mode="quiz" role="tab">แบบทดสอบ (Quiz)</button>
+        <button class="tab-btn active" data-mode="vocab" role="tab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>คำศัพท์ &amp; ประโยค</span>
+        </button>
+        <button class="tab-btn" data-mode="flashcard" role="tab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 5v14"/></svg>
+          <span>Flashcards</span>
+        </button>
+        <button class="tab-btn" data-mode="quiz" role="tab">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>แบบทดสอบ</span>
+        </button>
       </div>
 
+      <!-- Mode 1: Inline Vocab & Sentence Builder -->
       <section id="mode-vocab" class="card">
-        <div id="sentencePracticeArea" class="sentence-box">
-          <div class="sentence-box-header">
-            <div>
-              <strong id="selWordTitle" style="font-size:18px;">oval</strong>
-              <span id="selWordPos" class="word-pos">(adj.)</span>
-              <span id="selWordPhonetic" style="color:var(--ep-color);font-weight:600;margin-left:6px;">โอเฟวิล</span>
-              <span id="selWordMeaning" style="margin-left:6px;">— รูปไข่</span>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <span class="sample-tag">ตัวอย่างประโยคแต่งเสริมเพื่อการฝึกฝน</span>
-              <button type="button" class="speak-btn" id="speakSentenceBtn">🔊 ฟังประโยค</button>
-            </div>
-          </div>
-          <p class="ex-en" id="selExEn"></p>
-          <p class="ex-th" id="selExTh"></p>
-
-          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
-
-          <form id="builderForm" class="builder-form">
-            <label for="userSentenceInput" style="font-size:13px;font-weight:600;">
-              ฝึกแต่งประโยคด้วยคำว่า "<span id="targetWordLabel">oval</span>":
-            </label>
-            <div class="builder-row">
-              <input type="text" id="userSentenceInput" class="builder-input" placeholder="เช่น She has an oval face." autocomplete="off">
-              <button type="submit" class="btn-primary">ตรวจ &amp; บันทึก</button>
-            </div>
-            <div id="builderFeedback" class="feedback-msg hidden"></div>
-          </form>
-          <div id="savedSentencesList" class="saved-sentences"></div>
+        <div class="vocab-toolbar">
+          <span style="font-size:13px;color:var(--muted);">แตะที่คำศัพท์เพื่อดูตัวอย่างประโยคและฝึกแต่งประโยคได้ทันที</span>
+          <button type="button" id="toggleAllBtn" class="btn-secondary">เปิดประโยคทั้งหมด</button>
         </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ลำดับ</th>
-                <th>คำศัพท์</th>
-                <th>คำอ่าน</th>
-                <th>ประเภท</th>
-                <th>คำแปล</th>
-                <th>ฟังเสียง</th>
-                <th>สถานะ</th>
-              </tr>
-            </thead>
-            <tbody id="vocabTableBody"></tbody>
-          </table>
-          <div id="vocabEmptyState" class="empty-state hidden">ไม่พบคำศัพท์ที่ตรงกับคำค้นหา</div>
-        </div>
+        <div id="vocabList" class="vocab-list"></div>
+        <div id="vocabEmptyState" class="empty-state hidden">ไม่พบคำศัพท์ที่ตรงกับคำค้นหา</div>
       </section>
 
+      <!-- Mode 2: Flashcards -->
       <section id="mode-flashcard" class="card hidden">
         <div class="flashcard-stage">
-          <div style="font-size:13px;color:var(--muted);">คลิกที่การ์ดเพื่อพลิกดูคำอ่าน คำแปล และประโยคตัวอย่าง</div>
+          <div style="font-size:13px;color:var(--muted);">แตะที่การ์ดเพื่อพลิกดูคำอ่าน คำแปล และประโยคตัวอย่าง</div>
           <div class="flashcard" id="flashcardEl" tabindex="0" role="button" aria-label="พลิกการ์ดคำศัพท์">
             <div class="flashcard-inner">
               <div class="flashcard-face">
                 <span id="fcPos" class="sample-tag">(adj.)</span>
                 <div id="fcWord" class="fc-word">oval</div>
-                <button type="button" class="speak-btn" id="fcSpeakBtn">🔊 ฟังเสียงคำศัพท์</button>
+                <button type="button" class="icon-btn" id="fcSpeakBtn">🔊 ฟังเสียงคำศัพท์</button>
               </div>
               <div class="flashcard-face flashcard-back">
                 <div id="fcPhonetic" class="fc-phonetic">โอเฟวิล</div>
@@ -913,14 +1119,15 @@
           </div>
           <div class="fc-controls">
             <button type="button" class="btn-secondary" id="fcPrevBtn">← ก่อนหน้า</button>
-            <span id="fcCounter" style="font-weight:600;font-size:14px;min-width:64px;text-align:center;">1 / 20</span>
+            <span id="fcCounter" style="font-weight:700;font-size:14px;min-width:60px;text-align:center;">1 / 20</span>
             <button type="button" class="btn-secondary" id="fcNextBtn">ถัดไป →</button>
-            <button type="button" class="btn-secondary" id="fcShuffleBtn">🔀 สลับลำดับ</button>
+            <button type="button" class="btn-secondary" id="fcShuffleBtn">🔀 สลับ</button>
             <button type="button" class="mastered-btn" id="fcMasteredBtn">✓ จำได้แล้ว</button>
           </div>
         </div>
       </section>
 
+      <!-- Mode 3: Interactive Quiz -->
       <section id="mode-quiz" class="card hidden">
         <div class="quiz-header">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -938,7 +1145,7 @@
         <div id="quizBody">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <h3 id="quizPrompt" style="margin:0;font-size:20px;"></h3>
-            <button type="button" class="speak-btn" id="quizSpeakBtn">🔊 ฟังเสียง</button>
+            <button type="button" class="icon-btn" id="quizSpeakBtn">🔊 ฟังเสียง</button>
           </div>
           <p id="quizSubPrompt" style="margin:6px 0 0;color:var(--muted);font-size:14px;"></p>
           <div id="quizOptions" class="quiz-options"></div>
@@ -968,6 +1175,17 @@ const UNITS = [
   { id: 6, name: "Unit 6: KD Company Unlimited" },
   { id: 7, name: "Unit 7: KD Health Center" }
 ];
+
+// Generated SVG Category Illustrations & Patterns per Unit
+const UNIT_SVG_ART = {
+  1: '<path d="M60 15L15 38l45 23 45-23-45-23z"/><path d="M30 48v25c0 12 13 22 30 22s30-10 30-22V48L60 63 30 48z" opacity="0.8"/>',
+  2: '<path d="M60 10l-8 42-16 48h12l4-16h16l4 16h12L68 52 60 10zm-3 38h6l2 14h-10l2-14z"/><circle cx="25" cy="30" r="8" opacity="0.6"/>',
+  3: '<path d="M22 68h76a38 38 0 0 0-76 0z"/><circle cx="60" cy="24" r="7"/><rect x="16" y="74" width="88" height="8" rx="4"/>',
+  4: '<circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="8"/><path d="M60 12v96M12 60h96M26 26l68 68M94 26L26 94" stroke="currentColor" stroke-width="5"/><circle cx="60" cy="60" r="10"/>',
+  5: '<path d="M104 38L66 52 38 18 28 22l16 34-22 8-10-10-8 4 8 16 14 8 6-4-4-10 22-8 16 34 10-4-10-34 38-14c5-2 8-7 6-12s-7-7-12-5z"/>',
+  6: '<rect x="18" y="34" width="84" height="58" rx="10"/><path d="M44 34V22h32v12" fill="none" stroke="currentColor" stroke-width="7"/><rect x="52" y="54" width="16" height="12" rx="3" fill="#231F20" opacity="0.35"/>',
+  7: '<path d="M60 98S18 70 18 42a22 22 0 0 1 42-10 22 22 0 0 1 42 10c0 28-42 56-42 56z"/><path d="M36 52h14l6-14 8 24 6-10h14" fill="none" stroke="#231F20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>'
+};
 
 const EPS = [
   { ep: 1, unit: 1, title: "EP 1: Appearances ลักษณะภายนอก", color: "#ED165E" },
@@ -2018,6 +2236,88 @@ const VOCAB = RAW_VOCAB.map(([id, ep, word, phonetic, pos, meaning]) => {
   return { id, ep, word, phonetic, pos, meaning, exEn: ex.en, exTh: ex.th };
 });
 
+// Web Audio API Sound Effects Engine
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+function playSound(type) {
+  if (!state.soundFx) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === "click") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(280, now + 0.05);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    } else if (type === "flip") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.09);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.start(now);
+      osc.stop(now + 0.095);
+    } else if (type === "success") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.07);
+      osc.frequency.setValueAtTime(783.99, now + 0.14);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.29);
+    } else if (type === "wrong") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(150, now + 0.15);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+  } catch (e) {}
+}
+
+function spawnParticles(el) {
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  const colors = ["#ED165E", "#F5C518", "#60C29F", "#61519E", "#F57F22"];
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement("span");
+    p.className = "fx-particle";
+    const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+    const dist = 36 + Math.random() * 44;
+    p.style.left = `${cx}px`;
+    p.style.top = `${cy}px`;
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty("--tx", `${Math.cos(angle) * dist}px`);
+    p.style.setProperty("--ty", `${Math.sin(angle) * dist}px`);
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 680);
+  }
+}
+
 const STORAGE_KEY = "kd_vocab_500_stats_v1";
 
 const state = {
@@ -2025,9 +2325,11 @@ const state = {
   selectedEp: 1,
   searchQuery: "",
   mode: "vocab",
-  selectedWordId: 1,
+  expandedIds: new Set([1]),
+  expandAll: false,
   customSentences: {},
   masteredIds: new Set(),
+  soundFx: true,
   quizStats: {
     attempts: 0,
     totalCorrect: 0,
@@ -2052,12 +2354,9 @@ function loadPersistentStats() {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.masteredIds)) {
-        state.masteredIds = new Set(parsed.masteredIds);
-      }
-      if (parsed.customSentences && typeof parsed.customSentences === "object") {
-        state.customSentences = parsed.customSentences;
-      }
+      if (Array.isArray(parsed.masteredIds)) state.masteredIds = new Set(parsed.masteredIds);
+      if (parsed.customSentences && typeof parsed.customSentences === "object") state.customSentences = parsed.customSentences;
+      if (typeof parsed.soundFx === "boolean") state.soundFx = parsed.soundFx;
       if (parsed.quizStats && typeof parsed.quizStats === "object") {
         state.quizStats = {
           attempts: Number(parsed.quizStats.attempts) || 0,
@@ -2071,6 +2370,7 @@ function loadPersistentStats() {
   } catch (e) {
     if (statusEl) statusEl.textContent = "โหมดชั่วคราว (Preview)";
   }
+  updateSfxButton();
 }
 
 function savePersistentStats() {
@@ -2078,21 +2378,44 @@ function savePersistentStats() {
     const payload = {
       masteredIds: Array.from(state.masteredIds),
       customSentences: state.customSentences,
+      soundFx: state.soundFx,
       quizStats: state.quizStats
     };
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch (e) {}
 }
 
+function updateSfxButton() {
+  const btn = document.getElementById("sfxToggleBtn");
+  document.getElementById("sfxIcon").textContent = state.soundFx ? "🔊" : "🔇";
+  btn.classList.toggle("muted", !state.soundFx);
+}
+
+document.getElementById("sfxToggleBtn").addEventListener("click", () => {
+  state.soundFx = !state.soundFx;
+  updateSfxButton();
+  if (state.soundFx) playSound("click");
+  savePersistentStats();
+});
+
+document.getElementById("toggleStatsMobileBtn").addEventListener("click", () => {
+  playSound("click");
+  const col = document.getElementById("statsCollapsible");
+  const isCollapsed = col.classList.toggle("collapsed");
+  document.getElementById("toggleStatsMobileBtn").textContent = isCollapsed ? "ดูรายละเอียด ▾" : "ซ่อนรายละเอียด ▴";
+});
+
 function renderStats() {
   const masteredCount = state.masteredIds.size;
   const pct = Math.round((masteredCount / VOCAB.length) * 100);
   document.getElementById("masteredProgressFill").style.width = `${pct}%`;
   document.getElementById("statMasteredVal").textContent = `${masteredCount} / ${VOCAB.length}`;
+  document.getElementById("statMasteredMini").textContent = `${masteredCount} / ${VOCAB.length}`;
 
   const q = state.quizStats;
   const avgPct = q.totalQuestions > 0 ? Math.round((q.totalCorrect / q.totalQuestions) * 100) : 0;
   document.getElementById("statQuizVal").textContent = `${avgPct}%`;
+  document.getElementById("statQuizMini").textContent = `${avgPct}%`;
   document.getElementById("statQuizLbl").textContent = `Quiz (${q.attempts} ครั้ง)`;
 
   const totalSentences = Object.values(state.customSentences).reduce((sum, arr) => sum + arr.length, 0);
@@ -2100,25 +2423,29 @@ function renderStats() {
   document.getElementById("statBestQuizVal").textContent = q.bestPct !== null ? `${q.bestPct}%` : "-";
 }
 
-function toggleMastered(wordId) {
+function toggleMastered(wordId, triggerEl) {
   if (state.masteredIds.has(wordId)) {
     state.masteredIds.delete(wordId);
+    playSound("click");
   } else {
     state.masteredIds.add(wordId);
+    playSound("success");
+    spawnParticles(triggerEl);
   }
   savePersistentStats();
   renderStats();
-  renderVocabTable();
+  renderVocabList();
   if (state.mode === "flashcard") renderFlashcard();
 }
 
 const unitSelect = document.getElementById("unitSelect");
+const epSelectMobile = document.getElementById("epSelectMobile");
 const epList = document.getElementById("epList");
 const searchInput = document.getElementById("searchInput");
 const bannerUnit = document.getElementById("bannerUnit");
 const bannerTitle = document.getElementById("bannerTitle");
 const bannerCount = document.getElementById("bannerCount");
-const vocabTableBody = document.getElementById("vocabTableBody");
+const vocabList = document.getElementById("vocabList");
 const vocabEmptyState = document.getElementById("vocabEmptyState");
 
 UNITS.forEach(u => {
@@ -2151,9 +2478,19 @@ function speakText(text) {
   } catch (e) {}
 }
 
+function updateCategoryVisuals(epObj) {
+  document.documentElement.style.setProperty("--ep-color", epObj.color);
+  const artSvg = UNIT_SVG_ART[epObj.unit] || UNIT_SVG_ART[1];
+  document.getElementById("bannerArt").innerHTML = artSvg;
+
+  const backdrop = document.getElementById("categoryBackdrop");
+  backdrop.style.color = epObj.color;
+  backdrop.innerHTML = `<defs><pattern id="catPat" width="140" height="140" patternUnits="userSpaceOnUse"><g transform="translate(10,10)">${artSvg}</g></pattern></defs><rect width="100%" height="100%" fill="url(#catPat)"/>`;
+}
+
 function setThemeForEp(epNum) {
   const epObj = EPS.find(e => e.ep === epNum) || EPS[0];
-  document.documentElement.style.setProperty("--ep-color", epObj.color);
+  updateCategoryVisuals(epObj);
   const unitObj = UNITS.find(u => u.id === epObj.unit);
   if (state.searchQuery.trim()) {
     bannerUnit.textContent = "ผลการค้นหาจากคลัง 500 คำ";
@@ -2166,30 +2503,52 @@ function setThemeForEp(epNum) {
   bannerCount.textContent = `${words.length} คำศัพท์`;
 }
 
-function renderEpSidebar() {
+function renderEpSelectors() {
   epList.innerHTML = "";
+  epSelectMobile.innerHTML = "";
   const visibleEps = state.selectedUnit === "all"
     ? EPS
     : EPS.filter(e => String(e.unit) === state.selectedUnit);
 
   visibleEps.forEach(epObj => {
+    const startIdx = (epObj.ep - 1) * 20 + 1;
+    const endIdx = epObj.ep * 20;
+
+    // Mobile option
+    const opt = document.createElement("option");
+    opt.value = String(epObj.ep);
+    opt.textContent = `${epObj.title} (${startIdx}–${endIdx})`;
+    if (epObj.ep === state.selectedEp) opt.selected = true;
+    epSelectMobile.appendChild(opt);
+
+    // Desktop button
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "ep-btn" + (epObj.ep === state.selectedEp && !state.searchQuery.trim() ? " active" : "");
-    const startIdx = (epObj.ep - 1) * 20 + 1;
-    const endIdx = epObj.ep * 20;
     btn.innerHTML = `<span>${epObj.title}</span><span class="ep-badge">${startIdx}–${endIdx}</span>`;
     btn.addEventListener("click", () => {
-      state.searchQuery = "";
-      searchInput.value = "";
-      state.selectedEp = epObj.ep;
-      const firstWord = VOCAB.find(v => v.ep === epObj.ep);
-      if (firstWord) state.selectedWordId = firstWord.id;
-      refreshAll();
+      playSound("click");
+      selectEpisode(epObj.ep);
     });
     epList.appendChild(btn);
   });
 }
+
+function selectEpisode(epNum) {
+  state.searchQuery = "";
+  searchInput.value = "";
+  state.selectedEp = epNum;
+  const firstWord = VOCAB.find(v => v.ep === epNum);
+  state.expandedIds = firstWord ? new Set([firstWord.id]) : new Set();
+  state.expandAll = false;
+  document.getElementById("toggleAllBtn").textContent = "เปิดประโยคทั้งหมด";
+  refreshAll();
+}
+
+epSelectMobile.addEventListener("change", (e) => {
+  playSound("click");
+  selectEpisode(Number(e.target.value));
+});
 
 function highlightWordInSentence(sentence, word) {
   const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -2197,53 +2556,9 @@ function highlightWordInSentence(sentence, word) {
   return sentence.replace(re, "<mark>$1</mark>");
 }
 
-function renderSelectedWordPractice() {
+function renderVocabList() {
   const words = getFilteredWords();
-  const area = document.getElementById("sentencePracticeArea");
-  if (!words.length) {
-    area.classList.add("hidden");
-    return;
-  }
-  area.classList.remove("hidden");
-
-  let item = words.find(w => w.id === state.selectedWordId) || words[0];
-  state.selectedWordId = item.id;
-
-  document.getElementById("selWordTitle").textContent = item.word;
-  document.getElementById("selWordPos").textContent = item.pos;
-  document.getElementById("selWordPhonetic").textContent = item.phonetic;
-  document.getElementById("selWordMeaning").textContent = `— ${item.meaning}`;
-  document.getElementById("selExEn").innerHTML = highlightWordInSentence(item.exEn, item.word);
-  document.getElementById("selExTh").textContent = item.exTh;
-  document.getElementById("targetWordLabel").textContent = item.word;
-  document.getElementById("builderFeedback").classList.add("hidden");
-  document.getElementById("userSentenceInput").value = "";
-
-  document.getElementById("speakSentenceBtn").onclick = () => speakText(item.exEn);
-  renderSavedSentences(item.id);
-}
-
-function renderSavedSentences(wordId) {
-  const listEl = document.getElementById("savedSentencesList");
-  const saved = state.customSentences[wordId] || [];
-  listEl.innerHTML = "";
-  saved.forEach((s) => {
-    const div = document.createElement("div");
-    div.className = "saved-item";
-    div.innerHTML = `<span>✏️ ${s}</span>`;
-    const spk = document.createElement("button");
-    spk.type = "button";
-    spk.className = "speak-btn";
-    spk.textContent = "🔊";
-    spk.onclick = () => speakText(s);
-    div.appendChild(spk);
-    listEl.appendChild(div);
-  });
-}
-
-function renderVocabTable() {
-  const words = getFilteredWords();
-  vocabTableBody.innerHTML = "";
+  vocabList.innerHTML = "";
   if (!words.length) {
     vocabEmptyState.classList.remove("hidden");
     return;
@@ -2251,90 +2566,162 @@ function renderVocabTable() {
   vocabEmptyState.classList.add("hidden");
 
   words.forEach(item => {
-    const tr = document.createElement("tr");
-    if (item.id === state.selectedWordId) tr.classList.add("selected-row");
+    const isExpanded = state.expandAll || state.expandedIds.has(item.id);
+    const isMastered = state.masteredIds.has(item.id);
 
-    tr.innerHTML = `
-      <td class="word-num">${item.id}.</td>
-      <td class="word-en">${item.word}</td>
-      <td>${item.phonetic}</td>
-      <td class="word-pos">${item.pos}</td>
-      <td>${item.meaning}</td>
-      <td></td>
-      <td></td>
+    const card = document.createElement("div");
+    card.className = "vocab-item" + (isExpanded ? " expanded" : "");
+
+    const head = document.createElement("div");
+    head.className = "vocab-item-head";
+    head.innerHTML = `
+      <div class="vocab-main-info">
+        <div class="vocab-top-line">
+          <span class="word-num">${item.id}.</span>
+          <span class="word-en">${item.word}</span>
+          <span class="word-pos">${item.pos}</span>
+          <span class="word-phonetic">${item.phonetic}</span>
+        </div>
+        <div class="word-meaning">${item.meaning}</div>
+      </div>
+      <div class="vocab-head-actions"></div>
     `;
 
-    const speakBtn = document.createElement("button");
-    speakBtn.type = "button";
-    speakBtn.className = "speak-btn";
-    speakBtn.textContent = "🔊 ฟัง";
-    speakBtn.addEventListener("click", (e) => {
+    const actionsEl = head.querySelector(".vocab-head-actions");
+
+    const speakWordBtn = document.createElement("button");
+    speakWordBtn.type = "button";
+    speakWordBtn.className = "icon-btn";
+    speakWordBtn.textContent = "🔊";
+    speakWordBtn.title = "ฟังเสียงคำศัพท์";
+    speakWordBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       speakText(item.word);
     });
-    tr.children[5].appendChild(speakBtn);
+    actionsEl.appendChild(speakWordBtn);
 
-    const isMastered = state.masteredIds.has(item.id);
     const mBtn = document.createElement("button");
     mBtn.type = "button";
     mBtn.className = "mastered-btn" + (isMastered ? " active" : "");
-    mBtn.textContent = isMastered ? "✓ จำได้แล้ว" : "○ ยังไม่จำ";
+    mBtn.textContent = isMastered ? "✓ จำได้" : "○ จำ";
     mBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      toggleMastered(item.id);
+      toggleMastered(item.id, mBtn);
     });
-    tr.children[6].appendChild(mBtn);
+    actionsEl.appendChild(mBtn);
 
-    tr.addEventListener("click", () => {
-      state.selectedWordId = item.id;
-      renderVocabTable();
-      renderSelectedWordPractice();
+    const chev = document.createElement("span");
+    chev.className = "chevron-icon";
+    chev.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>';
+    actionsEl.appendChild(chev);
+
+    head.addEventListener("click", () => {
+      playSound("click");
+      if (state.expandAll) {
+        state.expandAll = false;
+        document.getElementById("toggleAllBtn").textContent = "เปิดประโยคทั้งหมด";
+      }
+      if (state.expandedIds.has(item.id)) {
+        state.expandedIds.delete(item.id);
+      } else {
+        state.expandedIds.add(item.id);
+      }
+      card.classList.toggle("expanded");
     });
 
-    vocabTableBody.appendChild(tr);
+    const body = document.createElement("div");
+    body.className = "vocab-item-body";
+    body.innerHTML = `
+      <div class="ex-header-row">
+        <span class="sample-tag">ตัวอย่างประโยค</span>
+        <button type="button" class="icon-btn speak-ex-btn">🔊 ฟังประโยค</button>
+      </div>
+      <p class="ex-en">${highlightWordInSentence(item.exEn, item.word)}</p>
+      <p class="ex-th">${item.exTh}</p>
+      <form class="builder-form">
+        <label style="font-size:12.5px;font-weight:600;color:var(--ink-soft);">ฝึกแต่งประโยคด้วยคำว่า "${item.word}":</label>
+        <div class="builder-row">
+          <input type="text" class="builder-input" placeholder="พิมพ์ประโยคภาษาอังกฤษของคุณ..." autocomplete="off">
+          <button type="submit" class="btn-primary">ตรวจ &amp; บันทึก</button>
+        </div>
+        <div class="feedback-msg hidden"></div>
+      </form>
+      <div class="saved-sentences"></div>
+    `;
+
+    body.querySelector(".speak-ex-btn").addEventListener("click", () => speakText(item.exEn));
+
+    const savedListEl = body.querySelector(".saved-sentences");
+    function renderSavedForWord() {
+      const saved = state.customSentences[item.id] || [];
+      savedListEl.innerHTML = "";
+      saved.forEach((s) => {
+        const div = document.createElement("div");
+        div.className = "saved-item";
+        div.innerHTML = `<span>✏️ ${s}</span>`;
+        const spk = document.createElement("button");
+        spk.type = "button";
+        spk.className = "icon-btn";
+        spk.textContent = "🔊";
+        spk.onclick = () => speakText(s);
+        div.appendChild(spk);
+        savedListEl.appendChild(div);
+      });
+    }
+    renderSavedForWord();
+
+    const formEl = body.querySelector(".builder-form");
+    const inputEl = body.querySelector(".builder-input");
+    const fbEl = body.querySelector(".feedback-msg");
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = inputEl.value.trim();
+      fbEl.classList.remove("hidden", "feedback-ok", "feedback-warn");
+      if (!val) {
+        playSound("wrong");
+        fbEl.textContent = "กรุณาพิมพ์ประโยคภาษาอังกฤษก่อนกดตรวจ";
+        fbEl.classList.add("feedback-warn");
+        return;
+      }
+      if (!val.toLowerCase().includes(item.word.toLowerCase())) {
+        playSound("wrong");
+        fbEl.textContent = `ลองใส่คำว่า "${item.word}" ลงในประโยคของคุณด้วยนะครับ`;
+        fbEl.classList.add("feedback-warn");
+        return;
+      }
+
+      if (!state.customSentences[item.id]) state.customSentences[item.id] = [];
+      state.customSentences[item.id].unshift(val);
+      savePersistentStats();
+      renderStats();
+      renderSavedForWord();
+      inputEl.value = "";
+
+      playSound("success");
+      spawnParticles(formEl.querySelector(".btn-primary"));
+      const startsUpper = /^[A-Z]/.test(val);
+      const endsPunct = /[.!?]$/.test(val);
+      fbEl.textContent = (startsUpper && endsPunct)
+        ? `เยี่ยมมาก! คุณใช้คำว่า "${item.word}" ได้ถูกต้องและโครงสร้างประโยคสมบูรณ์`
+        : `บันทึกประโยคแล้ว! (แนะนำ: ขึ้นต้นด้วยตัวพิมพ์ใหญ่และลงท้ายด้วย . หรือ ?)`;
+      fbEl.classList.add("feedback-ok");
+    });
+
+    card.appendChild(head);
+    card.appendChild(body);
+    vocabList.appendChild(card);
   });
 }
 
-document.getElementById("builderForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const input = document.getElementById("userSentenceInput");
-  const fb = document.getElementById("builderFeedback");
-  const val = input.value.trim();
-  const item = VOCAB.find(v => v.id === state.selectedWordId);
-  if (!item) return;
-
-  fb.classList.remove("hidden", "feedback-ok", "feedback-warn");
-  if (!val) {
-    fb.textContent = "กรุณาพิมพ์ประโยคภาษาอังกฤษก่อนกดตรวจ";
-    fb.classList.add("feedback-warn");
-    return;
-  }
-
-  const hasWord = val.toLowerCase().includes(item.word.toLowerCase());
-  const startsUpper = /^[A-Z]/.test(val);
-  const endsPunct = /[.!?]$/.test(val);
-
-  if (!hasWord) {
-    fb.textContent = `ลองใส่คำว่า "${item.word}" ลงในประโยคของคุณด้วยนะครับ`;
-    fb.classList.add("feedback-warn");
-    return;
-  }
-
-  if (!state.customSentences[item.id]) state.customSentences[item.id] = [];
-  state.customSentences[item.id].unshift(val);
-  savePersistentStats();
-  renderStats();
-  renderSavedSentences(item.id);
-  input.value = "";
-
-  if (startsUpper && endsPunct) {
-    fb.textContent = `เยี่ยมมาก! คุณใช้คำว่า "${item.word}" ได้ถูกต้องและโครงสร้างประโยคสมบูรณ์`;
-  } else {
-    fb.textContent = `บันทึกประโยคแล้ว! (คำแนะนำ: ขึ้นต้นประโยคด้วยตัวพิมพ์ใหญ่และลงท้ายด้วยจุด . หรือ ? จะสมบูรณ์ยิ่งขึ้น)`;
-  }
-  fb.classList.add("feedback-ok");
+document.getElementById("toggleAllBtn").addEventListener("click", () => {
+  playSound("click");
+  state.expandAll = !state.expandAll;
+  document.getElementById("toggleAllBtn").textContent = state.expandAll ? "ย่อประโยคทั้งหมด" : "เปิดประโยคทั้งหมด";
+  renderVocabList();
 });
 
+// Flashcards
 function initFlashcards(shuffle = false) {
   const words = getFilteredWords();
   state.fcOrder = [...words];
@@ -2372,24 +2759,31 @@ function renderFlashcard() {
   const isM = state.masteredIds.has(item.id);
   fcMBtn.classList.toggle("active", isM);
   fcMBtn.textContent = isM ? "✓ จำได้แล้ว" : "○ ยังไม่จำ";
-  fcMBtn.onclick = () => toggleMastered(item.id);
+  fcMBtn.onclick = () => toggleMastered(item.id, fcMBtn);
 }
 
 document.getElementById("flashcardEl").addEventListener("click", () => {
+  playSound("flip");
   document.getElementById("flashcardEl").classList.toggle("flipped");
 });
 document.getElementById("fcPrevBtn").addEventListener("click", () => {
   if (!state.fcOrder.length) return;
+  playSound("click");
   state.fcIndex = (state.fcIndex - 1 + state.fcOrder.length) % state.fcOrder.length;
   renderFlashcard();
 });
 document.getElementById("fcNextBtn").addEventListener("click", () => {
   if (!state.fcOrder.length) return;
+  playSound("click");
   state.fcIndex = (state.fcIndex + 1) % state.fcOrder.length;
   renderFlashcard();
 });
-document.getElementById("fcShuffleBtn").addEventListener("click", () => initFlashcards(true));
+document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+  playSound("click");
+  initFlashcards(true);
+});
 
+// Quiz
 function initQuiz() {
   const words = getFilteredWords();
   const pool = words.length >= 4 ? words : VOCAB.slice(0, 20);
@@ -2453,19 +2847,20 @@ function renderQuizQuestion() {
       const allBtns = optsEl.querySelectorAll(".quiz-opt");
       allBtns.forEach((b, idx) => {
         b.disabled = true;
-        if (qData.options[idx].id === qData.target.id) {
-          b.classList.add("correct");
-        }
+        if (qData.options[idx].id === qData.target.id) b.classList.add("correct");
       });
 
       const fb = document.getElementById("quizFeedback");
       fb.classList.remove("hidden", "feedback-ok", "feedback-warn");
       if (opt.id === qData.target.id) {
+        playSound("success");
+        spawnParticles(btn);
         state.quiz.score += 1;
         document.getElementById("quizScore").textContent = state.quiz.score;
         fb.textContent = `ถูกต้อง! "${qData.target.word}" แปลว่า "${qData.target.meaning}"`;
         fb.classList.add("feedback-ok");
       } else {
+        playSound("wrong");
         btn.classList.add("wrong");
         fb.textContent = `ยังไม่ถูก — คำตอบที่ถูกคือ "${qData.target.word}" (${qData.target.meaning})`;
         fb.classList.add("feedback-warn");
@@ -2478,6 +2873,7 @@ function renderQuizQuestion() {
 }
 
 document.getElementById("quizNextBtn").addEventListener("click", () => {
+  playSound("click");
   state.quiz.index += 1;
   if (state.quiz.index >= state.quiz.questions.length) {
     const totalQ = state.quiz.questions.length;
@@ -2492,21 +2888,31 @@ document.getElementById("quizNextBtn").addEventListener("click", () => {
     renderStats();
 
     document.getElementById("quizBody").classList.add("hidden");
-    document.getElementById("quizResult").classList.remove("hidden");
+    const resEl = document.getElementById("quizResult");
+    resEl.classList.remove("hidden");
     document.getElementById("quizFinalScore").textContent = `คุณได้ ${state.quiz.score} / ${totalQ} คะแนน (${pct}%)`;
+    if (pct >= 70) {
+      playSound("success");
+      spawnParticles(resEl);
+    }
   } else {
     renderQuizQuestion();
   }
 });
 
-document.getElementById("quizRetryBtn").addEventListener("click", initQuiz);
+document.getElementById("quizRetryBtn").addEventListener("click", () => {
+  playSound("click");
+  initQuiz();
+});
 document.getElementById("quizTypeSelect").addEventListener("change", (e) => {
+  playSound("click");
   state.quiz.type = e.target.value;
   initQuiz();
 });
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
+    playSound("click");
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     state.mode = btn.dataset.mode;
@@ -2519,8 +2925,16 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 });
 
 unitSelect.addEventListener("change", (e) => {
+  playSound("click");
   state.selectedUnit = e.target.value;
-  renderEpSidebar();
+  if (state.selectedUnit !== "all") {
+    const firstEpInUnit = EPS.find(ep => String(ep.unit) === state.selectedUnit);
+    if (firstEpInUnit) {
+      selectEpisode(firstEpInUnit.ep);
+      return;
+    }
+  }
+  renderEpSelectors();
 });
 
 searchInput.addEventListener("input", (e) => {
@@ -2530,15 +2944,15 @@ searchInput.addEventListener("input", (e) => {
 
 function refreshAll() {
   setThemeForEp(state.selectedEp);
-  renderEpSidebar();
-  renderVocabTable();
-  renderSelectedWordPractice();
+  renderEpSelectors();
+  renderVocabList();
   if (state.mode === "flashcard") initFlashcards(false);
   if (state.mode === "quiz") initQuiz();
 }
 
 const resetStatsBtn = document.getElementById("resetStatsBtn");
 resetStatsBtn.addEventListener("click", () => {
+  playSound("click");
   if (!state.resetConfirming) {
     state.resetConfirming = true;
     resetStatsBtn.textContent = "ยืนยันการล้าง?";
