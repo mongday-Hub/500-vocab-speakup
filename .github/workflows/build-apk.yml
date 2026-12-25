@@ -24,7 +24,6 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      # ใช้ Android SDK ที่ติดตั้งมาพร้อมกับ Ubuntu Runner ของ GitHub โดยตรง
       - name: Verify Android SDK
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
@@ -32,15 +31,31 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          if [ ! -f "package.json" ]; then
+            npm init -y
+          fi
+          npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
+
+      # สร้าง capacitor.config.json ให้ตรงตัวเพื่อป้องกัน cap init ล้มเหลว
+      - name: Configure Capacitor
+        run: |
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.krudew.vocab500",
+            "appName": "500 Vocab Speak Up",
+            "webDir": "www",
+            "bundledWebRuntime": false
+          }
+          EOF
+          mkdir -p www
+          cp -r index.html manifest.json sw.js www/ 2>/dev/null || true
+          if [ -d "icon" ]; then cp -r icon www/; fi
+          if [ -d "icons" ]; then cp -r icons www/; fi
 
       - name: Initialize and Sync Android Project
         run: |
-          npx cap init "500 Vocab Speak Up" "com.krudew.vocab500" --web-dir .
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
+          rm -rf android
+          npx cap add android
           npx cap sync android
 
       - name: Grant Execute Permission for Gradle
